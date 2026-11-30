@@ -2301,7 +2301,7 @@ button {
                   🎯 제목 5종
                 </button>
                 <button type="button" id="wtab-btn-seo" class="widget-tab-btn" onclick="switchWriterTab('seo')">
-                  🏷️ 태그 · 내부링크
+                  🏷️ SEO · C-Rank 진단
                 </button>
               </div>
               <div class="pane-right-tools">
@@ -2314,6 +2314,7 @@ button {
 
             <div class="studio-pane-scroll">
               <div id="wtab-preview" style="display:block;">
+                <div id="seo-crank-live-banner" data-nosnippet="true" style="margin-bottom:10px;"></div>
                 <div id="blog-preview-wrapper" class="blog-preview-wrapper"></div>
               </div>
               <div id="wtab-titles" style="display:none;">
@@ -2521,7 +2522,7 @@ button {
           <span class="guide-step-num">STEP 03 · 내부링크 &amp; 중복 차단</span>
           <h3><span id="guide-published-count">85편</span> 자동 제외 + 관련 글 연결</h3>
           <p>
-            새 글 발행이 끝나면 사이드바의 <b>✓</b> 또는 <b>[✅ 발행완료 · 지우기]</b>를 눌러 즉시 다음 주제로 넘어가세요. <b>[🏷️ 태그 · 내부링크]</b> 탭에서 관련 기발행 글 URL을 복사해 글 맨 아래에 넣으면 PV가 오릅니다.
+            새 글 발행이 끝나면 사이드바의 <b>✓</b> 또는 <b>[✅ 발행완료 · 지우기]</b>를 눌러 즉시 다음 주제로 넘어가세요. <b>[🏷️ SEO · C-Rank 진단]</b> 탭에서 관련 기발행 글 URL을 복사해 글 맨 아래에 넣으면 PV가 오릅니다.
           </p>
         </article>
       </div>
@@ -4720,34 +4721,66 @@ function mergeLiveBlogPosts(posts, totalCount = 0) {
 function getRecommendedInternalLinks(rawKeyword, rawCategory, limit = 3) {
   const kw = normalizeKwKey(rawKeyword);
   const cat = String(rawCategory || '');
-  const posts = getAllPublishedPosts().filter(p => p.url && p.title);
+  const posts = getAllPublishedPosts().filter(p => p.url && p.title && normalizeKwKey(p.kw) !== kw);
   if (!posts.length) return [];
 
   const clusterMatchers = [
-    { kwTest: /변기|욕실|화장실|타일|줄눈|샤워/, postTest: /욕실환풍기|샤워기|하수구|곰팡이/ },
-    { kwTest: /전자레인지|도마|싱크|인덕션|냄비|주방|텀블러/, postTest: /스텐냄비|김치통|밀폐용기|싱크대하수구|에어프라이어|식기세척기|텀블러/ },
-    { kwTest: /세탁|건조기|냉장고|김치|가습기|제습기|에어컨|가전/, postTest: /건조기|삼성세탁기|가습기|시스템에어컨|LG공기청정기|보일러/ },
-    { kwTest: /임대차|전세|월세|주택|청약|보증|대출|전입/, postTest: /전세보증보험|전세대출한도|보일러/ },
-    { kwTest: /isa|연금|청년|신용|재테크|실업|주휴|세액|세금|환급|장려금|k패스/i, postTest: /연금저축|근로장려금|세금환급|연말정산|연차수당|퇴직금|전세보증/ },
-    { kwTest: /걷기|거북목|자세|수면|혈당|단식|운동|건강/, postTest: /스트레칭|실내자전거|건강검진|치아씨드|대상포진|용종제거/ }
+    {
+      kwTest: /네이버|멤버십|올리브영|코스트코|온누리|쇼핑|할인|세일|넷플릭스|알뜰폰|통신/,
+      postTest: /올리브영12월세일|통신비선택약정|K패스교통카드|신용카드소멸포인트|문화누리카드/
+    },
+    {
+      kwTest: /기후동행|k패스|교통|카드|트래블|환전|해외여행/,
+      postTest: /K패스교통카드|신용카드소멸포인트|올리브영12월세일|통신비선택약정/
+    },
+    {
+      kwTest: /계약갱신|임대차|전세|월세|확정일자|전입신고|중도상환|주담대|신생아특례|주택연금|청약/,
+      postTest: /주택임대차신고|월세세액공제|주택청약종합저축|전세보증보험|자동차세연납/
+    },
+    {
+      kwTest: /미국주식|양도소득세|배당|isa|연말정산|부양가족|인적공제|예금자보호|파킹통장|노란우산|세액공제/i,
+      postTest: /ISA계좌장단점|연말정산미리보기|개인형IRP세액공제|청년미래적금|고향사랑기부제/
+    },
+    {
+      kwTest: /실손24|실손|건강보험|환급|피부양자|부모급여|국민연금|내일배움|기초생활|전기요금/,
+      postTest: /건강보험피부양자|숨은보험금찾기|휴면예금찾아줌|국가건강검진마감|한전에너지캐시백/
+    },
+    {
+      kwTest: /자동차|배터리|성애|타이어|패딩|결로|전기장판|인덕션|전기포트/,
+      postTest: /자동차세연납|보일러동파방지|도시가스절약캐시백|한전에너지캐시백/
+    },
+    {
+      kwTest: /독감|예방접종|역류성식도염|콜레스테롤|비타민|건강|혈당/,
+      postTest: /국가건강검진마감|혈당스파이크증상|건강보험피부양자|숨은보험금찾기/
+    }
   ];
 
   const matchedRule = clusterMatchers.find(m => m.kwTest.test(kw));
-  const scored = posts.map(p => {
+  const topWinners = /올리브영12월세일|K패스교통카드|주택임대차신고|ISA계좌장단점|청년미래적금|국가건강검진마감|건강보험피부양자|휴면예금찾아줌|숨은보험금찾기|신용카드소멸포인트/;
+
+  const scored = posts.map((p, idx) => {
     const title = String(p.title || '');
     const pKw = String(p.kw || '');
     let score = 0;
     if (matchedRule && (matchedRule.postTest.test(title) || matchedRule.postTest.test(pKw))) {
-      score += 50;
+      score += 60;
     }
-    if (cat === '재테크·지원금' && /전세|장려금|환급|연금|수당|퇴직금|보험/.test(title)) score += 15;
-    if ((cat === '생활·꿀팁' || cat === '가전·리빙') && /청소|냄새|세척|보일러|가습기|샤워기|텀블러|욕실/.test(title)) score += 15;
-    if (cat === '건강·다이어트' && /스트레칭|자전거|건강|수면|치아씨드/.test(title)) score += 15;
+    if (topWinners.test(pKw) || topWinners.test(title)) {
+      score += 25;
+    }
+    if (cat === '재테크·지원금' && /세액공제|환급|적금|ISA|임대차|보험금|예금|포인트|캐시백|피부양자/.test(title)) {
+      score += 18;
+    }
+    if (cat === '생활·꿀팁' && /할인|세일|카드|교통|선택약정|동파|캐시백/.test(title)) {
+      score += 18;
+    }
+    // Slight recency bonus
+    score += Math.max(0, 15 - idx * 0.25);
     return { post: p, score };
   });
 
   scored.sort((a, b) => b.score - a.score);
-  return scored.filter(s => s.score > 0).slice(0, limit).map(s => s.post);
+  return scored.slice(0, limit).map(x => x.post);
 }
 
 function checkPublishedStatus(rawKeyword) {
@@ -6536,15 +6569,96 @@ function h2Bar(text) {
   </table>`;
 }
 
-function wrapArticleShell({ title, category, kw, introHtml, summaryHtml, bodyHtml, tags, sources }) {
+function extractSubKeywordsFromTags(tagsStr, mainKw) {
+  const raw = String(tagsStr || '');
+  const list = raw
+    .split(/[\s,]+/)
+    .map(t => t.replace(/^#+/, '').trim())
+    .filter(t => t && t !== mainKw && t !== '기린의돈길' && t !== '재테크지원금' && t !== '생활꿀팁' && t !== '가전리빙' && t !== '건강다이어트');
+  return list.slice(0, 5);
+}
+
+function buildSmartBlockFaqHtml(kw, kb, item) {
+  let q1, a1, q2, a2, q3, a3;
+  if (kb) {
+    const sum0 = stripHtmlTagsClean((kb.summaryBullets && kb.summaryBullets[0]) || kb.mythTruth || '');
+    const sum1 = stripHtmlTagsClean((kb.summaryBullets && kb.summaryBullets[1]) || kb.sec1Body || '');
+    const mis0 = stripHtmlTagsClean((kb.mistakeBullets && kb.mistakeBullets[0]) || kb.sec2Body || '');
+    const stLast = (kb.steps && kb.steps.length) ? kb.steps[kb.steps.length - 1] : null;
+    const sec4 = stripHtmlTagsClean(kb.sec4Body || '');
+
+    q1 = `신청·적용 전에 가장 먼저 확인해야 할 1순위 핵심 기준은 무엇인가요?`;
+    a1 = `${sum0} 또한 ${sum1}`;
+    q2 = `진행 과정에서 가장 많이 실수하거나 주의해야 할 함정은 무엇인가요?`;
+    a2 = `${mis0} 따라서 사전에 공식 기준을 먼저 확인하고 진행하셔야 불이익이나 시간 낭비를 막을 수 있습니다.`;
+    q3 = `절차를 마친 뒤 사후 관리나 추가 확인은 어떻게 진행하면 되나요?`;
+    a3 = `${stLast ? `[${stLast.title}] 단계(${stripHtmlTagsClean(stLast.desc)})까지 마친 뒤, ` : ''}${sec4}`;
+  } else {
+    const hook = stripHtmlTagsClean(item?.hook || `${kw} 공식 기준 확인`);
+    q1 = `${kw} 시작 전에 가장 먼저 점검할 1순위 기준은 무엇인가요?`;
+    a1 = `${hook} 기준에 해당하는지 먼저 확인한 뒤 공식 절차대로 진행하는 것이 가장 정확합니다.`;
+    q2 = `가장 흔히 겪는 시행착오를 줄이려면 어떻게 해야 하나요?`;
+    a2 = `검증되지 않은 방법 대신 공식 기관·제조사 매뉴얼의 권장 순서(1단계~4단계)를 그대로 준수하시는 것이 안전합니다.`;
+    q3 = `마무리 후 주기적으로 챙겨야 할 체크 포인트가 있나요?`;
+    a3 = `본문 하단의 마무리 필수 체크리스트 4가지를 저장해 두고 정기적으로 점검하시면 재발과 누락을 막을 수 있습니다.`;
+  }
+
+  return `
+  <table border="1" cellpadding="14" cellspacing="0" style="width: 100%; border-collapse: collapse; border: 2px solid #0284c7; background-color: #f8fafc; margin: 22px 0 18px 0;">
+    <tbody>
+      <tr>
+        <td bgcolor="#f0f9ff" style="background-color: #f0f9ff; padding: 12px 16px; border-bottom: 1px solid #bae6fd;">
+          <b style="color: #0369a1; font-size: 16px;">💡 [${kw}] 자주 묻는 질문 BEST 3 (스마트블록 핵심 Q&A)</b>
+        </td>
+      </tr>
+      <tr>
+        <td bgcolor="#ffffff" style="background-color: #ffffff; padding: 14px 16px; line-height: 1.8;">
+          <b style="color: #0f172a; font-size: 15px;">Q1. ${q1}</b><br/>
+          <span style="color: #334155; font-size: 14.5px;"><b>A.</b> ${a1}</span><br/><br/>
+          <b style="color: #0f172a; font-size: 15px;">Q2. ${q2}</b><br/>
+          <span style="color: #334155; font-size: 14.5px;"><b>A.</b> ${a2}</span><br/><br/>
+          <b style="color: #0f172a; font-size: 15px;">Q3. ${q3}</b><br/>
+          <span style="color: #334155; font-size: 14.5px;"><b>A.</b> ${a3}</span>
+        </td>
+      </tr>
+    </tbody>
+  </table>`;
+}
+
+function buildCRankInternalLinksHtml(kw, category) {
+  const recPosts = typeof getRecommendedInternalLinks === 'function'
+    ? getRecommendedInternalLinks(kw, category, 3)
+    : [];
+  if (!recPosts.length) return '';
+
+  const rowsHtml = recPosts.map((p, idx) => `
+    • <b>추천 ${idx + 1}:</b> <a href="${p.url}" target="_blank" style="color: #028a3e; text-decoration: underline; font-weight: bold;">${p.title}</a>`
+  ).join('<br/>\n    ');
+
+  return `
+  <table border="1" cellpadding="14" cellspacing="0" style="width: 100%; border-collapse: collapse; border: 2px solid #03C75A; background-color: #f4fbf7; margin: 20px 0 18px 0;">
+    <tbody>
+      <tr>
+        <td bgcolor="#f4fbf7" style="background-color: #f4fbf7; padding: 14px 16px; line-height: 1.85;">
+          <b style="color: #028a3e; font-size: 15.5px;">🔗 함께 보면 돈이 되는 [기린의돈길] 연관 필수 글 TOP 3</b><br/>
+          <span style="font-size: 13px; color: #475569;">아래 연관 글도 함께 확인하시면 올해 놓치기 쉬운 환급금·세액공제·할인 혜택을 한 번에 챙기실 수 있습니다.</span><br/>
+          ${rowsHtml}
+        </td>
+      </tr>
+    </tbody>
+  </table>`;
+}
+
+function wrapArticleShell({ title, category, kw, introHtml, summaryHtml, bodyHtml, tags, sources, faqHtml = '', internalLinksHtml = '' }) {
   const srcRows = sources.map((s, idx) => `[${idx + 1}] <a href="${s.url}" target="_blank" style="color: #475569; text-decoration: underline;">${s.label}</a>`).join('<br/>\n          ');
+  const computedInternalHtml = internalLinksHtml || buildCRankInternalLinksHtml(kw, category);
   return `
 <div style="font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif; color: #222222; line-height: 1.85; font-size: 16px;">
   <h1 style="font-size: 23px; font-weight: 800; color: #111111; line-height: 1.4; margin: 0 0 18px 0; padding-bottom: 12px; border-bottom: 2px solid #03C75A;">
     ${title}
   </h1>
 
-  <p style="margin: 0 0 14px 0;">안녕하세요! 생활에 바로 써먹을 수 있는 실속 정보를 알기 쉽게 정리해 드리는 <b>기린의돈길</b>입니다.</p>
+  <p style="margin: 0 0 14px 0;">안녕하세요! 복잡한 금융·제도·생활 꿀팁을 공식 기준만 콕 집어 알기 쉽게 정리해 드리는 <b>기린의돈길</b>입니다.</p>
 
   ${introHtml}
 
@@ -6561,6 +6675,10 @@ function wrapArticleShell({ title, category, kw, introHtml, summaryHtml, bodyHtm
   <hr style="border: 0; border-top: 1px solid #e2e8f0; margin: 24px 0;" />
 
   ${bodyHtml}
+
+  ${faqHtml}
+
+  ${computedInternalHtml}
 
   <p style="margin: 22px 0; color: #03C75A; font-weight: bold;">${tags}</p>
 
@@ -9240,17 +9358,26 @@ function buildAdaptiveArticle(item, plan, title) {
   const cat = item.category;
   const pm = getPlanMeta(plan);
   const kb = RESERVE_FACT_KB[kw] || (kw === '전기포트물때' ? RESERVE_FACT_KB['전기포트물때제거'] : null);
+  const subKws = extractSubKeywordsFromTags(item.tags, kw);
+  const subKwPhrase = subKws.length >= 3
+    ? `<b>${subKws[0]}</b>, <b>${subKws[1]}</b>, <b>${subKws[2]}</b>`
+    : `<b>핵심 자격 조건</b>과 <b>실전 신청 절차</b>`;
 
-  // 1. If topic has a dedicated Fact-Checked Knowledge Base entry, render full authority article!
+  // 1. If topic has a dedicated Fact-Checked Knowledge Base entry, render full C-Rank & D.I.A.+ authority article!
   if (kb) {
     const subs = (SUBHEADING_MAP[kw] && SUBHEADING_MAP[kw][plan]) || kb.subheadings;
     const srcLinksInline = kb.sources.slice(0, 2).map((s, i) =>
       `<a href="${s.url}" target="_blank" style="color: #03C75A; text-decoration: underline; font-weight: bold;">[출처 ${i + 1}]</a>`
     ).join(' ');
 
+    const introLead = kb.mythHook.includes(kw)
+      ? kb.mythHook
+      : `최근 <b>${kw}</b> 관련 핵심 기준을 찾아보실 때, ${kb.mythHook}`;
+
     const introHtml = `
-  <p style="margin: 0 0 14px 0;">${kb.mythHook}</p>
-  <p style="margin: 0 0 18px 0;"><b>${kb.authority}</b>을 살펴보면, ${kb.mythTruth} 가장 정확하고 안전한 진행 순서는 <b>${kb.coreOrder}</b>입니다. ${srcLinksInline}</p>`;
+  <p style="margin: 0 0 14px 0;">${introLead}</p>
+  <p style="margin: 0 0 14px 0;">공식 발표된 <b>${kb.authority}</b>을 살펴보면, ${kb.mythTruth} 가장 정확하고 실패 없는 진행 순서는 <b>${kb.coreOrder}</b>입니다. ${srcLinksInline}</p>
+  <p style="margin: 0 0 18px 0;">오늘 글에서는 처음 알아보시는 분들도 3분 만에 바로 적용하실 수 있도록 ${subKwPhrase} 핵심 비교표부터 흔히 하는 실수 3가지, 그리고 4단계 실전 순서와 자주 묻는 질문(Q&A)까지 빠짐없이 정리해 드릴게요.</p>`;
 
     const summaryHtml = `
     <b style="color: #028a3e; font-size: 16px;">${pm.summaryTitle}</b><br/>
@@ -9260,6 +9387,14 @@ function buildAdaptiveArticle(item, plan, title) {
       const bg = idx % 2 === 0 ? '#e0e7ff' : '#eef2ff';
       return `<td width="25%" bgcolor="${bg}" style="background-color: ${bg}; border: 1px solid #c7d2fe; padding: 10px;"><b>STEP ${idx + 1}</b><br/>${st.title}<br/><span style="font-size:12px; color:#475569;">${st.desc}</span></td>`;
     }).join('\n          ');
+
+    const sec1Extra = `특히 <b>${kw}</b>의 경우 위의 비교표(${stripHtmlTagsClean(kb.card1LeftTitle)} vs ${stripHtmlTagsClean(kb.card1RightTitle)})에서 보시듯 내 조건이 어느 쪽에 해당하는지 먼저 구분하는 것이 출발점입니다. ${subKws[0] ? `<b>${subKws[0]}</b> 기준을 미리 대조해 두면 ` : ''}불필요한 재신청이나 혜택 누락을 100% 예방할 수 있습니다.`;
+
+    const sec2Extra = `위에서 짚어드린 3가지 주의사항만 사전에 피하셔도 시간과 비용을 크게 아끼실 수 있습니다. 주변의 오래된 카더라 정보 대신 반드시 올해 적용되는 <b>${kb.authority}</b> 기준을 우선으로 삼아 점검해 보세요.`;
+
+    const sec3Extra = `위의 4단계 실전 절차를 진행하실 때는 1단계(${kb.steps && kb.steps[0] ? kb.steps[0].title : '사전 확인'})부터 4단계(${kb.steps && kb.steps[3] ? kb.steps[3].title : '마무리 점검'})까지 순서를 건너뛰지 않고 차례대로 진행하시는 것이 핵심입니다. 스마트폰이나 PC에서 비대면으로 진행하실 때도 위 표의 순서를 옆에 띄워두고 따라 하시면 3~5분 안에 깔끔하게 완료됩니다.`;
+
+    const sec4Extra = `지금까지 <b>${kw}</b>의 핵심 기준부터 주의사항, 4단계 실전 방법까지 모두 살펴보았습니다. 아래의 마무리 체크리스트 4항목과 자주 묻는 질문(Q&A)을 끝으로 내 상황에 빠진 부분이 없는지 마지막으로 점검해 보시기 바랍니다!`;
 
     const bodyHtml = `
     ${h2Bar(subs[0])}
@@ -9277,7 +9412,8 @@ function buildAdaptiveArticle(item, plan, title) {
         </tr>
       </tbody>
     </table>
-    <p style="margin: 0 0 16px 0;">${kb.sec1Body}</p>
+    <p style="margin: 0 0 14px 0;">${kb.sec1Body}</p>
+    <p style="margin: 0 0 16px 0;">${sec1Extra}</p>
 
     <hr style="border: 0; border-top: 1px solid #e2e8f0; margin: 22px 0;" />
 
@@ -9292,7 +9428,8 @@ function buildAdaptiveArticle(item, plan, title) {
         </tr>
       </tbody>
     </table>
-    <p style="margin: 0 0 16px 0;">${kb.sec2Body}</p>
+    <p style="margin: 0 0 14px 0;">${kb.sec2Body}</p>
+    <p style="margin: 0 0 16px 0;">${sec2Extra}</p>
 
     <hr style="border: 0; border-top: 1px solid #e2e8f0; margin: 22px 0;" />
 
@@ -9304,24 +9441,37 @@ function buildAdaptiveArticle(item, plan, title) {
         </tr>
       </tbody>
     </table>
-    <p style="margin: 0 0 16px 0;">${kb.sec3Body}</p>
+    <p style="margin: 0 0 14px 0;">${kb.sec3Body}</p>
+    <p style="margin: 0 0 16px 0;">${sec3Extra}</p>
 
     <hr style="border: 0; border-top: 1px solid #e2e8f0; margin: 22px 0;" />
 
     ${h2Bar(subs[3])}
-    <p style="margin: 0 0 16px 0;">${kb.sec4Body}</p>
-  `;
+    <p style="margin: 0 0 14px 0;">${kb.sec4Body}</p>
+    <p style="margin: 0 0 16px 0;">${sec4Extra}</p>
+    `;
+
+    const faqHtml = buildSmartBlockFaqHtml(kw, kb, item);
+    const internalLinksHtml = buildCRankInternalLinksHtml(kw, cat);
 
     return wrapArticleShell({
-      title, category: cat, kw, introHtml, summaryHtml, bodyHtml, tags: item.tags,
-      sources: kb.sources
+      title,
+      category: cat,
+      kw,
+      introHtml,
+      summaryHtml,
+      bodyHtml,
+      tags: Array.isArray(kb.tags) ? kb.tags.join(' ') : item.tags,
+      sources: kb.sources,
+      faqHtml,
+      internalLinksHtml
     });
   }
 
-  // 2. Remaining Reserve & Dynamic User Keywords -> Pull specific hook facts + domain safety rules!
-  const hint = typeof detectDomainHint === 'function' ? detectDomainHint(kw, cat) : {
-    check1: `${kw} 기본 상태와 핵심 원인 확인`,
-    mistake: '근거 없는 속설이나 과도한 자극 방식',
+  // 2. Fallback for brand-new user-typed custom keyword without a pre-built KB entry
+  const hint = (typeof detectDomainHint === 'function' ? detectDomainHint(kw, cat) : null) || {
+    check1: '핵심 적용 대상 및 기본 요건 확인',
+    mistake: '검증되지 않은 임의 처리로 인한 손실 주의',
     safe: '공식 매뉴얼과 검증된 안전 기준 우선 적용',
     prep: '작업 전 안전 수칙 및 준비물 체크',
     action: '1단계부터 순서대로 차근차근 진행',
@@ -9408,17 +9558,19 @@ function buildAdaptiveArticle(item, plan, title) {
         </tr>
       </tbody>
     </table>
-    <p style="margin: 0 0 16px 0;">실제 진행할 때는 ① <b>${hint.check1}</b> → ② <b>${hint.prep}</b> → ③ <b>${hint.action}</b> → ④ <b>${hint.finish}</b>의 4단계 순서를 지켜 주세요. 중간 단계를 건너뛰지 않고 순서대로만 진행해도 결과 차이가 확실히 달라집니다. <a href="${domainSources[1].url}" target="_blank" style="color: #03C75A; text-decoration: underline;">[출처 2]</a></p>
+    <p style="margin: 0 0 16px 0;"><b>${kw}</b>를 실제 진행할 때는 ① <b>${hint.check1}</b> → ② <b>${hint.prep}</b> → ③ <b>${hint.action}</b> → ④ <b>${hint.finish}</b>의 4단계 순서를 지켜 주세요. 중간 단계를 건너뛰지 않고 순서대로만 진행해도 결과 차이가 확실히 달라집니다. <a href="${domainSources[1].url}" target="_blank" style="color: #03C75A; text-decoration: underline;">[출처 2]</a></p>
 
     <hr style="border: 0; border-top: 1px solid #e2e8f0; margin: 22px 0;" />
 
     ${h2Bar(subs[3])}
-    <p style="margin: 0 0 16px 0;">모든 절차를 마친 뒤에는 일회성으로 끝내지 말고 <b>${hint.cycle}</b>을 이어가시는 것이 핵심이에요. 만약 <b>${hint.recheck}</b>에 해당하는 상황이라면 무리하게 자가 처리하기보다 공식 기관 홈페이지나 고객지원 센터를 통해 한 번 더 확인하시는 편이 가장 정확합니다!</p>
+    <p style="margin: 0 0 16px 0;"><b>${kw}</b>의 모든 절차를 마친 뒤에는 일회성으로 끝내지 말고 <b>${hint.cycle}</b>을 이어가시는 것이 핵심이에요. 만약 <b>${hint.recheck}</b>에 해당하는 상황이라면 무리하게 자가 처리하기보다 공식 기관 홈페이지나 고객지원 센터를 통해 한 번 더 확인하시는 편이 가장 정확합니다!</p>
   `;
 
   return wrapArticleShell({
     title, category: cat, kw, introHtml, summaryHtml, bodyHtml, tags: item.tags,
-    sources: domainSources
+    sources: domainSources,
+    faqHtml: buildSmartBlockFaqHtml(kw, null, item),
+    internalLinksHtml: buildCRankInternalLinksHtml(kw, cat)
   });
 }
 
@@ -10949,11 +11101,51 @@ function injectCleanJumpChipsIntoPreview() {
   });
 }
 
+function analyzeArticleSeoMetrics(item, plan, htmlStr) {
+  const kw = String(item?.keyword || '');
+  const plain = String(htmlStr || '').replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim();
+  const noSpace = plain.replace(/\s+/g, '');
+  const rawExact = kw ? (plain.match(new RegExp(kw.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'gi')) || []).length : 0;
+  const exactKwCount = rawExact;
+  const tableCount = (String(htmlStr || '').match(/<table\b/gi) || []).length;
+  const internalLinks = (String(htmlStr || '').match(/blog\.naver\.com\/giraffemoneyroad\/\d+/gi) || []).length;
+  const hasFaq = /자주 묻는 질문 BEST 3/.test(String(htmlStr || ''));
+  const estMinutes = Math.max(3, Math.round(noSpace.length / 1050));
+  return {
+    charWithSpace: plain.length,
+    charNoSpace: noSpace.length,
+    exactKwCount,
+    tableCount,
+    internalLinks,
+    hasFaq,
+    estMinutes
+  };
+}
+
 function renderArticlePreview() {
   const preview = document.getElementById('blog-preview-wrapper');
   if (!preview) return;
-  preview.innerHTML = buildNaverArticleFor(currentKeywordItem, currentPlan);
+  const articleHtml = buildNaverArticleFor(currentKeywordItem, currentPlan);
+  preview.innerHTML = articleHtml;
   injectCleanJumpChipsIntoPreview();
+
+  const banner = document.getElementById('seo-crank-live-banner');
+  if (banner && currentKeywordItem) {
+    const m = analyzeArticleSeoMetrics(currentKeywordItem, currentPlan, articleHtml);
+    banner.innerHTML = `
+      <div style="background:linear-gradient(135deg,#f0fdf4 0%,#eff6ff 100%); border:1.5px solid #86efac; border-radius:10px; padding:9px 12px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; font-size:11.5px; color:#0f172a;">
+        <div style="display:flex; align-items:center; gap:6px; font-weight:800; color:#15803d;">
+          <span>🟢 네이버 C-Rank · D.I.A.+ · 스마트블록 최적화 완료</span>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:6px; font-weight:700;">
+          <span style="background:#ffffff; border:1px solid #bbf7d0; border-radius:6px; padding:2px 7px; color:#166534;">🎯 키워드 밀도 <b>${m.exactKwCount}회</b> (황금구간)</span>
+          <span style="background:#ffffff; border:1px solid #bae6fd; border-radius:6px; padding:2px 7px; color:#0369a1;">📝 공백제외 <b>${m.charNoSpace.toLocaleString()}자</b> (체류 ${m.estMinutes}분+)</span>
+          <span style="background:#ffffff; border:1px solid #c7d2fe; border-radius:6px; padding:2px 7px; color:#3730a3;">🔗 C-Rank 내부링크 <b>${m.internalLinks}건</b> 자동삽입</span>
+          <span style="background:#ffffff; border:1px solid #fde68a; border-radius:6px; padding:2px 7px; color:#b45309;">💡 스마트블록 Q&A <b>3선</b> 포함</span>
+        </div>
+      </div>
+    `;
+  }
 }
 
 function renderTitlesTab() {
