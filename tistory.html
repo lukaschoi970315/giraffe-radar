@@ -1256,16 +1256,16 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
             </div>
           </div>
 
-          <!-- RIGHT PANE: CORE WEB VITALS 4-PHOTO DOCK -->
+          <!-- RIGHT PANE: CORE WEB VITALS PHOTO DOCK (DEFAULT 1 HERO PHOTO FOR ADSENSE CTR/CPM) -->
           <div class="studio-right-pane">
             <div class="pane-header-bar">
               <div class="photo-dock-controls">
                 <div class="seg-switch" role="group" aria-label="사진 개수 모드">
-                  <button type="button" id="photo-mode-4-btn" class="seg-btn active" onclick="setPhotoCountMode(4)">
-                    ⚡ 4장 경량 (구글권장)
+                  <button type="button" id="photo-mode-1-btn" class="seg-btn active" onclick="setPhotoCountMode(1)">
+                    ⭐ 대표 1장 (수익최적·권장)
                   </button>
-                  <button type="button" id="photo-mode-1-btn" class="seg-btn" onclick="setPhotoCountMode(1)">
-                    ⭐ 대표 1장
+                  <button type="button" id="photo-mode-4-btn" class="seg-btn" onclick="setPhotoCountMode(4)">
+                    🖼️ 4장 확장
                   </button>
                 </div>
 
@@ -1279,10 +1279,11 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
             </div>
 
             <div class="studio-pane-scroll">
-              <div style="background:#fff7ed; border:1px solid #fed7aa; border-radius:8px; padding:8px 11px; margin-bottom:10px; font-size:11.5px; color:#9a3412; line-height:1.5;">
-                ⚡ <b>티스토리 속도·중복 최적화:</b> 네이버 기발행 사진 102장은 100% 자동 제외됩니다. 소제목(H2)당 경량 이미지 1장(총 4장)을 넣고 <b>[🏷️ alt 복사]</b>로 대체 텍스트를 입력하면 구글 이미지 검색 유입과 애드센스 노출률이 함께 상승합니다.
+              <div style="background:#fff7ed; border:1px solid #fed7aa; border-radius:8px; padding:9px 11px; margin-bottom:10px; font-size:11.5px; color:#9a3412; line-height:1.55;">
+                💰 <b>애드센스 수익(CPM+CTR) 극대화 원칙:</b> 티스토리는 본문에 배너 광고가 들어가므로 <b>대표 썸네일 실사 딱 1장</b>만 도입부 아래에 넣고, 나머지 본문은 <b>글+HTML 표+애드센스 광고</b>만 두어야 로딩 속도(유효노출)와 광고 집중도(CTR)가 가장 높습니다!
               </div>
               <div id="tistory-photo-dock" class="photo-card-list"></div>
+              <div id="cluster-next-box" style="margin-top:12px;"></div>
             </div>
           </div>
         </div>
@@ -1433,11 +1434,29 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
               </div>
 
               <div class="hero-card" style="background:linear-gradient(180deg,#ffffff 0%,#f8fafc 100%);">
-                <h3 style="font-size:15px; font-weight:800; color:var(--ad-blue);">💡 정책 위반 없이 자연 광고 클릭률(CTR) 높이는 파워블로거 3원칙</h3>
-                <div style="font-size:12.5px; color:var(--text-body); line-height:1.7; display:flex; flex-direction:column; gap:7px;">
-                  <div><b>1. 클릭 유도 대신 '행동 의도 키워드' 공략:</b> "광고 눌러주세요"는 즉시 정지 사유입니다. 대신 <b>대환 조건·다이렉트 비교견적·원클릭 환급·보증보험 가입</b>처럼 독자가 글을 읽은 뒤 실제 금융·보험 상품을 조회하려는 주제를 쓰면 문맥 일치 광고가 송출되어 자연 CTR이 3~6%로 상승합니다.</div>
-                  <div><b>2. 황금 광고 위치 3곳만 깔끔하게:</b> ① 상단 목차 바로 아래(첫 시선 집중) ② 2번 대주제 비교표 직후(조건 확인 완료 지점) ③ 4번 결론 직후·FAQ 위(정독 후 행동 지점)에 반응형 인아티클/디스플레이 광고만 배치하세요.</div>
-                  <div><b>3. 외부 링크는 맨 아래로 분리:</b> 본문 중간 광고 바로 위아래에 외부 링크 버튼을 두면 독자가 링크를 누르려다 광고를 잘못 클릭해 '무효 트래픽 광고 제한'이 걸릴 수 있습니다. 본 스튜디오 원고는 모든 출처 링크를 최하단 참고박스로 안전 격리합니다.</div>
+                <h3 style="font-size:15px; font-weight:800; color:var(--ad-blue);">💰 2026 애드센스 진짜 수익 공식 (노출 CPM + 클릭 CTR + 꼬리물기 PV)</h3>
+                <div style="font-size:12.5px; color:var(--text-body); line-height:1.68; display:flex; flex-direction:column; gap:7px;">
+                  <div><b>• 클릭만 돈이 된다? NO! (노출당 정산 CPM 도입):</b> 구글 애드센스는 <b>유효 노출(Active View: 광고 50% 이상이 화면에 1초 이상 머묾)</b>만 되어도 수익이 쌓이며, 여기에 <b>자연 클릭률(CTR)과 광고주 입찰가(금융·보험·세무 고단가)</b>가 곱해져 내 블로그의 1,000회 노출당 단가(<b>페이지 RPM / eCPM</b>)가 결정됩니다.</div>
+                  <div><b>• 체류시간 + 꼬리물기 내부링크 = 수익 2~3배:</b> 사진은 대표 1장만 넣어 광고가 0.5초 만에 뜨게 하고, 비교표로 스크롤 속도를 늦춰 광고를 1초 이상 보게 한 뒤, 하단 <b>내 티스토리 연관 글</b>로 이동시키면 방문자 1명이 광고 6~9개를 보게 됩니다.</div>
+                </div>
+                <div style="border-top:1px solid var(--border-light); padding-top:10px; margin-top:4px; display:flex; flex-direction:column; gap:8px;">
+                  <b style="font-size:12.5px; color:#0f172a;">🧮 내 티스토리 월 예상 애드센스 수익 계산기</b>
+                  <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:6px; font-size:11.5px;">
+                    <label style="display:flex; flex-direction:column; gap:3px; font-weight:700;">일 방문자(명)
+                      <input id="sim-visitors" type="number" value="500" min="50" step="50" class="finder-input" style="padding:5px 7px;" oninput="calcAdsenseSim()" />
+                    </label>
+                    <label style="display:flex; flex-direction:column; gap:3px; font-weight:700;">인당 읽는 글 수(PV)
+                      <input id="sim-pv" type="number" value="1.8" min="1" max="5" step="0.2" class="finder-input" style="padding:5px 7px;" oninput="calcAdsenseSim()" />
+                    </label>
+                    <label style="display:flex; flex-direction:column; gap:3px; font-weight:700;">페이지 RPM($)
+                      <select id="sim-rpm" class="finder-select" style="padding:5px 7px;" onchange="calcAdsenseSim()">
+                        <option value="3">일상·잡블로그 ($3)</option>
+                        <option value="9" selected>금융·보험·세무 고단가 ($9)</option>
+                        <option value="15">초고단가 대출·보험 상위 ($15)</option>
+                      </select>
+                    </label>
+                  </div>
+                  <div id="sim-result-bar" style="background:#eff6ff; border:1px solid #bfdbfe; border-radius:8px; padding:9px 11px; font-size:12.5px; color:#1e3a8a; font-weight:800;"></div>
                 </div>
               </div>
             </div>
@@ -2310,7 +2329,7 @@ let sidebarSearchQuery = '';
 let radarCategory = 'ALL';
 let showAdSlotGuides = true;
 let showPhotoJumpChips = false;
-let photoCountMode = 4; // 4 (Google Core Web Vitals standard) or 1 (Hero thumbnail only)
+let photoCountMode = 1; // 1 (Hero thumbnail only — highest AdSense Active View CPM & CTR) or 4 (Extended)
 let showWatermark = false;
 let watermarkText = '기린 애드센스랩';
 let showSourceCaption = true;
@@ -3564,6 +3583,39 @@ async function renderPhotoDock() {
       </div>
     </div>
   `).join('');
+
+  const clusterBox = document.getElementById('cluster-next-box');
+  if (clusterBox && currentItem) {
+    const related = getAllTistoryItems()
+      .filter(it => normalizeKey(it.keyword) !== normalizeKey(currentItem.keyword))
+      .sort((a, b) => {
+        const sameA = a.category === currentItem.category ? 1 : 0;
+        const sameB = b.category === currentItem.category ? 1 : 0;
+        if (sameA !== sameB) return sameB - sameA;
+        return parseCpcFloat(b.cpcUsd) - parseCpcFloat(a.cpcUsd);
+      })
+      .slice(0, 3);
+
+    clusterBox.innerHTML = `
+      <div style="background:#eff6ff; border:1px solid #bfdbfe; border-radius:10px; padding:11px 12px; display:flex; flex-direction:column; gap:7px;">
+        <div style="font-size:12px; font-weight:800; color:#1e40af;">
+          🔗 수익 2~3배 '꼬리물기 시리즈' 추천 (인당 페이지뷰 ↑ = CPM 노출수익 ↑)
+        </div>
+        <p style="font-size:11px; color:#334155; line-height:1.5;">
+          방문자 1명이 글 1개만 보고 나가면 광고 3번 노출로 끝나지만, 아래 연관 주제를 세트로 발행해 <b>내 티스토리 내부링크</b>로 묶어주면 광고 노출(CPM)과 클릭 기회가 2~3배 늘어납니다.
+        </p>
+        ${related.map(r => `
+          <div style="background:#ffffff; border:1px solid #dbeafe; border-radius:7px; padding:7px 9px; display:flex; align-items:center; justify-content:space-between; gap:6px;">
+            <div style="min-width:0; flex:1;">
+              <div style="font-size:12px; font-weight:800; color:#0f172a; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${escapeHtml(r.keyword)}</div>
+              <div style="font-size:10.5px; color:#1d4ed8; font-weight:700;">단가 ${escapeHtml(r.cpcUsd)} · ${escapeHtml(r.badge || '')}</div>
+            </div>
+            <button type="button" class="btn-adblue btn-xs" onclick="openWriterForKeyword('${escapeHtml(r.keyword)}')">이어쓰기 →</button>
+          </div>
+        `).join('')}
+      </div>
+    `;
+  }
 }
 
 function scrollToPhotoCard(idx) {
@@ -4431,6 +4483,19 @@ function copyTistoryScheduleText() {
   copyPlainText(lines.join('\n'), '📅 티스토리 고단가 예약발행 계획표가 복사되었습니다!');
 }
 
+function calcAdsenseSim() {
+  const v = Math.max(0, parseFloat(document.getElementById('sim-visitors')?.value || '500'));
+  const pv = Math.max(1, parseFloat(document.getElementById('sim-pv')?.value || '1.8'));
+  const rpm = Math.max(0.5, parseFloat(document.getElementById('sim-rpm')?.value || '9'));
+  const dailyUsd = (v * pv / 1000) * rpm;
+  const monthlyUsd = dailyUsd * 30;
+  const monthlyKrw = Math.round(monthlyUsd * 1380);
+  const bar = document.getElementById('sim-result-bar');
+  if (bar) {
+    bar.innerHTML = `📈 일 총 페이지뷰 <b>${Math.round(v * pv).toLocaleString()} PV</b> → 일 예상 <b>$${dailyUsd.toFixed(1)}</b> · 월 예상 <b>$${Math.round(monthlyUsd).toLocaleString()} (약 ${monthlyKrw.toLocaleString()}원)</b>`;
+  }
+}
+
 // ==================== BOOTSTRAP ====================
 function initTistoryStudioApp() {
   CUSTOM_TS_ITEMS = safeGetJSON(TS_STORAGE_CUSTOM, []) || [];
@@ -4455,6 +4520,7 @@ function initTistoryStudioApp() {
 
   renderWriterView();
   renderSafetyChecklist();
+  calcAdsenseSim();
   syncLiveNaverPosts(true);
 }
 
