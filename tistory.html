@@ -4548,8 +4548,13 @@ function initTistoryStudioApp() {
 
   const writtenMap = getWrittenTistoryMap();
   const urlKw = new URLSearchParams(window.location.search).get('kw');
-  const requestedItem = urlKw ? getAllTistoryItems().find(it => normalizeKey(it.keyword) === normalizeKey(urlKw)) : null;
-  currentItem = requestedItem || getAllTistoryItems().find(it => !writtenMap[normalizeKey(it.keyword)]) || TISTORY_RADAR_DATA[0];
+  const allItems = getAllTistoryItems();
+  const requestedItem = urlKw ? allItems.find(it => normalizeKey(it.keyword) === normalizeKey(urlKw)) : null;
+  const starterOrder = ['연말정산부양가족인적공제기준', '자동차보험다이렉트비교견적', '알뜰폰번호이동요금제비교'];
+  const starterPick = starterOrder
+    .map(k => allItems.find(it => normalizeKey(it.keyword) === normalizeKey(k)))
+    .find(it => it && !writtenMap[normalizeKey(it.keyword)]);
+  currentItem = requestedItem || starterPick || allItems.find(it => !writtenMap[normalizeKey(it.keyword)]) || TISTORY_RADAR_DATA[0];
 
   renderWriterView();
   renderSafetyChecklist();
