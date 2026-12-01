@@ -69,13 +69,58 @@ jobs:
                   print("New blog posts detected! Updated live_posts.json:", len(all_posts))
               else:
                   print("No new blog posts (still", len(all_posts), "posts). Skipping commit.")
+
+          # Sync Tistory (giraffe-choi.tistory.com) new AdSense posts via official RSS
+          try:
+              import xml.etree.ElementTree as ET, re
+              ts_raw = urllib.request.urlopen(urllib.request.Request("https://giraffe-choi.tistory.com/rss", headers={"User-Agent": headers["User-Agent"]}), timeout=10).read().decode("utf-8", "ignore")
+              root = ET.fromstring(ts_raw)
+              ts_posts = []
+              for it in root.findall("./channel/item"):
+                  title = (it.findtext("title") or "").strip()
+                  link = (it.findtext("link") or "").strip()
+                  pub_date = (it.findtext("pubDate") or "").strip()
+                  cats = [c.text for c in it.findall("category") if c.text]
+                  desc_plain = re.sub(r"<[^>]+>", " ", it.findtext("description") or "")
+                  desc_plain = re.sub(r"\s+", " ", desc_plain).strip()
+                  # Only include new long-form info posts (exclude 2021-2022 legacy short diary posts)
+                  if any(yr in pub_date for yr in ("2021", "2022", "2023", "2024")) and len(desc_plain) < 1000:
+                      continue
+                  if link and title:
+                      ts_posts.append({
+                          "url": link,
+                          "title": title,
+                          "date": pub_date,
+                          "category": cats[0] if cats else "",
+                          "charLen": len(desc_plain)
+                      })
+              prev_ts_urls = []
+              if os.path.exists("live_tistory_posts.json"):
+                  try:
+                      prev_ts = json.load(open("live_tistory_posts.json", "r", encoding="utf-8"))
+                      prev_ts_urls = [p.get("url", "") for p in prev_ts.get("posts", [])]
+                  except Exception:
+                      pass
+              cur_ts_urls = [p["url"] for p in ts_posts]
+              if cur_ts_urls != prev_ts_urls:
+                  with open("live_tistory_posts.json", "w", encoding="utf-8") as f:
+                      json.dump({
+                          "ok": True,
+                          "blogUrl": "https://giraffe-choi.tistory.com",
+                          "blogTitle": "기린이야기",
+                          "legacyCount": 35,
+                          "posts": ts_posts
+                      }, f, ensure_ascii=False, indent=2)
+                  print("Updated live_tistory_posts.json:", len(ts_posts))
+          except Exception as e:
+              print("Tistory RSS sync warning:", e)
           PYEOF
       - name: Commit and push if new post detected
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          if ! git diff --quiet live_posts.json; then
-            git add live_posts.json
-            git commit -m "Auto-sync latest published Naver blog posts"
+          if ! git diff --quiet live_posts.json live_tistory_posts.json; then
+            git add live_posts.json live_tistory_posts.json
+            git commit -m "Auto-sync latest published Naver & Tistory blog posts"
             git push
           fi
