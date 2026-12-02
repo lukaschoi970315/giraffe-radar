@@ -3341,7 +3341,7 @@ function breakKoreanReadableLines(htmlStr, targetMax = 43) {
         const prevTwo = tk.slice(Math.max(0, i - 2), i);
         const isNaturalPause = /[,，]|(면|지만|는데|보니|가서|때문에|경우|있어|아니라|따라|에는|다면|거든|어서|아서|하고|하며|이나|부터|까지)$/.test(prevTwo);
         if (rem >= 10 && (curVisibleLen >= targetMax || (curVisibleLen >= 34 && isNaturalPause))) {
-          out = out.slice(0, -1) + '<br />';
+          out += '<br />';
           curVisibleLen = 0;
         }
       }
