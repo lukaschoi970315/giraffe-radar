@@ -1159,10 +1159,10 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
               </button>
             </div>
 
-            <div class="plan-switcher" role="group" aria-label="원고 설계 구조 선택">
-              <button type="button" id="plan-pill-1" class="plan-pill active" onclick="switchPlan(1)">Plan 1 · 구글 스니펫 정석</button>
-              <button type="button" id="plan-pill-2" class="plan-pill" onclick="switchPlan(2)">Plan 2 · 손익계산·비교형</button>
-              <button type="button" id="plan-pill-3" class="plan-pill" onclick="switchPlan(3)">Plan 3 · 실전 신청·체크형</button>
+            <div class="plan-switcher" role="group" aria-label="원고 문체·구성 스타일 선택">
+              <button type="button" id="plan-pill-1" class="plan-pill active" onclick="switchPlan(1)">스타일 A · 친근한 경험담형</button>
+              <button type="button" id="plan-pill-2" class="plan-pill" onclick="switchPlan(2)">스타일 B · 꼼꼼 비교노트형</button>
+              <button type="button" id="plan-pill-3" class="plan-pill" onclick="switchPlan(3)">스타일 C · 실전 해결가이드형</button>
             </div>
           </div>
 
@@ -1214,10 +1214,10 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
             <div class="pane-header-bar">
               <div class="widget-tabs-left">
                 <button type="button" id="wtab-btn-preview" class="widget-tab-btn active" onclick="switchWriterTab('preview')">
-                  📄 티스토리 본문 (H1 분리)
+                  📄 사람 말투 본문 (H1 분리)
                 </button>
                 <button type="button" id="wtab-btn-titles" class="widget-tab-btn" onclick="switchWriterTab('titles')">
-                  🎯 구글 SEO 제목 5종 · 슬러그
+                  🎯 자연스러운 제목 5종
                 </button>
                 <button type="button" id="wtab-btn-seo" class="widget-tab-btn" onclick="switchWriterTab('seo')">
                   🛡️ 애드센스 수익 · 정책 정밀진단
@@ -1235,7 +1235,13 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 
             <div class="studio-pane-scroll">
               <div id="wtab-preview" style="display:block;">
-                <div id="adsense-safety-live-banner" data-nosnippet="true" style="margin-bottom:10px;"></div>
+                <div id="adsense-safety-live-banner" data-nosnippet="true" style="margin-bottom:8px;"></div>
+                <div data-nosnippet="true" style="background:#fffbeb; border:1px solid #fde68a; border-radius:9px; padding:9px 12px; margin-bottom:10px; display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                  <span style="font-size:12px; font-weight:800; color:#92400e; white-space:nowrap;">💬 내 경험 한 줄 넣기 (AI 티 0% 비법):</span>
+                  <input id="personal-note-input" type="text" class="finder-input" style="flex:1; min-width:220px; padding:5px 9px; font-size:12px; background:#ffffff;"
+                         placeholder="비워둬도 자연스러운 일상 도입부가 들어가며, 직접 겪은 한 줄을 적으면 도입부에 바로 녹아듭니다!"
+                         oninput="handlePersonalNoteInput(this.value)" />
+                </div>
                 <div class="tistory-title-preview-box" data-nosnippet="true">
                   <div class="tistory-title-meta-row">
                     <span>📌 티스토리 [제목 입력칸] 전용 미리보기 · 본문 복사 시 자동 분리됨 (구글 단일 H1 준수)</span>
@@ -2819,25 +2825,198 @@ function buildSynthesizedKbForTopic(item) {
   };
 }
 
-// ==================== SEMANTIC TISTORY HTML BUILDER (ZERO H1 IN BODY!) ====================
+// ==================== HUMAN-VOICE & ANTI-FOOTPRINT TISTORY EDITORIAL ENGINE ====================
+const TS_STORAGE_PERSONAL_NOTES = 'giraffe_ts_personal_notes_v1';
+
+function getPersonalNoteForKeyword(kw) {
+  const map = safeGetJSON(TS_STORAGE_PERSONAL_NOTES, {}) || {};
+  return map[normalizeKey(kw)] || '';
+}
+
+function handlePersonalNoteInput(val) {
+  if (!currentItem) return;
+  const map = safeGetJSON(TS_STORAGE_PERSONAL_NOTES, {}) || {};
+  map[normalizeKey(currentItem.keyword)] = String(val || '');
+  safeSetJSON(TS_STORAGE_PERSONAL_NOTES, map);
+  renderArticlePreview();
+}
+
+const HUMAN_OPENERS_BY_KEYWORD = {
+  '연말정산부양가족인적공제기준': [
+    `날씨가 부쩍 추워지고 12월 달력을 넘기다 보면 회사에서 슬슬 연말정산 준비하라는 공지가 올라오죠. 매년 하는 건데도 막상 서류를 챙기려고 하면 부모님이나 아이들 <b>부양가족 인적공제</b> 기준부터 헷갈릴 때가 참 많더라고요.`,
+    `"따로 사시는 부모님도 올려도 괜찮나?", "어머니가 매달 국민연금을 조금 받으시는데 100만 원 기준에 걸리는 건 아닐까?" 싶어서 괜히 잘못 넣었다가 나중에 가산세 연락받을까 봐 아예 빼고 냈다는 분들도 주변에 꽤 계십니다. 특히 이번 2026년 귀속 연말정산은 출생연도 기준은 물론이고 자녀세액공제 나이, 신용카드 한도, 교육비 조건까지 바뀐 부분이 꽤 있어서 제가 직접 홈택스 안내자료를 보며 챙겨둔 핵심만 차근차근 정리해 봤어요.`
+  ],
+  '자동차보험다이렉트비교견적': [
+    `자동차보험 만기 안내 문자가 날아오면 "올해도 그냥 쓰던 데서 갱신할까, 아니면 다른 데 알아볼까" 한 번쯤 고민하게 되죠. 귀찮아서 작년 조건 그대로 연장했다가 나중에 주변 친구랑 보험료 비교해 보고 십만 원 넘게 차이 나서 속 쓰렸던 경험이 한 번쯤 있으실 거예요.`,
+    `같은 차종에 나이도 비슷한데 왜 이렇게 금액 차이가 나나 직접 비교견적을 돌려보니, 보험사마다 밀어주는 주행거리 환급률이나 티맵·네이버지도 안전운전 점수 기준이 생각보다 많이 다르더라고요. 설계사 수수료가 빠지는 다이렉트 기본 할인에 내 운전 습관에 맞는 특약 몇 가지만 제대로 겹쳐 넣어도 체감 금액이 확 내려가서, 갱신 전에 꼭 눌러봐야 할 항목들을 정리해 봤습니다.`
+  ],
+  '알뜰폰번호이동요금제비교': [
+    `매달 카드 명세서 볼 때마다 은근히 아까운 고정비 1순위가 휴대폰 통신비 아닐까 싶어요. 약정은 이미 끝났는데 귀찮아서 6~8만 원짜리 요금제를 그대로 쓰다 보면 1년이면 거뜬히 수십만 원이 그냥 빠져나가더라고요.`,
+    `막상 알뜰폰으로 옮겨보려고 찾아보면 '월 0원', '평생 1만 원대' 같은 광고가 너무 많아서 통화 품질이 떨어지진 않는지, 몇 달 뒤에 요금이 갑자기 오르는 건 아닌지 선뜻 손이 안 가기도 하죠. 통신 3사 망을 그대로 빌려 쓰는 구조부터 프로모션 기간 함정 피하는 법, 편의점 유심으로 집에서 5분 만에 개통하는 순서까지 알기 쉽게 풀어볼게요.`
+  ],
+  '주택담보대출대환대출조건': [
+    `매달 월급날마다 통장에서 제일 먼저 빠져나가는 주택담보대출 이자를 보면 한숨부터 나올 때가 있죠. 금리가 조금이라도 더 낮은 곳이 있다는데 막상 은행 창구 찾아가서 서류 떼고 중도상환수수료 계산할 생각을 하면 엄두가 안 나서 미루게 되더라고요.`,
+    `다행히 요즘은 은행권 중도상환수수료율 부담도 예전보다 많이 줄었고 스마트폰으로 대환 금리를 바로 비교해 볼 수 있어서, 금리 차이가 아주 크지 않아도 갈아타는 게 이득인 경우가 꽤 많아졌습니다. 다만 무조건 금리 숫자만 보고 옮겼다가는 인지세나 연말정산 이자공제 승계 조건에서 손해를 볼 수 있어서 미리 따져봐야 할 기준을 정리해 봤어요.`
+  ],
+  '실손보험세대별차이4세대전환': [
+    `예전에 들어둔 실손보험 갱신 안내장을 받아보고 깜짝 놀라신 분들 많으실 거예요. 몇 년 전만 해도 부담 없던 보험료가 어느새 월 10만 원을 훌쩍 넘어가니, 보험사에서 권하는 4세대 실손으로 지금이라도 갈아타야 하나 진짜 고민되더라고요.`,
+    `당장 매달 나가는 돈을 절반 이하로 줄일 수 있다는 말만 들으면 솔깃하지만, 내가 평소에 병원을 얼마나 자주 가는지 따져보지 않고 바꿨다가는 나중에 도수치료나 비급여 검사 받을 때 오히려 후회할 수도 있거든요. 1·2·3세대와 4세대가 실제로 어떻게 다른지, 어떤 분이 유지해야 유리한지 현실적인 기준으로 비교해 볼게요.`
+  ],
+  '국세청원클릭환급경정청구': [
+    `카톡이나 인스타 보다가 "숨은 세금 환급금 찾아가세요" 하는 민간 세무앱 광고 한 번쯤 눌러보셨을 거예요. 조회해 보니 돌려받을 돈이 있다고 해서 반가웠는데, 막상 신청하려니 환급액의 10~20%를 수수료로 떼어간다고 해서 멈칫하게 되죠.`,
+    `사실 국세청 홈택스에 들어가 보면 똑같이 최근 5년 치 못 받은 세금을 수수료 0원으로 직접 조회하고 돌려받을 수 있는 '원클릭 환급 신고' 메뉴가 따로 마련되어 있더라고요. 프리랜서 3.3% 세금이나 이직·퇴사하면서 놓쳤던 연말정산 공제를 안전하게 직접 챙기는 방법과 가산세 주의할 점까지 정리해 드릴게요.`
+  ],
+  '퇴직연금DC형DB형차이IRP': [
+    `회사 다니면서 퇴직연금이 DB형인지 DC형인지 크게 신경 안 쓰고 지내다가, 연말정산 시즌이나 이직·연봉 협상 철이 되면 문득 "내 퇴직금은 어느 쪽이 더 유리한 걸까?" 궁금해질 때가 있죠.`,
+    `주변 동기는 DC형으로 바꿔서 ETF 굴린다는데 나는 그냥 DB형으로 두는 게 맞는지, 또 연말정산 환급 때문에 많이들 만든다는 개인형 IRP 계좌는 얼마나 넣어야 세금을 아낄 수 있는지 처음엔 용어부터 어렵게 느껴지더라고요. 내 연봉 인상률을 기준으로 쉽게 판단하는 공식부터 차근차근 짚어볼게요.`
+  ],
+  '전세보증보험가입조건HUG': [
+    `전세집 구할 때 예전에는 집 상태랑 역까지 거리만 봤다면, 요즘은 "이 집 전세보증보험 가입이 확실히 되나요?"부터 먼저 물어보게 되죠. 큰돈이 묶이는 계약이다 보니 내 보증금을 안전하게 지킬 수 있는지가 무엇보다 중요해졌으니까요.`,
+    `그런데 막상 계약서 쓰려고 알아보면 HUG, HF, SGI 기관마다 조건도 다르고 '공시가격 126%' 같은 계산식까지 나와서 머리가 복잡해지더라고요. 계약금 넣기 전에 내가 직접 3분 만에 가입 가능 여부를 따져보는 공식과 지자체에서 보증료 최대 30만 원 돌려받는 방법까지 정리해 봤습니다.`
+  ]
+};
+
+function buildFallbackHumanOpener(kw, category, kb) {
+  const cat = String(category || '');
+  if (cat.includes('세무') || cat.includes('절세')) {
+    return [
+      `세금이나 공제 관련 내용은 매년 조금씩 기준이 바뀌다 보니, 막상 내 상황에 대입해 보려고 하면 용어부터 낯설어서 헷갈릴 때가 많죠. 특히 <b>${kw}</b> 같은 주제는 주변 말만 듣고 대충 넘겼다가 챙길 수 있는 환급 혜택을 놓치거나 반대로 나중에 수정신고를 해야 하는 경우가 종종 생기더라고요.`,
+      `저도 공식 안내 자료를 하나씩 대조해 보면서 실제로 가장 많이 헷갈리는 기준과 미리 챙겨두면 좋은 실무 포인트만 보기 편하게 추려봤습니다.`
+    ];
+  }
+  if (cat.includes('보험')) {
+    return [
+      `매달 빠져나가는 보험료나 병원비 환급 제도는 한 번 제대로 알아두면 생각보다 꽤 큰돈을 아낄 수 있는데도, 약관 글씨가 워낙 복잡해서 미뤄두기 쉬운 분야죠. 이번에는 많은 분들이 궁금해하시는 <b>${kw}</b> 기준을 현실적인 입장에서 짚어보려고 해요.`,
+      `단순히 좋다더라 하는 이야기 대신 내 조건에서 실제로 유리한지 따져보는 방법과 놓치기 쉬운 예외 조건까지 차근차근 정리해 봤습니다.`
+    ];
+  }
+  if (cat.includes('통신') || cat.includes('생활')) {
+    return [
+      `생활비를 줄이려고 가계부를 펼쳐보면 한 번만 손보면 매달 고정으로 지출을 아낄 수 있는 항목들이 눈에 띄죠. 그중에서도 <b>${kw}</b> 관련 내용은 처음 바꿀 때만 조금 신경 쓰면 일 년 내내 체감이 꽤 크더라고요.`,
+      `막상 신청하려고 할 때 헷갈리기 쉬운 조건들과 중간에 손해 보지 않고 깔끔하게 진행하는 순서를 알기 쉽게 정리해 볼게요.`
+    ];
+  }
+  return [
+    `금리나 대출, 금융 제도는 내 돈과 직결되는 문제인데도 은행이나 기관 안내문만 보면 말이 참 어렵게 적혀 있죠. 그래서 <b>${kw}</b> 조건을 알아보실 때도 내 경우에 정확히 해당되는지 한 번에 감이 안 올 때가 많더라고요.`,
+    `실제로 조회하고 준비할 때 어떤 숫자부터 먼저 확인해야 시간 낭비를 줄일 수 있는지 핵심 순서대로 쉽게 풀어봤습니다.`
+  ];
+}
+
+function humanizeKoreanProse(rawStr) {
+  let s = String(rawStr || '').trim();
+  if (!s) return '';
+  const swaps = [
+    [/단계별로 분석합니다\./g, '순서대로 살펴볼게요.'],
+    [/객관적으로 비교합니다\./g, '하나씩 비교해 볼게요.'],
+    [/한눈에 정리합니다\./g, '차근차근 정리해 봤어요.'],
+    [/상세히 정리합니다\./g, '알기 쉽게 정리해 드릴게요.'],
+    [/명확히 정리합니다\./g, '쉽게 풀어볼게요.'],
+    [/체계적으로 살펴보았습니다\./g, '하나씩 짚어봤는데요.'],
+    [/진행하시기 바랍니다\./g, '진행해 보시길 추천해요.'],
+    [/확인하시기 바랍니다\./g, '한 번 더 확인해 보세요.'],
+    [/바랍니다\./g, '좋습니다.'],
+    [/사례가 빈번합니다\./g, '경우가 주변에 꽤 많더라고요.'],
+    [/실수가 잦습니다\./g, '실수가 생각보다 많아요.'],
+    [/간과하기 쉬운/g, '깜빡하기 쉬운'],
+    [/간과:/g, '놓치는 경우:'],
+    [/사전 한도 조회가 필수입니다\./g, '미리 한도부터 조회해 보시는 게 좋아요.'],
+    [/필수입니다\./g, '꼭 챙겨두셔야 해요.'],
+    [/수행/g, '진행'],
+    [/차주가/g, '대출받은 본인이'],
+    [/불가능합니다\./g, '어렵습니다.'],
+    [/유리할 가능성이 높습니다\./g, '유리한 편이에요.'],
+    [/깔끔하게 처리됩니다\./g, '어렵지 않게 끝납니다.'],
+    [/예방법입니다\./g, '방법이더라고요.'],
+    [/수월합니다\./g, '훨씬 편해요.'],
+    [/깔끔합니다\./g, '마음이 편합니다.']
+  ];
+  for (const [pat, rep] of swaps) {
+    s = s.replace(pat, rep);
+  }
+  return s;
+}
+
+const TS_FONT_BODY = `'Pretendard-Regular', 'Nanum BarunGothic', 'Noto Sans KR', 'Malgun Gothic', sans-serif`;
+const TS_FONT_BOLD = `'Pretendard-Bold', 'Nanum BarunGothic', 'Noto Sans KR', 'Malgun Gothic', sans-serif`;
+const TS_SPACER_P = `<p data-ke-size="size16">&nbsp;</p>`;
+
+function formatNaturalHumanInline(rawStr) {
+  let s = humanizeKoreanProse(rawStr);
+  if (!s) return '';
+  if (/<(table|div|ul|ol|a|span)\b/i.test(s)) return s;
+
+  // Only bold short lead labels before colon (e.g., "기본공제 금액:") and quoted key phrases — ZERO automatic yellow highlighter spam!
+  const colonIdx = s.indexOf(':');
+  if (colonIdx > 1 && colonIdx <= 22 && !s.slice(0, colonIdx).includes('<')) {
+    s = `<b style="color: #0f172a;">${s.slice(0, colonIdx + 1)}</b>${s.slice(colonIdx + 1)}`;
+  }
+  s = s.replace(/'([^'<>]{2,24})'/g, `<b style="color: #0f172a;">'$1'</b>`);
+  return s;
+}
+
+function splitKoreanReadableChunks(rawParagraph) {
+  const clean = humanizeKoreanProse(rawParagraph).replace(/\s+/g, ' ').trim();
+  if (!clean) return [];
+  const sentences = clean.replace(/((?:다|요|음|됨|임|니다|세요|까요|죠|거든요|더라고요|데요)\.)\s+/g, '$1\n').split('\n').filter(Boolean);
+  const chunks = [];
+  let buf = '';
+  for (const sent of sentences) {
+    if (!buf) {
+      buf = sent;
+    } else if ((buf.length + sent.length) <= 135) {
+      buf += ' ' + sent;
+    } else {
+      chunks.push(buf);
+      buf = sent;
+    }
+  }
+  if (buf) chunks.push(buf);
+  return chunks;
+}
+
+function renderAiryTistoryParagraphs(rawParagraph) {
+  const chunks = splitKoreanReadableChunks(rawParagraph);
+  return chunks.map(ch => {
+    const rich = formatNaturalHumanInline(ch);
+    return `<p data-ke-size="size18" style="line-height: 1.95; word-break: keep-all; color: #222222;"><span style="font-family: ${TS_FONT_BODY}; color: #222222;">${rich}</span></p>`;
+  }).join(`\n  ${TS_SPACER_P}\n  `);
+}
+
+function humanizeHeadingText(hText) {
+  return String(hText || '')
+    .replace(/완벽 정리|총정리|완벽 비교|정밀 분석|심층 분석|핵심 프로세스|실전 프로세스/g, '')
+    .replace(/\s*및\s*분석$/g, '')
+    .replace(/분석$/g, '알아보기')
+    .replace(/비교$/g, '비교해 보기')
+    .replace(/절차$/g, '진행 순서')
+    .replace(/체크리스트$/g, '체크 포인트')
+    .replace(/\s{2,}/g, ' ')
+    .trim();
+}
+
 function getPlanAdjustedHeadings(kb, kw, plan) {
   if (plan === 2) {
     return [
-      `${kw} 조건별 손익 비교표 및 핵심 판정 기준`,
-      `신청 전 손실 막는 필수 주의사항 3가지 분석`,
-      `수수료·시간 아끼는 ${kw} 비대면 4단계 절차`,
-      `최종 실행 전 자가진단 체크리스트 및 사후 관리`
+      `${kw}, 내 조건에서는 어디까지 해당될까?`,
+      `모르고 지나치면 손해 보는 주의사항 몇 가지`,
+      `집에서 모바일로 간편하게 진행하는 순서`,
+      `마무리 전 한 번 더 짚어볼 체크 포인트`
     ];
   }
   if (plan === 3) {
     return [
-      `${kw} 대상 여부 1분 자가진단 및 자격 기준`,
-      `반려·불이익 예방을 위한 사전 점검 리스트`,
-      `초보자용 ${kw} 온라인 원스톱 4단계 가이드`,
-      `처리 완료 확인 및 연계 혜택 마무리 체크표`
+      `먼저 확인해 볼 ${kw} 기본 기준과 숫자들`,
+      `실제로 신청·조회해 보는 단계별 방법`,
+      `주변에서 제일 많이 헷갈려하는 실수 피하기`,
+      `진행 후 챙겨두면 좋은 마무리 팁`
     ];
   }
-  return [kb.sec1H2, kb.sec2H2, kb.sec3H2, kb.sec4H2];
+  return [
+    humanizeHeadingText(kb.sec1H2),
+    humanizeHeadingText(kb.sec2H2),
+    humanizeHeadingText(kb.sec3H2),
+    humanizeHeadingText(kb.sec4H2)
+  ];
 }
 
 function buildAdSlotBlock(slotNum, mode) {
@@ -2845,19 +3024,18 @@ function buildAdSlotBlock(slotNum, mode) {
   if (mode === 'preview') {
     if (!showAdSlotGuides) return '';
     const labels = {
-      1: '💰 [애드센스 황금 슬롯 ① · 상단 요약/목차 직후] 첫 스크롤 시야 95% 노출 구간 — 반응형 디스플레이 광고 권장 (실제 본문 복사 시 이 안내 박스는 절대 복사되지 않습니다)',
-      2: '💰 [애드센스 황금 슬롯 ② · 대주제 2 비교분석 직후] 독자가 조건을 확인하고 행동을 결정하는 최고 자연 CTR 구간 — 인아티클(In-article) 반응형 광고 권장',
-      3: '💰 [애드센스 황금 슬롯 ③ · 대주제 4 결론 직후 / FAQ 위] 정독 완료 고관여 독자 전환 구간 — 반응형 디스플레이 광고 권장'
+      1: '💰 [자동 광고 노출 구간 ①] 도입부 읽은 직후 시선이 머무는 자리 (복사 시 이 파란 안내선은 자동 제외됩니다)',
+      2: '💰 [자동 광고 노출 구간 ②] 비교표·주의사항 확인 직후 자연스럽게 배너가 들어가는 자리 (복사 시 자동 제외)',
+      3: '💰 [자동 광고 노출 구간 ③] 본문 정독 후 Q&A 전 전환율이 높은 자리 (복사 시 자동 제외)'
     };
     return `<div class="ts-ad-guide-banner" data-nosnippet="true">${labels[slotNum] || ''}</div>`;
   }
   if (mode === 'html') {
     if (s.injectAdCode && s.pubId && s.slotId) {
-      return `\n<!-- [애드센스 반응형 안전 슬롯 ${slotNum}] -->\n<div style="margin: 28px 0; text-align: center; min-height: 100px;">\n  <ins class="adsbygoogle" style="display:block" data-ad-client="${escapeHtml(s.pubId)}" data-ad-slot="${escapeHtml(s.slotId)}" data-ad-format="auto" data-full-width-responsive="true"></ins>\n  <script>(adsbygoogle = window.adsbygoogle || []).push({});<\/script>\n</div>\n`;
+      return `\n<div style="margin: 28px 0; text-align: center; min-height: 100px;">\n  <ins class="adsbygoogle" style="display:block" data-ad-client="${escapeHtml(s.pubId)}" data-ad-slot="${escapeHtml(s.slotId)}" data-ad-format="auto" data-full-width-responsive="true"></ins>\n  <script>(adsbygoogle = window.adsbygoogle || []).push({});<\/script>\n</div>\n`;
     }
-    return `\n<!-- [티스토리 애드센스 추천 위치 ${slotNum}: 반응형 인아티클/디스플레이 광고 슬롯] -->\n`;
+    return '';
   }
-  // mode === 'wysiwyg' -> 100% pure clean article with zero comments/boxes
   return '';
 }
 
@@ -2877,80 +3055,19 @@ function buildFaqJsonLdScript(faqs) {
   return `<script type="application/ld+json">\n${JSON.stringify(schema, null, 2)}\n<\/script>`;
 }
 
-const TS_FONT_BODY = `'Pretendard-Regular', 'Nanum BarunGothic', 'Noto Sans KR', 'Malgun Gothic', sans-serif`;
-const TS_FONT_BOLD = `'Pretendard-Bold', 'Nanum BarunGothic', 'Noto Sans KR', 'Malgun Gothic', sans-serif`;
-const TS_SPACER_P = `<p data-ke-size="size16">&nbsp;</p>`;
-
-function formatTistoryInlineEmphasis(rawStr, allowHighlighter = true) {
-  let s = String(rawStr || '').trim();
-  if (!s) return '';
-  if (/<(table|div|ul|ol|a|span)\b/i.test(s)) return s;
-
-  let prefixHtml = '';
-  const colonIdx = s.indexOf(':');
-  if (colonIdx > 1 && colonIdx <= 24 && !s.slice(0, colonIdx).includes('<')) {
-    prefixHtml = `<b style="color: #0f172a;">${s.slice(0, colonIdx + 1)}</b>`;
-    s = s.slice(colonIdx + 1);
-  }
-
-  // 1. Tasteful cream-yellow highlighter on up to 2 key money/rate/age/date figures per chunk
-  if (allowHighlighter) {
-    let hiCount = 0;
-    const numPattern = /((?:연간?\s*|총급여액?\s*|최대\s*|최소\s*|만\s*|약\s*)?\d[\d,.~～\-]*(?:\s*(?:만\s*원|억\s*원|천만\s*원|원|%p|%|세\s*이상|세\s*이하|세\s*미만|년\s*이전|년\s*이후|년\s*이내|개월))(?:\s*(?:이하|이상|미만|초과|한도|공제|환급))?)/g;
-    s = s.replace(numPattern, (match) => {
-      if (hiCount >= 2 || match.length < 3) return `<b style="color: #0f172a;">${match}</b>`;
-      hiCount++;
-      return `<span style="background-color: #fef3c7; color: #111827; padding: 1px 4px;"><b>${match}</b></span>`;
-    });
-  }
-
-  // 2. Bold single-quoted key concepts: '부양가족 인적공제'
-  s = s.replace(/'([^'<>]{2,26})'/g, `<b style="color: #0f172a;">'$1'</b>`);
-
-  return prefixHtml + s;
-}
-
-function splitKoreanReadableChunks(rawParagraph) {
-  const clean = String(rawParagraph || '').replace(/\s+/g, ' ').trim();
-  if (!clean) return [];
-  const sentences = clean.replace(/((?:다|요|음|됨|임|니다|세요|까요)\.)\s+/g, '$1\n').split('\n').filter(Boolean);
-  const chunks = [];
-  let buf = '';
-  for (const sent of sentences) {
-    if (!buf) {
-      buf = sent;
-    } else if ((buf.length + sent.length) <= 130) {
-      buf += ' ' + sent;
-    } else {
-      chunks.push(buf);
-      buf = sent;
-    }
-  }
-  if (buf) chunks.push(buf);
-  return chunks;
-}
-
-function renderAiryTistoryParagraphs(rawParagraph) {
-  const chunks = splitKoreanReadableChunks(rawParagraph);
-  return chunks.map(ch => {
-    const rich = formatTistoryInlineEmphasis(ch, true);
-    return `<p data-ke-size="size18" style="line-height: 2.0; word-break: keep-all; color: #1e293b;"><span style="font-family: ${TS_FONT_BODY}; color: #1e293b;">${rich}</span></p>`;
-  }).join(`\n  ${TS_SPACER_P}\n  `);
-}
-
 function buildTistoryInternalLinksBoxHtml() {
   const myPosts = (loadTsSettings().myPosts || []).filter(p => p && p.url && !/naver\.com/i.test(p.url));
   if (!myPosts.length) return '';
   const items = myPosts.slice(0, 3).map(p =>
-    `<p data-ke-size="size16" style="line-height: 1.85; margin: 4px 0;"><span style="font-family: ${TS_FONT_BODY};">👉 <a href="${escapeHtml(p.url)}" target="_blank" rel="noopener" style="color: #1d4ed8; text-decoration: underline;"><b>${escapeHtml(p.title)}</b></a></span></p>`
+    `<p data-ke-size="size16" style="line-height: 1.85; margin: 4px 0;"><span style="font-family: ${TS_FONT_BODY};">· <a href="${escapeHtml(p.url)}" target="_blank" rel="noopener" style="color: #1d4ed8; text-decoration: underline;"><b>${escapeHtml(p.title)}</b></a></span></p>`
   ).join('\n          ');
   return `
   ${TS_SPACER_P}
-  <table data-ke-align="alignLeft" style="width: 100%; border-collapse: collapse; border: 1px solid #bfdbfe;">
+  <table data-ke-align="alignLeft" style="width: 100%; border-collapse: collapse; border: 1px solid #e2e8f0;">
     <tbody>
       <tr>
-        <td style="background-color: #eff6ff; border: 1px solid #bfdbfe; border-left: 5px solid #1d4ed8; padding: 16px 18px; line-height: 1.85;">
-          <p data-ke-size="size16" style="line-height: 1.7;"><span style="font-family: ${TS_FONT_BOLD}; color: #1e3a8a;"><b>📌 함께 읽으면 돈 아끼는 연관 가이드</b></span></p>
+        <td style="background-color: #f8fafc; border: 1px solid #e2e8f0; padding: 15px 18px; line-height: 1.85;">
+          <p data-ke-size="size16" style="line-height: 1.7;"><span style="font-family: ${TS_FONT_BOLD}; color: #0f172a;"><b>함께 읽어보면 도움 되는 글</b></span></p>
           ${items}
         </td>
       </tr>
@@ -2963,103 +3080,131 @@ function buildTistoryArticleHtml(item, plan = 1, mode = 'wysiwyg') {
   const kb = item._customRewrittenKb || buildSynthesizedKbForTopic(item);
   const h2s = getPlanAdjustedHeadings(kb, item.keyword, plan);
 
+  // Rotate subtle editorial phrases by keyword length so consecutive posts never look cookie-cutter!
+  const seed = (item.keyword || '').length + plan;
+  const memoTitles = [
+    '본격적으로 보기 전에 핵심만 짧게 메모해 두면요',
+    '바쁘신 분들을 위해 중요한 요점만 먼저 추려봤어요',
+    '오늘 내용 중 꼭 기억해 둘 핵심 포인트'
+  ];
+  const faqHeadings = [
+    '주변에서 자주 헷갈려하는 질문 몇 가지',
+    '실제로 많이 물어보시는 궁금증 정리',
+    '진행하다 막히기 쉬운 질문 모음'
+  ];
+  const sub22Titles = [
+    '함께 알아두면 도움 되는 예외·절약 포인트',
+    '미리 챙겨두면 손해 안 보는 실무 팁',
+    '신청 전에 한 번 더 살펴볼 기준'
+  ];
+  const sub32Titles = [
+    '진행할 때 시간 아끼는 소소한 팁',
+    '서류나 인증 과정에서 막히지 않는 요령',
+    '실제로 해볼 때 챙기면 편한 부분들'
+  ];
+  const sub42Titles = [
+    '마무리 후 같이 챙겨보면 좋은 것들',
+    '혹시 놓쳤거나 잘못 신청했을 때 대처법',
+    '이후 관리할 때 기억해 둘 점'
+  ];
+
+  // 1. Human life-scene intro + optional user 1-liner
+  const openerPair = HUMAN_OPENERS_BY_KEYWORD[item.keyword] || buildFallbackHumanOpener(item.keyword, item.category, kb);
+  const personalNote = getPersonalNoteForKeyword(item.keyword).trim();
+  const personalHtml = personalNote
+    ? `\n  ${TS_SPACER_P}\n  <p data-ke-size="size18" style="line-height: 1.95; word-break: keep-all; color: #222222;"><span style="font-family: ${TS_FONT_BODY}; color: #222222;">${escapeHtml(personalNote)}</span></p>`
+    : '';
+
+  const introHtml = `${renderAiryTistoryParagraphs(openerPair[0])}${personalHtml}\n  ${TS_SPACER_P}\n  ${renderAiryTistoryParagraphs(openerPair[1])}`;
+
+  // 2. Calm, clean summary note (no highlighter spam, no robotic numbering)
   const takeawaysHtml = (kb.keyTakeaways || []).map(t =>
-    `<p data-ke-size="size16" style="line-height: 1.9; word-break: keep-all;"><span style="font-family: ${TS_FONT_BODY}; color: #1e293b;">✔ ${formatTistoryInlineEmphasis(t, true)}</span></p>`
+    `<p data-ke-size="size16" style="line-height: 1.85; word-break: keep-all;"><span style="font-family: ${TS_FONT_BODY}; color: #334155;">• ${formatNaturalHumanInline(t)}</span></p>`
   ).join('\n          ');
 
-  const compareHeadCells = (kb.compareHeaders || ['구분', '기존 방식', '최적화 기준']).map(h =>
-    `<th style="background-color: #0f172a; color: #ffffff; padding: 12px 13px; border: 1px solid #334155; font-size: 15px; font-weight: 700; text-align: left; line-height: 1.5;"><span style="font-family: ${TS_FONT_BOLD}; color: #ffffff;"><b>${h}</b></span></th>`
-  ).join('');
-
-  const compareBodyRows = (kb.compareRows || []).map((row, rIdx) => {
-    const bg = rIdx % 2 === 0 ? '#ffffff' : '#f8fafc';
-    const cells = row.map((cell, cIdx) =>
-      `<td style="background-color: ${bg}; padding: 12px 13px; border: 1px solid #cbd5e1; font-size: 15px; color: ${cIdx === 0 ? '#0f172a' : '#1e293b'}; line-height: 1.75; word-break: keep-all;"><span style="font-family: ${TS_FONT_BODY}; color: ${cIdx === 0 ? '#0f172a' : '#1e293b'};">${cIdx === 0 ? `<b>${cell}</b>` : formatTistoryInlineEmphasis(cell, false)}</span></td>`
-    ).join('');
-    return `<tr>${cells}</tr>`;
-  }).join('\n      ');
-
-  const mistakesHtml = (kb.sec2Mistakes || []).map(m => {
-    const idx = m.indexOf(':');
-    if (idx > 0 && idx < 36) {
-      return `<p data-ke-size="size16" style="line-height: 1.9; word-break: keep-all;"><span style="font-family: ${TS_FONT_BODY}; color: #1e293b;">⚠️ <b style="color: #9a3412;">${m.slice(0, idx + 1)}</b>${formatTistoryInlineEmphasis(m.slice(idx + 1), true)}</span></p>`;
-    }
-    return `<p data-ke-size="size16" style="line-height: 1.9; word-break: keep-all;"><span style="font-family: ${TS_FONT_BODY}; color: #1e293b;">⚠️ ${formatTistoryInlineEmphasis(m, true)}</span></p>`;
-  }).join(`\n          ${TS_SPACER_P}\n          `);
-
-  const stepsRows = (kb.steps || []).map((st, idx) => {
-    const bg = idx % 2 === 0 ? '#ffffff' : '#f8fafc';
-    return `<tr>
-        <td style="background-color: ${bg}; padding: 12px 13px; border: 1px solid #cbd5e1; color: #ea580c; white-space: nowrap; font-size: 14.5px; line-height: 1.6;"><span style="font-family: ${TS_FONT_BOLD}; color: #ea580c;"><b>STEP ${idx + 1}</b></span></td>
-        <td style="background-color: ${bg}; padding: 12px 13px; border: 1px solid #cbd5e1; color: #0f172a; font-size: 15px; line-height: 1.7; word-break: keep-all;"><span style="font-family: ${TS_FONT_BOLD}; color: #0f172a;"><b>${st.title}</b></span></td>
-        <td style="background-color: ${bg}; padding: 12px 13px; border: 1px solid #cbd5e1; color: #1e293b; font-size: 15px; line-height: 1.75; word-break: keep-all;"><span style="font-family: ${TS_FONT_BODY}; color: #1e293b;">${formatTistoryInlineEmphasis(st.desc, false)}</span></td>
-      </tr>`;
-  }).join('\n      ');
-
-  const checklistItems = (kb.checklist || []).map(c =>
-    `<p data-ke-size="size16" style="line-height: 1.9; word-break: keep-all;"><span style="font-family: ${TS_FONT_BODY}; color: #064e3b;">☑️ <b>${c}</b></span></p>`
-  ).join('\n          ');
-
-  const faqItemsHtml = (kb.faqs || []).map((f, idx) => `
-  <table data-ke-align="alignLeft" style="width: 100%; border-collapse: collapse; border: 1px solid #cbd5e1;">
+  const topSummaryCard = plan === 2 ? `
+  <table data-ke-align="alignLeft" style="width: 100%; border-collapse: collapse; border: 1px solid #e2e8f0;">
     <tbody>
       <tr>
-        <td style="background-color: #f8fafc; border: 1px solid #cbd5e1; border-left: 4px solid #0f172a; padding: 15px 18px; line-height: 1.9; word-break: keep-all;">
-          <p data-ke-size="size18" style="line-height: 1.7;"><span style="font-family: ${TS_FONT_BOLD}; color: #0f172a;"><b>Q${idx + 1}. ${f.q}</b></span></p>
-          <p data-ke-size="size16" style="line-height: 1.9;"><span style="font-family: ${TS_FONT_BODY}; color: #1e293b;"><b style="color: #ea580c;">A.</b> ${formatTistoryInlineEmphasis(f.a, true)}</span></p>
+        <td style="background-color: #f8fafc; border: 1px solid #e2e8f0; padding: 14px 18px; line-height: 1.85;">
+          <p data-ke-size="size16" style="line-height: 1.7;"><span style="font-family: ${TS_FONT_BOLD}; color: #0f172a;"><b>오늘 살펴볼 순서</b></span></p>
+          <p data-ke-size="size16" style="line-height: 1.85;"><span style="font-family: ${TS_FONT_BODY}; color: #334155;">1) ${h2s[0]}</span></p>
+          <p data-ke-size="size16" style="line-height: 1.85;"><span style="font-family: ${TS_FONT_BODY}; color: #334155;">2) ${h2s[1]}</span></p>
+          <p data-ke-size="size16" style="line-height: 1.85;"><span style="font-family: ${TS_FONT_BODY}; color: #334155;">3) ${h2s[2]}</span></p>
+          <p data-ke-size="size16" style="line-height: 1.85;"><span style="font-family: ${TS_FONT_BODY}; color: #334155;">4) ${h2s[3]}</span></p>
         </td>
       </tr>
     </tbody>
-  </table>`).join(`\n  ${TS_SPACER_P}\n`);
-
-  // Zero clickable external links (prevents Daum external-link penalty & keeps 100% of reader clicks on-site / AdSense)
-  const sourcesHtml = (kb.sources || []).map((s, i) =>
-    `<p data-ke-size="size14" style="line-height: 1.75;"><span style="font-family: ${TS_FONT_BODY}; color: #475569;">• [${i + 1}] ${escapeHtml(s.label)} (공식 법령·안내 기준)</span></p>`
-  ).join('\n          ');
-
-  const renderH2 = (id, num, text) =>
-    `<h2 id="${id}" data-ke-size="size26" style="font-size: 22px; line-height: 1.45; color: #0f172a; border-bottom: 2px solid #fed7aa; padding-bottom: 8px;"><span style="font-family: ${TS_FONT_BOLD}; color: #ea580c;"><b>▎</b></span><span style="font-family: ${TS_FONT_BOLD}; color: #0f172a;"><b>${num}. ${text}</b></span></h2>`;
-
-  const renderH3 = (num, text) =>
-    `<h3 data-ke-size="size23" style="font-size: 18.5px; line-height: 1.5; color: #1e293b;"><span style="font-family: ${TS_FONT_BOLD}; color: #1d4ed8;"><b>✔ ${num}</b></span> <span style="font-family: ${TS_FONT_BOLD}; color: #0f172a;"><b>${text}</b></span></h3>`;
-
-  const jsonLdHtml = mode === 'html' ? '\n' + buildFaqJsonLdScript(kb.faqs) : '';
-
-  return `<div style="font-family: ${TS_FONT_BODY}; color: #1e293b; line-height: 2.0; font-size: 17px; word-break: keep-all;">
-  ${renderAiryTistoryParagraphs(kb.lead1)}
-  ${TS_SPACER_P}
-  ${renderAiryTistoryParagraphs(kb.lead2)}
-  ${TS_SPACER_P}
-  <table data-ke-align="alignLeft" style="width: 100%; border-collapse: collapse; border: 1px solid #fdba74;">
+  </table>` : `
+  <table data-ke-align="alignLeft" style="width: 100%; border-collapse: collapse; border: 1px solid #e2e8f0;">
     <tbody>
       <tr>
-        <td style="background-color: #fff7ed; border: 1px solid #fdba74; border-left: 5px solid #ea580c; padding: 16px 18px; line-height: 1.9;">
-          <p data-ke-size="size18" style="line-height: 1.7;"><span style="font-family: ${TS_FONT_BOLD}; color: #9a3412;"><b>📌 바쁜 분들을 위한 30초 핵심 요약</b></span></p>
+        <td style="background-color: #fafaf9; border: 1px solid #e7e5e4; border-left: 4px solid #ea580c; padding: 15px 18px; line-height: 1.85;">
+          <p data-ke-size="size16" style="line-height: 1.75;"><span style="font-family: ${TS_FONT_BOLD}; color: #0f172a;"><b>${memoTitles[seed % memoTitles.length]}</b></span></p>
           ${takeawaysHtml}
         </td>
       </tr>
     </tbody>
-  </table>
+  </table>`;
+
+  // 3. Clean comparison table
+  const compareHeadCells = (kb.compareHeaders || ['구분', '기존 방식', '비교 기준']).map(h =>
+    `<th style="background-color: #f1f5f9; color: #0f172a; padding: 11px 13px; border: 1px solid #cbd5e1; font-size: 15px; text-align: left; line-height: 1.5;"><span style="font-family: ${TS_FONT_BOLD}; color: #0f172a;"><b>${h}</b></span></th>`
+  ).join('');
+
+  const compareBodyRows = (kb.compareRows || []).map((row, rIdx) => {
+    const bg = rIdx % 2 === 0 ? '#ffffff' : '#fafafa';
+    const cells = row.map((cell, cIdx) =>
+      `<td style="background-color: ${bg}; padding: 11px 13px; border: 1px solid #cbd5e1; font-size: 15px; color: #222222; line-height: 1.75; word-break: keep-all;"><span style="font-family: ${TS_FONT_BODY}; color: #222222;">${cIdx === 0 ? `<b>${cell}</b>` : formatNaturalHumanInline(cell)}</span></td>`
+    ).join('');
+    return `<tr>${cells}</tr>`;
+  }).join('\n      ');
+
+  // 4. Natural bullet paragraphs for common mistakes (no garish warning box spam — reads like natural prose list!)
+  const mistakesProseHtml = (kb.sec2Mistakes || []).map((m, idx) => {
+    const cIdx = m.indexOf(':');
+    if (cIdx > 0 && cIdx < 36) {
+      return `<p data-ke-size="size18" style="line-height: 1.95; word-break: keep-all; color: #222222;"><span style="font-family: ${TS_FONT_BODY}; color: #222222;"><b>${idx + 1}) ${m.slice(0, cIdx + 1)}</b>${humanizeKoreanProse(m.slice(cIdx + 1))}</span></p>`;
+    }
+    return `<p data-ke-size="size18" style="line-height: 1.95; word-break: keep-all; color: #222222;"><span style="font-family: ${TS_FONT_BODY}; color: #222222;"><b>${idx + 1})</b> ${humanizeKoreanProse(m)}</span></p>`;
+  }).join(`\n  ${TS_SPACER_P}\n  `);
+
+  // 5. Clean steps table
+  const stepsRows = (kb.steps || []).map((st, idx) => {
+    const bg = idx % 2 === 0 ? '#ffffff' : '#fafafa';
+    const cleanStepTitle = String(st.title || '').replace(/^\d+단계:\s*/, '');
+    return `<tr>
+        <td style="background-color: ${bg}; padding: 11px 13px; border: 1px solid #cbd5e1; color: #0f172a; white-space: nowrap; font-size: 14.5px; line-height: 1.6;"><span style="font-family: ${TS_FONT_BOLD}; color: #ea580c;"><b>순서 ${idx + 1}</b></span></td>
+        <td style="background-color: ${bg}; padding: 11px 13px; border: 1px solid #cbd5e1; color: #0f172a; font-size: 15px; line-height: 1.7; word-break: keep-all;"><span style="font-family: ${TS_FONT_BOLD}; color: #0f172a;"><b>${cleanStepTitle}</b></span></td>
+        <td style="background-color: ${bg}; padding: 11px 13px; border: 1px solid #cbd5e1; color: #222222; font-size: 15px; line-height: 1.75; word-break: keep-all;"><span style="font-family: ${TS_FONT_BODY}; color: #222222;">${humanizeKoreanProse(st.desc)}</span></td>
+      </tr>`;
+  }).join('\n      ');
+
+  // 6. Calm checklist box
+  const checklistItems = (kb.checklist || []).map(c =>
+    `<p data-ke-size="size16" style="line-height: 1.85; word-break: keep-all;"><span style="font-family: ${TS_FONT_BODY}; color: #1e293b;">✓ ${humanizeKoreanProse(c)}</span></p>`
+  ).join('\n          ');
+
+  // 7. Natural Q&A (plain conversational Q&A without 3 heavy boxes stacked)
+  const faqItemsHtml = (kb.faqs || []).map((f) => `
+  <p data-ke-size="size18" style="line-height: 1.85; word-break: keep-all;"><span style="font-family: ${TS_FONT_BOLD}; color: #0f172a;"><b>Q. ${f.q}</b></span></p>
+  <p data-ke-size="size18" style="line-height: 1.95; word-break: keep-all;"><span style="font-family: ${TS_FONT_BODY}; color: #222222;">${humanizeKoreanProse(f.a)}</span></p>`).join(`\n  ${TS_SPACER_P}\n`);
+
+  const sourcesLine = (kb.sources || []).map(s => escapeHtml(s.label.split(' - ')[0])).join(' · ');
+
+  // Clean un-numbered H2 & H3 (zero textbook 1-1 / 2-2 numbering!)
+  const renderH2 = (id, text) =>
+    `<h2 id="${id}" data-ke-size="size26" style="font-size: 22px; line-height: 1.45; color: #0f172a; border-bottom: 2px solid #e2e8f0; padding-bottom: 8px;"><span style="font-family: ${TS_FONT_BOLD}; color: #0f172a;"><b>${text}</b></span></h2>`;
+
+  const renderH3 = (text) =>
+    `<h3 data-ke-size="size23" style="font-size: 18.5px; line-height: 1.5; color: #1e293b;"><span style="font-family: ${TS_FONT_BOLD}; color: #1e293b;"><b>${humanizeHeadingText(text)}</b></span></h3>`;
+
+  const jsonLdHtml = mode === 'html' ? '\n' + buildFaqJsonLdScript(kb.faqs) : '';
+
+  const sec1Block = `
+  ${renderH2('ts-sec-1', h2s[0])}
   ${TS_SPACER_P}
-  <table data-ke-align="alignLeft" style="width: 100%; border-collapse: collapse; border: 1px solid #cbd5e1;">
-    <tbody>
-      <tr>
-        <td style="background-color: #f8fafc; border: 1px solid #cbd5e1; padding: 14px 18px; line-height: 1.9;">
-          <p data-ke-size="size16" style="line-height: 1.7;"><span style="font-family: ${TS_FONT_BOLD}; color: #0f172a;"><b>📑 본문 빠른 목차 (클릭 시 바로 이동)</b></span></p>
-          <p data-ke-size="size16" style="line-height: 1.9;"><span style="font-family: ${TS_FONT_BODY};">1. <a href="#ts-sec-1" style="color: #1d4ed8; text-decoration: none;"><b>${h2s[0]}</b></a></span></p>
-          <p data-ke-size="size16" style="line-height: 1.9;"><span style="font-family: ${TS_FONT_BODY};">2. <a href="#ts-sec-2" style="color: #1d4ed8; text-decoration: none;"><b>${h2s[1]}</b></a></span></p>
-          <p data-ke-size="size16" style="line-height: 1.9;"><span style="font-family: ${TS_FONT_BODY};">3. <a href="#ts-sec-3" style="color: #1d4ed8; text-decoration: none;"><b>${h2s[2]}</b></a></span></p>
-          <p data-ke-size="size16" style="line-height: 1.9;"><span style="font-family: ${TS_FONT_BODY};">4. <a href="#ts-sec-4" style="color: #1d4ed8; text-decoration: none;"><b>${h2s[3]}</b></a></span></p>
-          <p data-ke-size="size16" style="line-height: 1.9;"><span style="font-family: ${TS_FONT_BODY};">5. <a href="#ts-sec-faq" style="color: #1d4ed8; text-decoration: none;"><b>자주 묻는 질문 (FAQ)</b></a></span></p>
-        </td>
-      </tr>
-    </tbody>
-  </table>
-  ${buildAdSlotBlock(1, mode)}
-  ${TS_SPACER_P}
-  ${renderH2('ts-sec-1', 1, h2s[0])}
-  ${TS_SPACER_P}
-  ${renderH3('1-1.', kb.sec1Sub1Title)}
+  ${renderH3(kb.sec1Sub1Title)}
   ${renderAiryTistoryParagraphs(kb.sec1Sub1Body)}
   ${TS_SPACER_P}
   <table data-ke-align="alignLeft" style="width: 100%; border-collapse: collapse; border: 1px solid #cbd5e1;">
@@ -3071,37 +3216,29 @@ function buildTistoryArticleHtml(item, plan = 1, mode = 'wysiwyg') {
     </tbody>
   </table>
   ${TS_SPACER_P}
-  ${renderH3('1-2.', kb.sec1Sub2Title)}
-  ${renderAiryTistoryParagraphs(kb.sec1Sub2Body)}
+  ${renderH3(kb.sec1Sub2Title)}
+  ${renderAiryTistoryParagraphs(kb.sec1Sub2Body)}`;
+
+  const sec2Block = `
+  ${renderH2('ts-sec-2', plan === 3 ? h2s[2] : h2s[1])}
   ${TS_SPACER_P}
-  ${renderH2('ts-sec-2', 2, h2s[1])}
-  ${TS_SPACER_P}
-  ${renderH3('2-1.', kb.sec2MistakeTitle)}
-  <table data-ke-align="alignLeft" style="width: 100%; border-collapse: collapse; border: 1px solid #fde68a;">
-    <tbody>
-      <tr>
-        <td style="background-color: #fffbeb; border: 1px solid #fde68a; border-left: 5px solid #d97706; padding: 16px 18px; line-height: 1.9;">
-          ${mistakesHtml}
-        </td>
-      </tr>
-    </tbody>
-  </table>
+  ${renderH3(kb.sec2MistakeTitle)}
+  ${mistakesProseHtml}
   ${TS_SPACER_P}
   ${renderAiryTistoryParagraphs(kb.sec2Sub1Body)}
   ${TS_SPACER_P}
-  ${renderH3('2-2.', '사전 준비 요건 및 공식 기준 확인 방법')}
-  ${renderAiryTistoryParagraphs(kb.sec2Sub2Body)}
-  ${buildAdSlotBlock(2, mode)}
+  ${renderH3(sub22Titles[seed % sub22Titles.length])}
+  ${renderAiryTistoryParagraphs(kb.sec2Sub2Body)}`;
+
+  const sec3Block = `
+  ${renderH2('ts-sec-3', plan === 3 ? h2s[1] : h2s[2])}
   ${TS_SPACER_P}
-  ${renderH2('ts-sec-3', 3, h2s[2])}
-  ${TS_SPACER_P}
-  ${renderH3('3-1.', '온라인·모바일 비대면 4단계 실행 순서')}
   <table data-ke-align="alignLeft" style="width: 100%; border-collapse: collapse; border: 1px solid #cbd5e1;">
     <thead>
       <tr>
-        <th style="background-color: #1e293b; color: #ffffff; padding: 11px 13px; border: 1px solid #334155; font-size: 14.5px; text-align: left;"><span style="font-family: ${TS_FONT_BOLD}; color: #ffffff;"><b>단계</b></span></th>
-        <th style="background-color: #1e293b; color: #ffffff; padding: 11px 13px; border: 1px solid #334155; font-size: 14.5px; text-align: left;"><span style="font-family: ${TS_FONT_BOLD}; color: #ffffff;"><b>핵심 절차</b></span></th>
-        <th style="background-color: #1e293b; color: #ffffff; padding: 11px 13px; border: 1px solid #334155; font-size: 14.5px; text-align: left;"><span style="font-family: ${TS_FONT_BOLD}; color: #ffffff;"><b>세부 실행 내용</b></span></th>
+        <th style="background-color: #f1f5f9; color: #0f172a; padding: 11px 13px; border: 1px solid #cbd5e1; font-size: 14.5px; text-align: left;"><span style="font-family: ${TS_FONT_BOLD}; color: #0f172a;"><b>단계</b></span></th>
+        <th style="background-color: #f1f5f9; color: #0f172a; padding: 11px 13px; border: 1px solid #cbd5e1; font-size: 14.5px; text-align: left;"><span style="font-family: ${TS_FONT_BOLD}; color: #0f172a;"><b>진행 항목</b></span></th>
+        <th style="background-color: #f1f5f9; color: #0f172a; padding: 11px 13px; border: 1px solid #cbd5e1; font-size: 14.5px; text-align: left;"><span style="font-family: ${TS_FONT_BOLD}; color: #0f172a;"><b>확인할 내용</b></span></th>
       </tr>
     </thead>
     <tbody>
@@ -3111,16 +3248,17 @@ function buildTistoryArticleHtml(item, plan = 1, mode = 'wysiwyg') {
   ${TS_SPACER_P}
   ${renderAiryTistoryParagraphs(kb.sec3Sub1Body)}
   ${TS_SPACER_P}
-  ${renderH3('3-2.', '승인 속도 단축 및 누락 방지 실무 팁')}
-  ${renderAiryTistoryParagraphs(kb.sec3Sub2Body)}
+  ${renderH3(sub32Titles[seed % sub32Titles.length])}
+  ${renderAiryTistoryParagraphs(kb.sec3Sub2Body)}`;
+
+  const sec4Block = `
+  ${renderH2('ts-sec-4', h2s[3])}
   ${TS_SPACER_P}
-  ${renderH2('ts-sec-4', 4, h2s[3])}
-  ${TS_SPACER_P}
-  ${renderH3('4-1.', '최종 실행 전 필수 자가진단 체크리스트')}
-  <table data-ke-align="alignLeft" style="width: 100%; border-collapse: collapse; border: 1px solid #a7f3d0;">
+  <table data-ke-align="alignLeft" style="width: 100%; border-collapse: collapse; border: 1px solid #e2e8f0;">
     <tbody>
       <tr>
-        <td style="background-color: #ecfdf5; border: 1px solid #a7f3d0; border-left: 5px solid #059669; padding: 16px 18px; line-height: 1.9;">
+        <td style="background-color: #f8fafc; border: 1px solid #e2e8f0; border-left: 4px solid #475569; padding: 15px 18px; line-height: 1.85;">
+          <p data-ke-size="size16" style="line-height: 1.75;"><span style="font-family: ${TS_FONT_BOLD}; color: #0f172a;"><b>마무리 전 간단 체크</b></span></p>
           ${checklistItems}
         </td>
       </tr>
@@ -3129,25 +3267,31 @@ function buildTistoryArticleHtml(item, plan = 1, mode = 'wysiwyg') {
   ${TS_SPACER_P}
   ${renderAiryTistoryParagraphs(kb.sec4Sub1Body)}
   ${TS_SPACER_P}
-  ${renderH3('4-2.', '사후 관리 및 연계 제도 활용 정리')}
-  ${renderAiryTistoryParagraphs(kb.sec4Sub2Body)}
+  ${renderH3(sub42Titles[seed % sub42Titles.length])}
+  ${renderAiryTistoryParagraphs(kb.sec4Sub2Body)}`;
+
+  // Vary section order when Plan === 3 so posts don't share identical structural skeletons!
+  const middleFlow = plan === 3
+    ? `${sec1Block}\n  ${TS_SPACER_P}\n  ${sec3Block}\n  ${buildAdSlotBlock(2, mode)}\n  ${TS_SPACER_P}\n  ${sec2Block}`
+    : `${sec1Block}\n  ${TS_SPACER_P}\n  ${sec2Block}\n  ${buildAdSlotBlock(2, mode)}\n  ${TS_SPACER_P}\n  ${sec3Block}`;
+
+  return `<div style="font-family: ${TS_FONT_BODY}; color: #222222; line-height: 1.95; font-size: 17px; word-break: keep-all;">
+  ${introHtml}
+  ${TS_SPACER_P}
+  ${topSummaryCard}
+  ${buildAdSlotBlock(1, mode)}
+  ${TS_SPACER_P}
+  ${middleFlow}
+  ${TS_SPACER_P}
+  ${sec4Block}
   ${buildAdSlotBlock(3, mode)}
   ${TS_SPACER_P}
-  ${renderH2('ts-sec-faq', 5, '자주 묻는 질문 (FAQ)')}
+  ${renderH2('ts-sec-faq', faqHeadings[seed % faqHeadings.length])}
   ${TS_SPACER_P}
   ${faqItemsHtml}
   ${buildTistoryInternalLinksBoxHtml()}
   ${TS_SPACER_P}
-  <table data-ke-align="alignLeft" style="width: 100%; border-collapse: collapse; border: 1px solid #e2e8f0;">
-    <tbody>
-      <tr>
-        <td style="background-color: #f8fafc; border: 1px solid #e2e8f0; padding: 13px 16px; line-height: 1.75;">
-          <p data-ke-size="size14" style="line-height: 1.7;"><span style="font-family: ${TS_FONT_BOLD}; color: #475569;"><b>[공식 참고 자료 및 법령 근거]</b></span></p>
-          ${sourcesHtml}
-        </td>
-      </tr>
-    </tbody>
-  </table>${jsonLdHtml}
+  <p data-ke-size="size14" style="line-height: 1.75; color: #64748b;"><span style="font-family: ${TS_FONT_BODY}; color: #64748b;">※ 위 내용은 ${sourcesLine || '관련 법령 및 주무 기관'}의 최신 공식 안내 자료를 바탕으로 정리했으며, 개인별 소득·계약 조건에 따라 세부 적용 결과는 달라질 수 있습니다.</span></p>${jsonLdHtml}
 </div>`;
 }
 
@@ -3540,6 +3684,9 @@ function updateWriterTopMeta() {
     navStatusEl.className = 'naver-status-pill exclusive';
     navStatusEl.textContent = '✨ 네이버 미발행 · 티스토리 독점 키워드';
   }
+
+  const pNoteInp = document.getElementById('personal-note-input');
+  if (pNoteInp) pNoteInp.value = getPersonalNoteForKeyword(currentItem.keyword);
 
   [1, 2, 3].forEach(p => {
     const btn = document.getElementById(`plan-pill-${p}`);
