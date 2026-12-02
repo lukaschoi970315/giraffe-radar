@@ -83,8 +83,10 @@ jobs:
                   cats = [c.text for c in it.findall("category") if c.text]
                   desc_plain = re.sub(r"<[^>]+>", " ", it.findtext("description") or "")
                   desc_plain = re.sub(r"\s+", " ", desc_plain).strip()
-                  # Only include new long-form info posts (exclude 2021-2022 legacy short diary posts)
-                  if any(yr in pub_date for yr in ("2021", "2022", "2023", "2024")) and len(desc_plain) < 1000:
+                  # Exclude all pre-2026 legacy diary posts (/1 ~ /38) regardless of character length
+                  if any(yr in pub_date for yr in ("2020", "2021", "2022", "2023", "2024", "2025")):
+                      continue
+                  if re.search(r"tistory\.com/([1-9]|[12]\d|3[0-8])$", link):
                       continue
                   if link and title:
                       ts_posts.append({
@@ -108,6 +110,7 @@ jobs:
                           "ok": True,
                           "blogUrl": "https://giraffe-choi.tistory.com",
                           "blogTitle": "기린이야기",
+                          "pubId": "ca-pub-3788072555744937",
                           "legacyCount": 35,
                           "posts": ts_posts
                       }, f, ensure_ascii=False, indent=2)

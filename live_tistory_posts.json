@@ -2,14 +2,7 @@
   "ok": true,
   "blogUrl": "https://giraffe-choi.tistory.com",
   "blogTitle": "기린이야기",
+  "pubId": "ca-pub-3788072555744937",
   "legacyCount": 35,
-  "posts": [
-    {
-      "url": "https://giraffe-choi.tistory.com/29",
-      "title": "교근",
-      "date": "Mon, 1 Feb 2021 22:44:14 +0900",
-      "category": "  기린의 일상",
-      "charLen": 1923
-    }
-  ]
+  "posts": []
 }
