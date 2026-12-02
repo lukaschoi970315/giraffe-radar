@@ -8,7 +8,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>기린 애드센스랩 | 티스토리 × 구글 애드센스 수익형 스튜디오 PRO</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ea580c'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-size='38'%3E🦒%3C/text%3E%3C/svg%3E" />
-  <meta name="description" content="티스토리 파워블로거 & 구글 애드센스 고단가(CPC·자연 CTR) 최적화 원터치 스튜디오. 네이버 블로그 중복 문서 0% 차단, 시맨틱 H2/H3 원고, 경량 4장 사진+alt 복사, 2026 애드센스·티스토리 정지 방지 7중 안전 가드를 제공합니다." />
+  <meta name="description" content="티스토리 파워블로거 & 구글 애드센스 고단가(CPC·자연 CTR) 최적화 원터치 스튜디오. 네이버 블로그 중복 문서 0% 차단, 시맨틱 H2/H3 원고, 경량 실사 사진+alt 복사, 2026 애드센스·티스토리 정지 방지 7중 안전 가드를 제공합니다." />
+  <link rel="stylesheet" href="https://t1.daumcdn.net/tistory_admin/www/style/font.css" />
   <style>
 :root {
   --bg-app: #eef2f6;
@@ -674,9 +675,37 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   border: 1px solid var(--border-light);
   border-top: none;
   border-radius: 0 0 10px 10px;
-  padding: 22px 24px 28px;
+  padding: 24px 28px 32px;
   box-shadow: var(--shadow-xs);
   user-select: text;
+}
+.blog-preview-wrapper blockquote[data-ke-style="style3"] {
+  border: 1px solid #dddddd;
+  background: #fcfcfc;
+  padding: 18px 22px;
+  margin: 18px 0;
+  border-radius: 4px;
+}
+.blog-preview-wrapper blockquote[data-ke-style="style2"] {
+  border-left: 4px solid #333333;
+  background: #fafafa;
+  padding: 12px 18px;
+  margin: 18px 0;
+  color: #333333;
+}
+.blog-preview-wrapper hr[data-ke-style="style5"] {
+  border: 0;
+  border-top: 1px solid #e5e7eb;
+  margin: 26px 0;
+}
+.blog-preview-wrapper ul[data-ke-list-type="disc"] {
+  list-style: disc outside;
+  padding-left: 22px;
+  margin: 12px 0 18px;
+}
+.blog-preview-wrapper ul[data-ke-list-type="disc"] li {
+  margin-bottom: 10px;
+  line-height: 1.85;
 }
 
 /* Visual Ad Slot Guide Banner (Preview-Only, data-nosnippet, stripped on clean copy) */
@@ -1224,11 +1253,19 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
                 </button>
               </div>
               <div class="pane-right-tools">
+                <select id="ts-font-select" class="finder-select" style="padding:3px 8px; font-size:11.5px; font-weight:800; height:26px;" onchange="changeTistoryEditorFont(this.value)" aria-label="티스토리 에디터 공식 글꼴 선택">
+                  <option value="Nanum Gothic" selected>글꼴: 나눔고딕 (권장)</option>
+                  <option value="Noto Sans KR">글꼴: 본고딕 R</option>
+                  <option value="Nanum Myeongjo">글꼴: 나눔명조</option>
+                </select>
+                <button type="button" class="mini-toggle-pill on" style="background:#f0fdf4; border-color:#86efac; color:#166534;" onclick="copyBookClubReadabilityCss()">
+                  🎨 스킨 가독성CSS 복사
+                </button>
                 <button type="button" id="btn-toggle-adslots" class="mini-toggle-pill on" onclick="toggleAdSlotGuides()">
-                  💰 황금 광고위치 ON
+                  💰 광고위치 ON
                 </button>
                 <button type="button" id="btn-toggle-markers" class="mini-toggle-pill on" onclick="togglePhotoJumpChips()">
-                  📸 사진 넣을위치 ON
+                  📸 사진위치 ON
                 </button>
               </div>
             </div>
@@ -3117,11 +3154,14 @@ function humanizeKoreanProse(rawStr) {
   let s = String(rawStr || '').trim();
   if (!s) return '';
   const swaps = [
+    [/모든 보험사가 보험개발원의 참조순보험요율을 기초로 삼지만,\s*실제 적용하는 차종별 손해율 가중치,\s*연령대별 요율,\s*그리고 특약 할인율이 회사마다 모두 다릅니다\./g, '기본 기준표는 비슷해 보여도 차종이나 운전자 나이대별 사고율을 계산하는 방식이 회사마다 제각각이라 실제 견적 차이가 꽤 크게 벌어집니다.'],
+    [/공공 비교포털/g, '협회 공식 비교 사이트'],
     [/단계별로 분석합니다\./g, '순서대로 살펴볼게요.'],
     [/객관적으로 비교합니다\./g, '하나씩 비교해 볼게요.'],
     [/한눈에 정리합니다\./g, '차근차근 정리해 봤어요.'],
     [/상세히 정리합니다\./g, '알기 쉽게 정리해 드릴게요.'],
     [/명확히 정리합니다\./g, '쉽게 풀어볼게요.'],
+    [/실전 세팅 공식을 정리합니다\./g, '핵심 세팅 방법만 쉽게 추려봤어요.'],
     [/체계적으로 살펴보았습니다\./g, '하나씩 짚어봤는데요.'],
     [/진행하시기 바랍니다\./g, '진행해 보시길 추천해요.'],
     [/확인하시기 바랍니다\./g, '한 번 더 확인해 보세요.'],
@@ -3147,21 +3187,137 @@ function humanizeKoreanProse(rawStr) {
   return s;
 }
 
-const TS_FONT_BODY = `'Pretendard-Regular', 'Nanum BarunGothic', 'Noto Sans KR', 'Malgun Gothic', sans-serif`;
-const TS_FONT_BOLD = `'Pretendard-Bold', 'Nanum BarunGothic', 'Noto Sans KR', 'Malgun Gothic', sans-serif`;
+// CRITICAL TISTORY KEDITOR RULE:
+// KEditor's 기본모드 paste filter ONLY accepts a SINGLE official Tistory font name ('Nanum Gothic', 'Noto Sans KR', 'Nanum Myeongjo', 'Noto Serif KR').
+// Multi-font fallback comma lists get stripped back to '기본서체'!
+let activeTistoryFont = safeGetJSON('giraffe_ts_editor_font_v1', 'Nanum Gothic') || 'Nanum Gothic';
 const TS_SPACER_P = `<p data-ke-size="size16">&nbsp;</p>`;
+const TS_NATIVE_HR = `<hr contenteditable="false" data-ke-type="horizontalRule" data-ke-style="style5" />`;
+
+function getTsFontName() {
+  return activeTistoryFont || 'Nanum Gothic';
+}
+
+function changeTistoryEditorFont(fontName) {
+  activeTistoryFont = fontName || 'Nanum Gothic';
+  safeSetJSON('giraffe_ts_editor_font_v1', activeTistoryFont);
+  renderArticlePreview();
+  showToast(`✍️ 티스토리 공식 에디터 글꼴이 '${activeTistoryFont === 'Nanum Gothic' ? '나눔고딕' : activeTistoryFont === 'Noto Sans KR' ? '본고딕 R' : '나눔명조'}'으로 변경되었습니다!`);
+}
+
+function copyBookClubReadabilityCss() {
+  const cssPatch = `/* === 기린이야기(북클럽 스킨) 가독성 & 프리텐다드 영구 업그레이드 패치 === */
+.entry-content p, #tt-body-page p[data-ke-size] {
+  font-family: 'Pretendard-Regular', 'Nanum Gothic', sans-serif !important;
+  font-size: 17px !important;
+  line-height: 1.9 !important;
+  color: #222222 !important;
+  word-break: keep-all !important;
+  letter-spacing: -0.02em !important;
+}
+.entry-content h2, #tt-body-page h2[data-ke-size] {
+  font-family: 'Pretendard-Bold', 'Nanum Gothic', sans-serif !important;
+  font-weight: 700 !important;
+  font-size: 22px !important;
+  color: #0f172a !important;
+  border-left: 6px solid #006dd7 !important;
+  border-bottom: 1px solid #e2e8f0 !important;
+  padding: 6px 0 8px 12px !important;
+  margin: 36px 0 18px !important;
+  line-height: 1.45 !important;
+}
+.entry-content h3, #tt-body-page h3[data-ke-size] {
+  font-family: 'Pretendard-SemiBold', 'Nanum Gothic', sans-serif !important;
+  font-weight: 700 !important;
+  font-size: 18.5px !important;
+  color: #1e293b !important;
+  margin: 26px 0 12px !important;
+}
+.entry-content ul li, .entry-content ol li {
+  font-family: 'Pretendard-Regular', 'Nanum Gothic', sans-serif !important;
+  font-size: 16.5px !important;
+  line-height: 1.85 !important;
+  color: #222222 !important;
+  word-break: keep-all !important;
+  margin-bottom: 8px !important;
+}
+.entry-content blockquote[data-ke-style='style3'] {
+  background: #f8fafc !important;
+  border: 1px solid #cbd5e1 !important;
+  border-left: 5px solid #006dd7 !important;
+  border-radius: 6px !important;
+  padding: 18px 22px !important;
+}`;
+  copyPlainText(
+    cssPatch,
+    '🎨 스킨 가독성 CSS 복사 완료! [티스토리 관리 → 스킨 편집 → html 편집 → CSS 맨 아래]에 1번만 붙여넣으세요!',
+    '✅ <b>스킨 가독성 CSS 복사됨 (스킨편집→CSS 맨 아래 붙여넣기)</b>'
+  );
+}
+
+// Break long Korean sentences into comfortable ~40-46 char lines (<br />) with ZERO 2-char orphan tails!
+function breakKoreanReadableLines(htmlStr, targetMax = 43) {
+  const tokens = String(htmlStr || '').split(/(<[^>]+>)/g).filter(Boolean);
+  let out = '';
+  let curVisibleLen = 0;
+
+  // Compute remaining visible chars from token index + char offset
+  const remainingVisibleFrom = (tIdx, cIdx) => {
+    let rem = 0;
+    for (let k = tIdx; k < tokens.length; k++) {
+      if (tokens[k].startsWith('<')) continue;
+      rem += (k === tIdx ? tokens[k].slice(cIdx) : tokens[k]).length;
+    }
+    return rem;
+  };
+
+  for (let t = 0; t < tokens.length; t++) {
+    const tk = tokens[t];
+    if (tk.startsWith('<')) {
+      out += tk;
+      continue;
+    }
+    for (let i = 0; i < tk.length; i++) {
+      const ch = tk[i];
+      out += ch;
+      curVisibleLen++;
+
+      if (ch === ' ' && curVisibleLen >= 34) {
+        const rem = remainingVisibleFrom(t, i + 1);
+        const prevTwo = tk.slice(Math.max(0, i - 2), i);
+        const isNaturalPause = /[,，]|(면|지만|는데|보니|가서|때문에|경우|있어|아니라|따라|에는|다면|거든|어서|아서|하고|하며|이나|부터|까지)$/.test(prevTwo);
+        if (rem >= 10 && (curVisibleLen >= targetMax || (curVisibleLen >= 34 && isNaturalPause))) {
+          out = out.slice(0, -1) + '<br />';
+          curVisibleLen = 0;
+        }
+      }
+    }
+  }
+  return out;
+}
 
 function formatNaturalHumanInline(rawStr) {
   let s = humanizeKoreanProse(rawStr);
   if (!s) return '';
-  if (/<(table|div|ul|ol|a|span)\b/i.test(s)) return s;
+  if (/<(table|div|ul|ol|blockquote|hr)\b/i.test(s)) return s;
 
-  // Only bold short lead labels before colon (e.g., "기본공제 금액:") and quoted key phrases — ZERO automatic yellow highlighter spam!
+  // Bold lead label before colon
   const colonIdx = s.indexOf(':');
-  if (colonIdx > 1 && colonIdx <= 22 && !s.slice(0, colonIdx).includes('<')) {
-    s = `<b style="color: #0f172a;">${s.slice(0, colonIdx + 1)}</b>${s.slice(colonIdx + 1)}`;
+  if (colonIdx > 1 && colonIdx <= 24 && !s.slice(0, colonIdx).includes('<')) {
+    s = `<b>${s.slice(0, colonIdx + 1)}</b>${s.slice(colonIdx + 1)}`;
   }
-  s = s.replace(/'([^'<>]{2,24})'/g, `<b style="color: #0f172a;">'$1'</b>`);
+
+  // Highlight quoted key phrases in KEditor-native blue (#006dd7)
+  s = s.replace(/'([^'<>]{2,26})'/g, `<span style="color: #006dd7;"><b>'$1'</b></span>`);
+
+  // Bold up to 2 key numeric figures per paragraph (e.g. 150만 원, 15~18%, 2026년 12월 31일, 500km) so text is scannable
+  if (!s.includes('<b')) {
+    let numCount = 0;
+    s = s.replace(/(\d[\d,.~%]*\s*(?:만\s*원|억\s*원|천\s*원|원|%|세|년|개월|일|km|점))/g, (m) => {
+      numCount++;
+      return numCount <= 2 ? `<b>${m}</b>` : m;
+    });
+  }
   return s;
 }
 
@@ -3170,27 +3326,61 @@ function splitKoreanReadableChunks(rawParagraph) {
   if (!clean) return [];
   const sentences = clean.replace(/((?:다|요|음|됨|임|니다|세요|까요|죠|거든요|더라고요|데요)\.)\s+/g, '$1\n').split('\n').filter(Boolean);
   const chunks = [];
-  let buf = '';
   for (const sent of sentences) {
-    if (!buf) {
-      buf = sent;
-    } else if ((buf.length + sent.length) <= 135) {
-      buf += ' ' + sent;
-    } else {
-      chunks.push(buf);
-      buf = sent;
-    }
+    chunks.push(sent.trim());
   }
-  if (buf) chunks.push(buf);
   return chunks;
 }
 
 function renderAiryTistoryParagraphs(rawParagraph) {
-  const chunks = splitKoreanReadableChunks(rawParagraph);
-  return chunks.map(ch => {
-    const rich = formatNaturalHumanInline(ch);
-    return `<p data-ke-size="size18" style="line-height: 1.95; word-break: keep-all; color: #222222;"><span style="font-family: ${TS_FONT_BODY}; color: #222222;">${rich}</span></p>`;
+  const fName = getTsFontName();
+  const sentences = splitKoreanReadableChunks(rawParagraph);
+  return sentences.map(sent => {
+    const rich = breakKoreanReadableLines(formatNaturalHumanInline(sent), 43);
+    return `<p data-ke-size="size18" style="line-height: 1.9;"><span style="font-family: '${fName}'; color: #222222;">${rich}</span></p>`;
   }).join(`\n  ${TS_SPACER_P}\n  `);
+}
+
+function renderKeditorSummaryBox(titleText, bulletLines) {
+  const fName = getTsFontName();
+  const rows = (bulletLines || []).slice(0, 3).map((b, idx) => {
+    const clean = humanizeKoreanProse(stripTags(b));
+    const ci = clean.indexOf(':');
+    const formatted = (ci > 0 && ci <= 20)
+      ? `<b>• ${clean.slice(0, ci + 1)}</b>${idx === 0 ? `<span style="background-color: #faf4c0;"><b>${clean.slice(ci + 1)}</b></span>` : clean.slice(ci + 1)}`
+      : `• ${formatNaturalHumanInline(clean)}`;
+    return `<p data-ke-size="size16" style="line-height: 1.8;"><span style="font-family: '${fName}'; color: #222222;">${formatted}</span></p>`;
+  }).join('\n  ');
+  return `<blockquote data-ke-style="style3">
+  <p data-ke-size="size16" style="line-height: 1.8;"><span style="font-family: '${fName}'; color: #006dd7;"><b>📌 ${titleText}</b></span></p>
+  ${rows}
+</blockquote>`;
+}
+
+function renderKeditorBulletList(items) {
+  const fName = getTsFontName();
+  const lis = (items || []).map((itemText, idx) => {
+    const clean = humanizeKoreanProse(stripTags(itemText));
+    const ci = clean.indexOf(':');
+    let content = '';
+    if (ci > 0 && ci <= 28) {
+      content = `<span style="color: #006dd7;"><b>${clean.slice(0, ci + 1)}</b></span>${formatNaturalHumanInline(clean.slice(ci + 1))}`;
+    } else {
+      content = formatNaturalHumanInline(clean);
+    }
+    return `<li><span style="font-family: '${fName}'; color: #222222;">${content}</span></li>`;
+  }).join('\n    ');
+  return `<ul style="list-style-type: disc;" data-ke-list-type="disc">
+    ${lis}
+  </ul>`;
+}
+
+function renderKeditorTipQuote(tipTitle, tipBody) {
+  const fName = getTsFontName();
+  const broken = breakKoreanReadableLines(formatNaturalHumanInline(tipBody), 44);
+  return `<blockquote data-ke-style="style2">
+  <p data-ke-size="size16" style="line-height: 1.85;"><span style="font-family: '${fName}'; color: #006dd7;"><b>💡 ${tipTitle}</b></span><br /><span style="font-family: '${fName}'; color: #333333;">${broken}</span></p>
+</blockquote>`;
 }
 
 function humanizeHeadingText(hText) {
@@ -3235,8 +3425,8 @@ function buildAdSlotBlock(slotNum, mode) {
   if (mode === 'preview') {
     if (!showAdSlotGuides) return '';
     const labels = {
-      1: '💰 [자동 광고 노출 구간 ①] 도입부 읽은 직후 시선이 머무는 자리 (복사 시 이 파란 안내선은 자동 제외됩니다)',
-      2: '💰 [자동 광고 노출 구간 ②] 비교표·주의사항 확인 직후 자연스럽게 배너가 들어가는 자리 (복사 시 자동 제외)',
+      1: '💰 [자동 광고 노출 구간 ①] 요약박스 읽은 직후 시선이 머무는 자리 (복사 시 파란 안내선은 자동 제외)',
+      2: '💰 [자동 광고 노출 구간 ②] 비교표·핵심 기준 확인 직후 배너가 들어가는 자리 (복사 시 자동 제외)',
       3: '💰 [자동 광고 노출 구간 ③] 본문 정독 후 Q&A 전 전환율이 높은 자리 (복사 시 자동 제외)'
     };
     return `<div class="ts-ad-guide-banner" data-nosnippet="true">${labels[slotNum] || ''}</div>`;
@@ -3298,11 +3488,9 @@ function getRelatedMyTistoryPosts(item) {
     if (isLegacyOrUnrelatedDiaryPost(p)) continue;
     const pNorm = normalizeKey(p.title || '');
     if (!pNorm) continue;
-    // Exclude self post
     if (targetNorm && (pNorm === targetNorm || pNorm.includes(targetNorm))) continue;
 
     const pCluster = getTopicDomainCluster(p.title, p.category || '');
-    // STRICT RULE: Never link across unrelated clusters (e.g. jaw muscle, diary, or unrelated categories)!
     if (targetCluster === 'other' || pCluster !== targetCluster) continue;
 
     let score = 10;
@@ -3317,23 +3505,18 @@ function getRelatedMyTistoryPosts(item) {
 }
 
 function buildTistoryInternalLinksBoxHtml(item) {
+  const fName = getTsFontName();
   const relatedPosts = getRelatedMyTistoryPosts(item);
   if (!relatedPosts.length) return '';
   const items = relatedPosts.map(p =>
-    `<p data-ke-size="size16" style="line-height: 1.85; margin: 4px 0;"><span style="font-family: ${TS_FONT_BODY};">· <a href="${escapeHtml(p.url)}" target="_blank" rel="noopener" style="color: #1d4ed8; text-decoration: underline;"><b>${escapeHtml(p.title)}</b></a></span></p>`
-  ).join('\n          ');
+    `<p data-ke-size="size16" style="line-height: 1.8;"><span style="font-family: '${fName}';">· <a href="${escapeHtml(p.url)}" target="_blank" rel="noopener" style="color: #006dd7;"><b>${escapeHtml(p.title)}</b></a></span></p>`
+  ).join('\n  ');
   return `
   ${TS_SPACER_P}
-  <table data-ke-align="alignLeft" style="width: 100%; border-collapse: collapse; border: 1px solid #e2e8f0;">
-    <tbody>
-      <tr>
-        <td style="background-color: #f8fafc; border: 1px solid #e2e8f0; padding: 15px 18px; line-height: 1.85;">
-          <p data-ke-size="size16" style="line-height: 1.7;"><span style="font-family: ${TS_FONT_BOLD}; color: #0f172a;"><b>같이 읽어보면 도움 되는 관련 글</b></span></p>
-          ${items}
-        </td>
-      </tr>
-    </tbody>
-  </table>`;
+  <blockquote data-ke-style="style3">
+    <p data-ke-size="size16" style="line-height: 1.75;"><span style="font-family: '${fName}'; color: #111111;"><b>📚 같이 읽어보면 도움 되는 관련 글</b></span></p>
+    ${items}
+  </blockquote>`;
 }
 
 function getPreviewHintForPhotoSlot(item, slotIdx) {
@@ -3363,180 +3546,224 @@ function buildPhotoSlotGuideBanner(item, slotNum, mode) {
   </div>`;
 }
 
+function renderStyledKeditorH2(id, numStr, text) {
+  const fName = getTsFontName();
+  const prefix = numStr ? `<span style="font-family: '${fName}'; color: #006dd7;"><b>${numStr}. </b></span>` : '';
+  return `${TS_NATIVE_HR}\n  <h2 id="${id}" data-ke-size="size26" style="box-sizing: border-box; border-left: 7px solid #006dd7; border-bottom: 1px solid #e2e8f0; padding: 6px 12px; line-height: 1.45;">${prefix}<span style="font-family: '${fName}'; color: #111111;"><b>${text}</b></span></h2>`;
+}
+
+function renderStyledKeditorH3(text) {
+  const fName = getTsFontName();
+  return `<h3 data-ke-size="size23" style="line-height: 1.5;"><span style="font-family: '${fName}'; color: #006dd7;"><b>✔ </b></span><span style="font-family: '${fName}'; color: #222222;"><b>${humanizeHeadingText(text)}</b></span></h3>`;
+}
+
 function buildCustomYearendFamilyEssay(item, plan = 1, mode = 'wysiwyg') {
+  const fName = getTsFontName();
   const personalNote = getPersonalNoteForKeyword(item.keyword).trim();
   const personalHtml = personalNote
-    ? `\n  ${TS_SPACER_P}\n  <p data-ke-size="size18" style="line-height: 1.95; word-break: keep-all; color: #222222;"><span style="font-family: ${TS_FONT_BODY}; color: #222222;">${escapeHtml(personalNote)}</span></p>`
+    ? `\n  ${TS_SPACER_P}\n  ${renderAiryTistoryParagraphs(escapeHtml(personalNote))}`
     : '';
 
-  const p = (htmlText) =>
-    `<p data-ke-size="size18" style="line-height: 1.95; word-break: keep-all; color: #222222;"><span style="font-family: ${TS_FONT_BODY}; color: #222222;">${htmlText}</span></p>`;
-
-  const h2 = (id, text) =>
-    `<h2 id="${id}" data-ke-size="size26" style="font-size: 22px; line-height: 1.45; color: #0f172a; border-bottom: 2px solid #e2e8f0; padding-bottom: 8px;"><span style="font-family: ${TS_FONT_BOLD}; color: #0f172a;"><b>${text}</b></span></h2>`;
-
-  const h3 = (text) =>
-    `<h3 data-ke-size="size23" style="font-size: 18.5px; line-height: 1.5; color: #1e293b;"><span style="font-family: ${TS_FONT_BOLD}; color: #1e293b;"><b>${text}</b></span></h3>`;
+  const pStanza = (htmlText) => {
+    const broken = breakKoreanReadableLines(htmlText, 43);
+    return `<p data-ke-size="size18" style="line-height: 1.9;"><span style="font-family: '${fName}'; color: #222222;">${broken}</span></p>`;
+  };
 
   const introsByPlan = {
     1: [
-      `찬 바람이 불고 달력이 마지막 장으로 넘어가면 직장인들 사이에서 빠지지 않고 나오는 이야기가 바로 연말정산이죠. 해마다 하는 건데도 막상 홈택스 간소화 서비스를 열어보면 "올해 환갑 지나신 부모님을 내 앞으로 올려도 되나?", "대학생 아이가 카페 아르바이트를 했는데 빼야 하나?" 싶어서 손이 멈칫하게 되더라고요.`,
-      `특히 <b>연말정산부양가족인적공제기준</b>은 한 명당 150만 원씩 과세표준을 큼직하게 줄여주는 가장 든든한 항목이지만, 반대로 기준을 어림짐작으로 체크했다가 이듬해 가을에 가산세까지 보태서 토해내는 일이 제일 많이 생기는 부분이기도 합니다. 이번 2026년 귀속 연말정산을 앞두고 우리 집 가족을 어디까지 올릴 수 있는지 처음부터 끝까지 차근차근 짚어볼게요.`
+      `찬 바람이 불고 12월 달력이 넘어가면 직장인들 사이에서 빠지지 않는 이야기가 바로 연말정산이죠.`,
+      `해마다 하는 건데도 막상 홈택스를 열어보면 <span style="color: #006dd7;"><b>"올해 환갑 지나신 부모님을 내 앞으로 올려도 되나?"</b></span>, "대학생 아이가 카페 알바를 했는데 빼야 하나?" 싶어 손이 멈칫하게 되더라고요.`,
+      `특히 <b>연말정산부양가족인적공제기준</b>은 한 명당 <b>150만 원씩</b> 과세표준을 줄여주는 가장 든든한 항목이지만, 어림짐작으로 넣었다가 이듬해 가산세를 무는 일도 제일 많습니다.`,
+      `이번 2026년 귀속 연말정산을 앞두고 우리 집 가족을 어디까지 안전하게 올릴 수 있는지 한눈에 보기 쉽게 정리해 볼게요.`
     ],
     2: [
-      `연말정산에서 환급액을 좌우하는 여러 항목 가운데 가장 기본이면서도 금액 차이가 크게 벌어지는 부분이 바로 부양가족 인적공제입니다. 신용카드를 수백만 원 더 쓰는 것보다 요건에 맞는 부모님이나 자녀 한 분을 정확히 등록하는 편이 실제 결정세액을 줄이는 데 훨씬 직접적이거든요.`,
-      `다만 매년 출생연도 커트라인이 한 해씩 밀리는 데다, 소득 기준을 계산할 때 비과세 연금과 과세 소득을 구분하지 못해 실수하는 경우가 적지 않습니다. 2026년 귀속 <b>연말정산부양가족인적공제기준</b>을 가족 유형과 소득 종류별로 헷갈리지 않게 정리해 봤습니다.`
+      `연말정산에서 환급액을 좌우하는 항목 중 금액 차이가 가장 크게 벌어지는 부분이 바로 <b>부양가족 인적공제</b>입니다.`,
+      `신용카드를 수백만 원 더 쓰는 것보다 요건에 맞는 부모님이나 자녀 한 분을 정확히 등록하는 편이 실제 세금을 줄이는 데 훨씬 직접적이거든요.`,
+      `다만 매년 출생연도 기준이 한 해씩 밀리는 데다, 비과세 연금과 과세 소득을 헷갈려 실수하는 경우가 적지 않습니다.`,
+      `2026년 귀속 <b>연말정산부양가족인적공제기준</b>을 가족 유형과 소득 종류별로 깔끔하게 추려봤습니다.`
     ],
     3: [
-      `회사 경리팀에서 연말정산 서류 제출 안내가 내려오면 가장 먼저 확인해야 할 일이 바로 부양가족 명단 정리입니다. 작년에 공제받았던 가족이라도 올해 그사이 만 나이가 넘었거나 부모님께 일시적인 소득이 생겼다면 그대로 두었을 때 중복·부당공제로 이어질 수 있기 때문이에요.`,
-      `오늘 글에서는 2026년 귀속 <b>연말정산부양가족인적공제기준</b>의 정확한 출생연도와 연간 소득금액 100만 원 계산 원리, 그리고 멀리 계신 부모님의 홈택스 자료제공 동의까지 한 흐름으로 알기 쉽게 풀어보겠습니다.`
+      `회사에서 연말정산 안내가 내려오면 제일 먼저 손봐야 할 곳이 바로 부양가족 명단입니다.`,
+      `작년에 공제받았던 가족이라도 올해 만 나이가 넘었거나 부모님께 일시적인 소득이 생겼다면 그대로 두었을 때 부당공제가 될 수 있기 때문이에요.`,
+      `오늘 글에서는 2026년 귀속 <b>연말정산부양가족인적공제기준</b>의 정확한 출생연도와 <span style="color: #006dd7;"><b>연간 소득금액 100만 원</b></span> 계산법, 그리고 부모님 손택스 동의까지 순서대로 풀어볼게요.`
     ]
   };
 
   const headingsByPlan = {
     1: [
-      '따로 사는 부모님과 자녀, 올해 출생연도와 동거 기준부터 확인해요',
-      '가장 많이 실수하는 연 소득금액 100만 원, 연봉·연금과 어떻게 다를까?',
-      '올해 커진 자녀세액공제 혜택과 기본공제가 안 돼도 챙기는 병원비·교육비',
-      '부모님 홈택스·손택스 자료제공 동의, 집에서 3분 만에 끝내는 요령'
+      '따로 사는 부모님과 자녀, 출생연도와 동거 기준',
+      '가장 많이 틀리는 연 소득금액 100만 원 계산법',
+      '커진 자녀세액공제와 기본공제 탈락 시 예외 혜택',
+      '부모님 홈택스·손택스 자료제공 동의 3분 완료법'
     ],
     2: [
-      '2026년 귀속 부양가족 기본공제 출생연도 및 추가공제 한눈 비교',
-      '근로·알바·국민연금·양도소득별 연간 소득금액 100만 원 계산 기준',
-      '개편된 자녀세액공제 금액과 나이·소득 요건 없이 공제받는 예외 항목',
-      '별거 부모님 간소화 자료제공 동의 신청 방법과 맞벌이 부부 배분 팁'
+      '2026년 귀속 부양가족 출생연도 및 추가공제 비교',
+      '근로·알바·국민연금별 소득금액 100만 원 커트라인',
+      '개편된 자녀세액공제와 나이·소득 무관 공제 항목',
+      '별거 부모님 간소화 동의 방법과 맞벌이 배분 요령'
     ],
     3: [
-      '먼저 달력으로 맞춰보는 부모님·자녀 나이 커트라인과 거주 요건',
-      '가산세 추징 막아주는 소득금액 100만 원의 진짜 의미와 체크 포인트',
-      '기본공제 탈락해도 버리면 아까운 의료비·교육비와 자녀세액공제 변화',
-      '스마트폰 손택스 간편인증으로 부모님 자료제공 동의 연결하는 순서'
+      '달력으로 먼저 맞춰보는 부모님·자녀 나이 기준',
+      '가산세 막아주는 소득금액 100만 원의 진짜 의미',
+      '기본공제 안 돼도 챙기는 의료비·교육비와 자녀공제',
+      '스마트폰 손택스로 부모님 자료제공 동의하는 순서'
     ]
   };
 
-  const introPair = introsByPlan[plan] || introsByPlan[1];
+  const introLines = introsByPlan[plan] || introsByPlan[1];
   const h2List = headingsByPlan[plan] || headingsByPlan[1];
+
+  const topCallout = renderKeditorSummaryBox('바쁘신 분들을 위한 2026 귀속 핵심 3줄 요약', [
+    '출생연도 커트라인: 부모님 만 60세 이상(1966.12.31 이전) · 자녀 만 20세 이하(2006.01.01 이후)',
+    '소득 기준 핵심: 연봉이 아닌 연간 소득금액 100만 원 이하 (근로소득만 있으면 총급여 500만 원 이하)',
+    '연금·자녀 혜택: 기초연금은 전액 비과세(0원), 자녀세액공제는 1자녀 25만·2자녀 55만·3자녀 95만 원'
+  ]);
+
+  const incomeBullets = renderKeditorBulletList([
+    '근로소득만 있는 배우자·부모님: 근로소득공제(70%)를 빼주므로 세전 연봉(총급여) 500만 원 이하까지 등록 가능해요.',
+    '대학생 자녀 단기 아르바이트: 시급·일당으로 원천징수 후 분리과세로 끝나는 일용근로소득은 금액 상관없이 전액 제외됩니다. (단, 3.3% 프리랜서 사업소득은 필요경비 차감 후 100만 원 이하 확인)',
+    '부모님 기초연금·국민연금: 기초연금은 전액 비과세라 0원이며, 과세대상 국민연금(2002년 이후 납입분)은 연간 총연금액 약 516만 원(월 43만 원 안팎) 이하까지 통과됩니다.',
+    '하반기 부동산 양도·퇴직금 주의: 평소 소득이 없으셨어도 그해 땅·집을 팔아 양도소득금액이 100만 원을 넘었다면 반드시 공제 대상에서 빼야 가산세를 피할 수 있습니다.'
+  ]);
 
   const faqs = [
     {
-      q: '지방에 따로 살고 계신 시부모님이나 장인·장모님도 제 연말정산 부양가족으로 올릴 수 있나요?',
-      a: '네, 올릴 수 있습니다. 직계존속에는 친부모님뿐 아니라 배우자의 부모님(시부모님·장인·장모님)도 똑같이 포함되며, 주거 형편상 따로 거주하시더라도 실제로 생활비를 보태드리는 등 부양하고 있고 만 60세 이상·연 소득금액 100만 원 이하 조건만 맞으면 기본공제가 가능합니다. 다만 다른 형제자매가 동시에 올리지 않도록 가족끼리 한 분만 지정하셔야 합니다.'
+      q: '지방에 따로 살고 계신 시부모님이나 장인·장모님도 올릴 수 있나요?',
+      a: '네, 가능합니다. 친부모님뿐 아니라 배우자의 부모님도 똑같이 직계존속에 해당하며, 주거 형편상 따로 사시더라도 실제로 생활비를 보태드리고 만 60세 이상·연 소득금액 100만 원 이하 요건만 맞으면 등록하실 수 있습니다. 단, 다른 형제자매와 중복으로 올리지 않도록 가족끼리 한 명만 정하셔야 해요.'
     },
     {
-      q: '맞벌이 부부인데 자녀나 부모님 인적공제는 남편과 아내 중 누구 앞으로 넣는 게 유리한가요?',
-      a: '인적공제는 세율을 곱하기 전 단계인 과세표준 자체를 줄여주는 소득공제 방식이라, 원칙적으로는 연봉이 높아서 더 높은 소득세율 구간(예: 15%·24% 구간)을 적용받는 배우자 쪽으로 몰아주는 편이 절세 폭이 큽니다. 다만 종합소득 과세표준 구간 경계선에 걸려 있는 경우나 의료비 총급여 3% 문턱을 넘겨야 하는 상황에서는 급여가 낮은 배우자에게 의료비를 모으는 것이 유리할 수 있어 홈택스 맞벌이 절세 안내 모의계산을 한 번 돌려보시는 걸 추천해요.'
+      q: '맞벌이 부부는 자녀나 부모님을 남편과 아내 중 누구 앞으로 넣는 게 유리할까요?',
+      a: '인적공제는 세율을 곱하기 전 과세표준을 줄여주는 소득공제라, 원칙적으로는 연봉이 높아 높은 세율 구간(15%·24% 등)을 적용받는 배우자 쪽에 몰아주는 편이 유리합니다. 다만 의료비는 총급여의 3%를 넘어야 공제가 시작되므로 급여가 낮은 배우자 쪽으로 모으는 것이 유리할 수 있어요.'
     },
     {
-      q: '작년이나 재작년에 요건이 되는 부모님을 미처 몰라서 못 올렸는데, 지나간 환급금은 포기해야 하나요?',
-      a: '포기하지 않으셔도 됩니다. 연말정산 때 빠뜨린 부양가족 인적공제나 장애인 추가공제는 다가오는 5월 종합소득세 확정신고 기간에 직접 반영해 돌려받을 수 있고, 이미 지난 연도분이라도 법정 신고기한으로부터 5년 이내라면 홈택스 경정청구 메뉴에서 수수료 없이 직접 신청해 환급받으실 수 있습니다.'
+      q: '작년에 요건이 되는 부모님을 미처 몰라서 못 올렸는데 환급받을 수 있나요?',
+      a: '네, 돌려받으실 수 있습니다. 놓친 부양가족 공제는 5월 종합소득세 확정신고 기간에 반영하거나, 지난 5년 이내 귀속분이라면 국세청 홈택스 경정청구(원클릭 환급) 메뉴에서 수수료 없이 직접 신청해 환급받으시면 됩니다.'
     }
   ];
 
   const jsonLdHtml = mode === 'html' ? '\n' + buildFaqJsonLdScript(faqs) : '';
 
   const faqHtml = faqs.map(f => `
-  ${p(`<b style="color: #0f172a;">Q. ${f.q}</b>`)}
-  ${p(f.a)}`).join(`\n  ${TS_SPACER_P}\n`);
+  <p data-ke-size="size18" style="line-height: 1.85;"><span style="font-family: '${fName}'; color: #006dd7;"><b>Q. ${f.q}</b></span></p>
+  ${pStanza(f.a)}`).join(`\n  ${TS_SPACER_P}\n`);
 
-  return `<div style="font-family: ${TS_FONT_BODY}; color: #222222; line-height: 1.95; font-size: 17px; word-break: keep-all;">
-  ${p(introPair[0])}${personalHtml}
+  const thStyle = `background-color: #f1f5f9; color: #111111; padding: 11px 12px; border: 1px solid #cbd5e1; font-size: 15px; text-align: left;`;
+  const tdW = `background-color: #ffffff; padding: 11px 12px; border: 1px solid #cbd5e1; font-size: 15px; line-height: 1.7;`;
+  const tdG = `background-color: #fafafa; padding: 11px 12px; border: 1px solid #cbd5e1; font-size: 15px; line-height: 1.7;`;
+
+  return `<div style="line-height: 1.9; word-break: keep-all;">
+  ${introLines.map(l => pStanza(l)).join(`\n  ${TS_SPACER_P}\n  `)}${personalHtml}
   ${TS_SPACER_P}
-  ${p(introPair[1])}
+  ${topCallout}
   ${buildPhotoSlotGuideBanner(item, 1, mode)}
   ${buildAdSlotBlock(1, mode)}
   ${TS_SPACER_P}
-  ${h2('ts-sec-1', h2List[0])}
+  ${renderStyledKeditorH2('ts-sec-1', '01', h2List[0])}
   ${TS_SPACER_P}
-  ${p(`부양가족 인적공제의 기본 원리는 생각보다 단순합니다. 본인을 포함해 요건을 충족하는 배우자와 부양가족 <b style="color: #0f172a;">1인당 연 150만 원</b>을 내 소득에서 빼주는 방식인데요. 예를 들어 내 과세표준이 15% 세율 구간(지방소득세 포함 16.5%)에 걸쳐 있다면, 부모님 두 분만 정확히 등록해도 300만 원의 소득공제가 들어가 약 49만 5천 원의 세금을 아끼는 효과가 생깁니다.`)}
+  ${pStanza(`부양가족 기본공제는 요건을 갖춘 가족 <span style="background-color: #faf4c0;"><b>1인당 연 150만 원</b></span>을 내 과세표준에서 빼주는 제도예요.`)}
   ${TS_SPACER_P}
-  ${p(`가장 먼저 확인해 볼 것은 나이 기준입니다. 2026년 귀속 연말정산에서는 <b style="color: #0f172a;">2026년 12월 31일 현재 만 나이</b>로 따지기 때문에 부모님·조부모님·장인·장모님 같은 직계존속은 만 60세 이상인 <b style="color: #0f172a;">1966년 12월 31일 이전 출생자</b>부터 해당되고, 자녀나 손자녀(직계비속)는 만 20세 이하인 <b style="color: #0f172a;">2006년 1월 1일 이후 출생자</b>까지 기본공제 대상에 들어옵니다. 만약 부모님 연세가 만 70세 이상(1956년 12월 31일 이전 출생)이시라면 기본공제 150만 원에 더해 <b style="color: #0f172a;">경로우대 추가공제 100만 원</b>이 자동으로 붙어 한 분당 250만 원씩 공제받을 수 있어요.`)}
+  ${pStanza(`내 세율 구간이 15%(지방세 포함 16.5%)라면 부모님 두 분만 정확히 올려도 <b>약 49만 5천 원</b>의 세금을 아끼는 셈입니다.`)}
   ${TS_SPACER_P}
-  <table data-ke-align="alignLeft" style="width: 100%; border-collapse: collapse; border: 1px solid #cbd5e1;">
+  ${pStanza(`2026년 귀속 기준 만 나이는 <b>2026년 12월 31일</b>로 판정합니다. 부모님·조부모님·장인·장모님은 <span style="color: #006dd7;"><b>1966년 12월 31일 이전 출생(만 60세 이상)</b></span>, 자녀·손자녀는 <span style="color: #006dd7;"><b>2006년 1월 1일 이후 출생(만 20세 이하)</b></span>이어야 기본공제 대상에 들어옵니다.`)}
+  ${TS_SPACER_P}
+  <table data-ke-align="alignLeft" border="1" style="width: 100%; border-collapse: collapse; border: 1px solid #cbd5e1;">
     <thead>
       <tr>
-        <th style="background-color: #f1f5f9; color: #0f172a; padding: 11px 13px; border: 1px solid #cbd5e1; font-size: 15px; text-align: left;"><span style="font-family: ${TS_FONT_BOLD}; color: #0f172a;"><b>가족 구분</b></span></th>
-        <th style="background-color: #f1f5f9; color: #0f172a; padding: 11px 13px; border: 1px solid #cbd5e1; font-size: 15px; text-align: left;"><span style="font-family: ${TS_FONT_BOLD}; color: #0f172a;"><b>2026 귀속 출생연도 기준</b></span></th>
-        <th style="background-color: #f1f5f9; color: #0f172a; padding: 11px 13px; border: 1px solid #cbd5e1; font-size: 15px; text-align: left;"><span style="font-family: ${TS_FONT_BOLD}; color: #0f172a;"><b>동거 요건 및 공제 혜택</b></span></th>
+        <th style="${thStyle}"><span style="font-family: '${fName}';"><b>가족 구분</b></span></th>
+        <th style="${thStyle}"><span style="font-family: '${fName}';"><b>2026 귀속 출생연도</b></span></th>
+        <th style="${thStyle}"><span style="font-family: '${fName}';"><b>거주 요건 · 공제액</b></span></th>
       </tr>
     </thead>
     <tbody>
       <tr>
-        <td style="background-color: #ffffff; padding: 11px 13px; border: 1px solid #cbd5e1; font-size: 15px;"><b>배우자</b></td>
-        <td style="background-color: #ffffff; padding: 11px 13px; border: 1px solid #cbd5e1; font-size: 15px;">나이 제한 없음 (법률혼 기준)</td>
-        <td style="background-color: #ffffff; padding: 11px 13px; border: 1px solid #cbd5e1; font-size: 15px;">주소 달라도 가능 · 연 150만 원 소득공제</td>
+        <td style="${tdW}"><span style="font-family: '${fName}';"><b>배우자</b></span></td>
+        <td style="${tdW}"><span style="font-family: '${fName}';">나이 제한 없음 (법률혼)</span></td>
+        <td style="${tdW}"><span style="font-family: '${fName}';">별거 무관 · <b>연 150만 원</b></span></td>
       </tr>
       <tr>
-        <td style="background-color: #fafafa; padding: 11px 13px; border: 1px solid #cbd5e1; font-size: 15px;"><b>부모님·장인·장모님</b></td>
-        <td style="background-color: #fafafa; padding: 11px 13px; border: 1px solid #cbd5e1; font-size: 15px;">만 60세 이상 (1966.12.31. 이전)</td>
-        <td style="background-color: #fafafa; padding: 11px 13px; border: 1px solid #cbd5e1; font-size: 15px;">주거 형편상 별거 인정 · 연 150만 원</td>
+        <td style="${tdG}"><span style="font-family: '${fName}';"><b>부모님·장인·장모님</b></span></td>
+        <td style="${tdG}"><span style="font-family: '${fName}';">1966.12.31. 이전 (만 60세↑)</span></td>
+        <td style="${tdG}"><span style="font-family: '${fName}';">주거 형편상 별거 인정 · <b>150만 원</b></span></td>
       </tr>
       <tr>
-        <td style="background-color: #ffffff; padding: 11px 13px; border: 1px solid #cbd5e1; font-size: 15px;"><b>경로우대 어르신</b></td>
-        <td style="background-color: #ffffff; padding: 11px 13px; border: 1px solid #cbd5e1; font-size: 15px;">만 70세 이상 (1956.12.31. 이전)</td>
-        <td style="background-color: #ffffff; padding: 11px 13px; border: 1px solid #cbd5e1; font-size: 15px;">기본 150만 + 경로우대 100만 = 총 250만 원</td>
+        <td style="${tdW}"><span style="font-family: '${fName}';"><b>경로우대 어르신</b></span></td>
+        <td style="${tdW}"><span style="font-family: '${fName}';">1956.12.31. 이전 (만 70세↑)</span></td>
+        <td style="${tdW}"><span style="font-family: '${fName}';">기본 150만 + 경로 100만 = <span style="color: #006dd7;"><b>250만 원</b></span></span></td>
       </tr>
       <tr>
-        <td style="background-color: #fafafa; padding: 11px 13px; border: 1px solid #cbd5e1; font-size: 15px;"><b>자녀·손자녀</b></td>
-        <td style="background-color: #fafafa; padding: 11px 13px; border: 1px solid #cbd5e1; font-size: 15px;">만 20세 이하 (2006.01.01. 이후)</td>
-        <td style="background-color: #fafafa; padding: 11px 13px; border: 1px solid #cbd5e1; font-size: 15px;">유학·기숙사 별거 무관 · 연 150만 원</td>
+        <td style="${tdG}"><span style="font-family: '${fName}';"><b>자녀·손자녀</b></span></td>
+        <td style="${tdG}"><span style="font-family: '${fName}';">2006.01.01. 이후 (만 20세↓)</span></td>
+        <td style="${tdG}"><span style="font-family: '${fName}';">기숙사·유학 무관 · <b>연 150만 원</b></span></td>
       </tr>
       <tr>
-        <td style="background-color: #ffffff; padding: 11px 13px; border: 1px solid #cbd5e1; font-size: 15px;"><b>형제자매</b></td>
-        <td style="background-color: #ffffff; padding: 11px 13px; border: 1px solid #cbd5e1; font-size: 15px;">만 20세 이하 또는 만 60세 이상</td>
-        <td style="background-color: #ffffff; padding: 11px 13px; border: 1px solid #cbd5e1; font-size: 15px;">주민등록상 동거 필요(취학·질병 일시퇴거 예외)</td>
+        <td style="${tdW}"><span style="font-family: '${fName}';"><b>형제자매</b></span></td>
+        <td style="${tdW}"><span style="font-family: '${fName}';">만 20세 이하 / 만 60세 이상</span></td>
+        <td style="${tdW}"><span style="font-family: '${fName}';"><b>주민등록 동거 필수</b> (일시퇴거 예외)</span></td>
       </tr>
       <tr>
-        <td style="background-color: #fafafa; padding: 11px 13px; border: 1px solid #cbd5e1; font-size: 15px;"><b>세법상 장애인</b></td>
-        <td style="background-color: #fafafa; padding: 11px 13px; border: 1px solid #cbd5e1; font-size: 15px;">나이 제한 없음 (중증환자 포함)</td>
-        <td style="background-color: #fafafa; padding: 11px 13px; border: 1px solid #cbd5e1; font-size: 15px;">기본 150만 + 장애인 추가 200만 = 총 350만 원</td>
+        <td style="${tdG}"><span style="font-family: '${fName}';"><b>세법상 장애인</b></span></td>
+        <td style="${tdG}"><span style="font-family: '${fName}';">나이 제한 없음 (중증환자 포함)</span></td>
+        <td style="${tdG}"><span style="font-family: '${fName}';">기본 150만 + 장애 200만 = <span style="color: #006dd7;"><b>350만 원</b></span></span></td>
       </tr>
     </tbody>
   </table>
   ${TS_SPACER_P}
-  ${p(`여기서 많이들 헷갈려하시는 부분이 바로 거주지 조건이에요. 부모님이나 시부모님, 장인·장모님은 꼭 한집에 주민등록이 같이 되어 있지 않아도 주거 형편상 따로 사시면서 자녀가 생활비를 보태드리고 있다면 공제 대상이 됩니다. 반대로 처남·시동생·언니·동생 같은 <b style="color: #0f172a;">형제자매는 원칙적으로 주민등록표상 같이 거주</b>해야 인정되며, 형제 여러 명이 부모님 한 분을 동시에 각자 연말정산에 올리는 것은 엄격히 금지되니 연말에 가족 단톡방에서 누가 올릴지 미리 정해두시는 게 마음 편합니다.`)}
+  ${pStanza(`부모님·시부모님·장인·장모님은 지방에 따로 사셔도 실제로 생활비를 보태드리고 있다면 주소지와 상관없이 공제됩니다.`)}
   ${TS_SPACER_P}
-  ${h2('ts-sec-2', h2List[1])}
+  ${pStanza(`반면 <b>형제자매는 주민등록표상 동거</b>가 원칙이고, 부모님 한 분을 형제 여러 명이 동시에 올릴 수는 없으니 연말에 가족끼리 누가 올릴지 미리 정해두시는 게 안전해요.`)}
   ${TS_SPACER_P}
-  ${p(`출생연도는 달력만 보면 금방 확인되지만, 실제로 세무서에서 사후 추징 연락을 받게 되는 원인의 대부분은 바로 <b style="color: #0f172a;">'연간 소득금액 합계액 100만 원 이하'</b>라는 요건에서 나옵니다. 세법에서 말하는 '소득금액'은 통장에 찍힌 전체 수입이나 연봉이 아니라, 총수입에서 법에서 정한 필요경비나 공제액을 빼고 남은 순수 소득을 뜻하거든요.`)}
+  ${renderStyledKeditorH2('ts-sec-2', '02', h2List[1])}
+  ${TS_SPACER_P}
+  ${pStanza(`실제로 세무서에서 사후 추징 연락을 받는 이유의 대부분은 바로 <span style="background-color: #faf4c0;"><b>'연간 소득금액 합계액 100만 원 이하'</b></span> 기준을 착각하기 때문입니다.`)}
+  ${TS_SPACER_P}
+  ${pStanza(`여기서 말하는 소득금액은 통장에 찍힌 전체 수입이 아니라, 세법상 공제액과 필요경비를 빼고 남은 순수 소득을 뜻해요.`)}
   ${buildPhotoSlotGuideBanner(item, 2, mode)}
   ${TS_SPACER_P}
-  ${h3('근로·아르바이트·연금·양도소득별 실제 커트라인 따져보기')}
-  ${p(`먼저 배우자나 부모님이 파트타임 등으로 <b style="color: #0f172a;">근로소득만 있는 경우</b>에는 근로소득공제 70%를 차감해 주기 때문에 세전 연봉(총급여)이 <b style="color: #0f172a;">연 500만 원 이하</b>라면 부양가족으로 올리실 수 있습니다. 대학생 자녀가 방학 동안 카페나 편의점에서 단기 아르바이트를 한 경우에는 소득 신고 형태를 확인해 보셔야 하는데요. 일당이나 시급으로 원천징수 후 분리과세로 종결되는 <b style="color: #0f172a;">일용근로소득은 얼마를 벌었든 소득금액 합산에서 아예 제외</b>되지만, 3.3%를 떼는 프리랜서 사업소득이나 상시 근로소득으로 신고되었다면 필요경비를 뺀 소득금액이 100만 원을 넘지 않는지 홈택스에서 한 번 조회해 보는 것이 안전합니다.`)}
+  ${renderStyledKeditorH3('소득 종류별 실제 가능한 금액 한눈에 보기')}
+  ${incomeBullets}
   ${TS_SPACER_P}
-  ${p(`은퇴하신 부모님의 연금 역시 종류에 따라 계산이 완전히 달라집니다. 매달 지자체에서 받으시는 <b style="color: #0f172a;">기초연금은 전액 비과세 소득</b>이라 1년 내내 받으셔도 소득금액은 0원으로 계산됩니다. 반면 국민연금 같은 공적연금은 2002년 이후 납입분에 대해 과세가 이루어지는데, 연금소득공제를 빼주기 때문에 <b style="color: #0f172a;">과세대상 연금 수령액이 연간 약 516만 원 이하</b>(월평균 43만 원 안팎)라면 소득금액 100만 원 이하 기준을 통과해 부양가족 등록이 가능해요.`)}
-  ${TS_SPACER_P}
-  ${h3('하반기 땅·집 매도 양도소득과 암·중증환자 추가공제 팁')}
-  ${p(`한 가지 꼭 조심하셔야 할 복병은 부모님이 그해 중반이나 가을쯤 시골 토지나 주택을 파셨을 때 생기는 <b style="color: #0f172a;">양도소득</b>과 퇴직금 일시 수령액입니다. 평소에는 소득이 전혀 없으셨더라도 해당 연도에 양도소득금액이나 퇴직소득금액이 100만 원을 넘겼다면 그해 연말정산에서는 과감히 기본공제 체크를 빼셔야 나중에 10% 과소신고 가산세와 납부지연가산세를 물지 않습니다.`)}
-  ${TS_SPACER_P}
-  ${p(`반대로 몰라서 못 챙기시는 아주 큰 혜택도 있습니다. 부모님이나 가족 중에 암, 중풍, 치매, 만성 신부전증 등 항시 치료가 필요한 질환으로 병원 치료를 받고 계신 분이 있다면 주민센터 장애인 복지카드가 없더라도 다니시는 병원에서 <b style="color: #0f172a;">'세법상 장애인 증명서'</b>를 발급받으실 수 있거든요. 이 서류가 있으면 소득금액 100만 원 이하일 때 만 60세가 안 되신 부모님도 나이 제한 없이 기본공제(150만 원)가 될 뿐 아니라, <b style="color: #0f172a;">1인당 200만 원의 장애인 추가공제</b>까지 더해져 절세 폭이 훨씬 커집니다.`)}
+  ${renderKeditorTipQuote(
+    '암·중증질환 치료 중인 가족이 있다면 꼭 챙기세요!',
+    `주민센터 장애인 복지카드가 없더라도 암·치매·중풍·만성 신부전 등 항시 치료가 필요한 중증환자라면 다니시는 병원에서 '세법상 장애인 증명서'를 발급받을 수 있습니다. 만 60세 미만 부모님도 나이 제한 없이 기본공제(150만 원)에 장애인 추가공제(200만 원)까지 더해 총 350만 원 공제가 적용됩니다.`
+  )}
   ${buildAdSlotBlock(2, mode)}
   ${TS_SPACER_P}
-  ${h2('ts-sec-3', h2List[2])}
+  ${renderStyledKeditorH2('ts-sec-3', '03', h2List[2])}
   ${TS_SPACER_P}
-  ${p(`자녀가 있는 가정이라면 올해 귀속분부터 금액이 훌쩍 커진 <b style="color: #0f172a;">자녀세액공제</b> 변화도 눈여겨보셔야 합니다. 기존보다 공제액이 인상되어 기본공제 대상 자녀 중 첫째는 <b style="color: #0f172a;">연 25만 원</b>, 둘째는 30만 원이 더해져 두 자녀 합산 <b style="color: #0f172a;">연 55만 원</b>, 셋째부터는 한 명당 40만 원씩 추가되어 세 자녀 가구라면 무려 <b style="color: #0f172a;">연 95만 원</b>을 내야 할 세금에서 바로 깎아줍니다.`)}
+  ${pStanza(`자녀가 있는 가정이라면 올해부터 금액이 확 커진 <b>자녀세액공제</b>도 놓치지 마세요.`)}
   ${TS_SPACER_P}
-  ${p(`다만 올해 세법 부칙 경과규정에 따라 세액공제 대상 연령이 종전 8세 이상에서 <b style="color: #0f172a;">만 9세 이상(2016년 12월 31일 이전 출생)</b>으로 조정되었다는 점을 기억해 두세요. 그래서 2017년생 자녀는 아쉽게도 올해 한 해 동안은 자녀세액공제 인원수에서는 빠지지만, <b style="color: #0f172a;">1인당 150만 원 기본공제와 신용카드 소득공제 한도 상향, 교육비·의료비 혜택은 변함없이 그대로 적용</b>됩니다.`)}
+  ${pStanza(`첫째는 <b>연 25만 원</b>, 둘째는 30만 원이 더해져 두 자녀 합산 <span style="color: #006dd7;"><b>연 55만 원</b></span>, 셋째부터는 인당 40만 원씩 추가되어 세 자녀 가구는 <span style="color: #006dd7;"><b>연 95만 원</b></span>을 결정세액에서 바로 깎아줍니다.`)}
   ${TS_SPACER_P}
-  ${p(`또 하나 정말 아까운 실수가 "우리 아이는 만 20세가 넘었으니까", 혹은 "아버지가 연금 때문에 소득 기준을 살짝 넘으셨으니까 카드랑 병원비도 다 안 되겠지" 하고 통째로 포기하는 경우입니다. 항목마다 나이와 소득 문턱이 서로 다르거든요. <b style="color: #0f172a;">의료비 세액공제는 나이와 소득 제한이 둘 다 없어서</b> 소득이 있는 부모님이나 만 20세가 넘은 대학생·취업준비생 자녀 병원비를 내가 실제로 결제해 드렸다면 공제받을 수 있습니다. <b style="color: #0f172a;">교육비 역시 나이 제한이 없고</b> 초등학교 1~2학년(만 9세 미만) 자녀의 태권도·피아노·미술 등 예체능 학원비까지 공제 대상에 들어가니 놓치지 말고 챙겨보세요. 신용카드·체크카드 사용액은 나이 제한은 없지만 소득금액 100만 원 이하 요건은 충족해야 내 카드 공제에 합산할 수 있습니다.`)}
+  ${pStanza(`다만 올해 세법 부칙에 따라 세액공제 대상 연령이 <b>만 9세 이상(2016.12.31. 이전 출생)</b>으로 조정되어 2017년생은 올해 한 해 세액공제 인원에서는 빠지지만, <b>1인당 150만 원 기본공제와 카드 한도·교육비·의료비 혜택은 그대로 유지</b>됩니다.`)}
   ${TS_SPACER_P}
-  ${h2('ts-sec-4', h2List[3])}
+  ${renderStyledKeditorH3('기본공제에서 탈락해도 버리면 아까운 공제 3가지')}
+  ${renderKeditorBulletList([
+    '의료비 세액공제: 나이와 소득 제한이 둘 다 없습니다! 소득이 100만 원을 넘은 부모님이나 만 20세 넘은 자녀 병원비도 내가 실제 결제했다면 공제됩니다.',
+    '교육비 세액공제: 나이 제한이 없어 대학생 등록금(연 900만 원 한도)이 가능하며, 초등 1~2학년(만 9세 미만) 자녀의 태권도·피아노·미술 학원비도 포함됩니다.',
+    '신용·체크카드 공제: 나이 제한은 없지만 연간 소득금액 100만 원 이하 요건은 충족해야 내 카드 사용액에 합산할 수 있어요. (형제자매 카드는 합산 불가)'
+  ])}
   ${TS_SPACER_P}
-  ${p(`우리 가족이 공제 대상에 해당된다는 걸 확인했더라도, 마지막으로 국세청 홈택스에서 <b style="color: #0f172a;">'부양가족 간소화 자료제공 동의'</b>가 연결되어 있지 않으면 정작 1월에 간소화 PDF를 내려받을 때 부모님 병원비나 카드 내역이 텅 비어서 나오게 됩니다. 예전처럼 세무서에 갈 필요 없이 스마트폰이나 PC로 금방 끝낼 수 있어요.`)}
+  ${renderStyledKeditorH2('ts-sec-4', '04', h2List[3])}
+  ${TS_SPACER_P}
+  ${pStanza(`자격이 다 맞더라도 홈택스에 <b>'부양가족 간소화 자료제공 동의'</b>가 안 되어 있으면 1월에 간소화 자료를 내려받을 때 부모님 내역이 아예 뜨지 않습니다.`)}
   ${buildPhotoSlotGuideBanner(item, 3, mode)}
   ${TS_SPACER_P}
-  ${p(`주말에 부모님을 뵐 일이 있다면 부모님 스마트폰에 설치된 <b style="color: #0f172a;">손택스 앱</b>을 열고 전체메뉴에서 '연말정산 간소화 → 부양가족 자료제공 동의 신청'으로 들어가 보세요. 자료를 조회할 자녀의 인적사항을 적고 부모님 명의 휴대전화나 카카오톡·패스 간편인증만 거치면 2~3분 안에 바로 연결됩니다. 이때 동의 적용 연도를 <b style="color: #0f172a;">'2026년 이후 전체'</b>로 설정해 두시면 내년부터는 다시 인증할 번거로움도 사라집니다.`)}
-  ${TS_SPACER_P}
-  ${p(`만약 부모님이 멀리 지방에 계셔서 스마트폰 본인인증이 어려우시다면 자녀가 직접 PC 홈택스에서 대리 신청하는 방법도 있습니다. 자료제공 동의 메뉴 안의 <b style="color: #0f172a;">'온라인 신청(신분증·가족관계증명서 첨부)'</b>을 선택하신 뒤, 스마트폰으로 찍어둔 부모님 신분증 사본과 정부24에서 발급받은 가족관계증명서(주민등록번호 뒷자리 공개본) 파일을 올리면 담당자 확인을 거쳐 하루이틀 안에 승인됩니다. 참고로 만 19세 미만 미성년 자녀는 별도 인증서 없이 부모가 홈택스에서 '미성년 자녀 자료 조회 신청'만 누르면 즉시 불러올 수 있고, 올해 성년이 된 자녀만 본인 스마트폰으로 한 번 동의를 새로 해주면 깔끔하게 마무리됩니다.`)}
+  ${renderKeditorBulletList([
+    '부모님과 함께 계실 때 (손택스 앱): 부모님 스마트폰 손택스 앱 → 연말정산 간소화 → 자료제공 동의 신청에서 카카오톡·패스 간편인증으로 2분이면 끝납니다.',
+    '동의 연도 설정 팁: 신청할 때 적용 연도를 2026년 이후 전체로 체크해 두시면 내년부터 다시 인증할 필요가 없어요.',
+    '멀리 떨어져 계실 때 (홈택스 온라인 첨부): 자녀 PC 홈택스의 온라인 신청 메뉴에서 부모님 신분증 사본과 가족관계증명서(주민번호 뒷자리 공개)를 올리면 세무서 방문 없이 1~2일 내 승인됩니다.',
+    '미성년·성년 전환 자녀: 만 19세 미만 자녀는 부모가 인증서 없이 바로 조회 신청할 수 있고, 올해 성년이 된 자녀만 본인 스마트폰 동의를 한 번 받으면 됩니다.'
+  ])}
   ${buildAdSlotBlock(3, mode)}
   ${TS_SPACER_P}
-  ${h2('ts-sec-faq', '연말정산 부양가족 챙길 때 자주 물어보시는 질문')}
+  ${renderStyledKeditorH2('ts-sec-faq', '05', '자주 헷갈려하시는 질문 모음')}
   ${TS_SPACER_P}
   ${faqHtml}
   ${TS_SPACER_P}
-  ${p(`매년 돌아오는 연말정산이지만 부양가족 기준만큼은 올해 출생연도와 부모님·자녀의 소득 변화만 미리 한 번 짚어두셔도 억울하게 세금을 더 내거나 공제를 놓치는 일을 든든하게 막을 수 있습니다. 1월 중순 간소화 서비스가 본격적으로 붐비기 전에 이번 주말 가족분들과 가볍게 통화하시면서 자료제공 동의부터 여유 있게 챙겨두시면 좋겠습니다.`)}
+  ${pStanza(`1월 중순 간소화 서비스가 본격적으로 열리면 접속도 밀리고 서류 챙기기가 빠듯해지니, 이번 주말 가족분들과 가볍게 통화하시면서 올해 소득 변동과 자료제공 동의부터 미리 챙겨두시면 훨씬 여유로울 거예요.`)}
   ${buildTistoryInternalLinksBoxHtml(item)}
   ${TS_SPACER_P}
-  <p data-ke-size="size14" style="line-height: 1.75; color: #64748b;"><span style="font-family: ${TS_FONT_BODY}; color: #64748b;">※ 위 내용은 국세청 연말정산 안내 및 소득세법 기준을 바탕으로 알기 쉽게 풀어 쓴 글이며, 개인별 과세표준과 세부 공제 요건에 따라 실제 환급 세액은 달라질 수 있습니다.</span></p>${jsonLdHtml}
+  <p data-ke-size="size14" style="line-height: 1.75;"><span style="font-family: '${fName}'; color: #666666;">※ 위 내용은 국세청 연말정산 안내 및 소득세법 기준을 바탕으로 알기 쉽게 정리한 글이며, 개인별 과세표준과 공제 요건에 따라 실제 환급 세액은 달라질 수 있습니다.</span></p>${jsonLdHtml}
 </div>`;
 }
 
@@ -3546,6 +3773,7 @@ function buildTistoryArticleHtml(item, plan = 1, mode = 'wysiwyg') {
     return buildCustomYearendFamilyEssay(item, plan, mode);
   }
 
+  const fName = getTsFontName();
   const kb = item._customRewrittenKb || buildSynthesizedKbForTopic(item);
   const h2s = getPlanAdjustedHeadings(kb, item.keyword, plan);
   const seed = (item.keyword || '').length + plan;
@@ -3556,75 +3784,61 @@ function buildTistoryArticleHtml(item, plan = 1, mode = 'wysiwyg') {
     '진행하다 막히기 쉬운 질문 모음'
   ];
 
-  // 1. Warm human life-scene intro + optional user 1-liner + Photo 1 placement right after intro
+  // 1. Short, airy human intro + KEditor-native summary callout box right below intro
   const openerPair = HUMAN_OPENERS_BY_KEYWORD[item.keyword] || buildFallbackHumanOpener(item.keyword, item.category, kb);
   const personalNote = getPersonalNoteForKeyword(item.keyword).trim();
   const personalHtml = personalNote
-    ? `\n  ${TS_SPACER_P}\n  <p data-ke-size="size18" style="line-height: 1.95; word-break: keep-all; color: #222222;"><span style="font-family: ${TS_FONT_BODY}; color: #222222;">${escapeHtml(personalNote)}</span></p>`
+    ? `\n  ${TS_SPACER_P}\n  ${renderAiryTistoryParagraphs(escapeHtml(personalNote))}`
     : '';
 
   const introHtml = `${renderAiryTistoryParagraphs(openerPair[0])}${personalHtml}\n  ${TS_SPACER_P}\n  ${renderAiryTistoryParagraphs(openerPair[1])}`;
+  const summaryBoxHtml = renderKeditorSummaryBox(`${item.keyword} 핵심만 먼저 보기`, kb.keyTakeaways || []);
 
-  // 2. Single clean comparison table in Section 1 (removing redundant 2nd & 3rd tables so the article reads like a human essay!)
+  // 2. Clean comparison table with explicit Tistory font spans inside every cell
   const compareHeadCells = (kb.compareHeaders || ['구분', '일반 진행 시', '꼼꼼히 챙겼을 때']).map(h =>
-    `<th style="background-color: #f1f5f9; color: #0f172a; padding: 11px 13px; border: 1px solid #cbd5e1; font-size: 15px; text-align: left; line-height: 1.5;"><span style="font-family: ${TS_FONT_BOLD}; color: #0f172a;"><b>${h}</b></span></th>`
+    `<th style="background-color: #f1f5f9; color: #111111; padding: 11px 12px; border: 1px solid #cbd5e1; font-size: 15px; text-align: left; line-height: 1.5;"><span style="font-family: '${fName}'; color: #111111;"><b>${h}</b></span></th>`
   ).join('');
 
   const compareBodyRows = (kb.compareRows || []).map((row, rIdx) => {
     const bg = rIdx % 2 === 0 ? '#ffffff' : '#fafafa';
     const cells = row.map((cell, cIdx) =>
-      `<td style="background-color: ${bg}; padding: 11px 13px; border: 1px solid #cbd5e1; font-size: 15px; color: #222222; line-height: 1.75; word-break: keep-all;"><span style="font-family: ${TS_FONT_BODY}; color: #222222;">${cIdx === 0 ? `<b>${cell}</b>` : formatNaturalHumanInline(cell)}</span></td>`
+      `<td style="background-color: ${bg}; padding: 11px 12px; border: 1px solid #cbd5e1; font-size: 15px; color: #222222; line-height: 1.75; word-break: keep-all;"><span style="font-family: '${fName}'; color: #222222;">${cIdx === 0 ? `<b>${cell}</b>` : formatNaturalHumanInline(cell)}</span></td>`
     ).join('');
     return `<tr>${cells}</tr>`;
   }).join('\n      ');
 
-  // 3. Weave common mistakes into natural flowing paragraphs (no mechanical 1) 2) 3) colon dictionary list!)
-  const mistakeConnectors = ['먼저 주변에서 제일 흔히 겪는 경우가 ', '또 하나 놓치기 쉬운 부분은 ', '아울러 '];
-  const mistakesNarrativeHtml = (kb.sec2Mistakes || []).map((m, idx) => {
-    const clean = humanizeKoreanProse(stripTags(m));
-    const cIdx = clean.indexOf(':');
-    const bodyPart = (cIdx > 0 && cIdx < 34)
-      ? `<b style="color: #0f172a;">${clean.slice(0, cIdx)}</b> 문제인데요.${clean.slice(cIdx + 1)}`
-      : clean;
-    const prefix = idx < mistakeConnectors.length ? mistakeConnectors[idx] : '';
-    return `<p data-ke-size="size18" style="line-height: 1.95; word-break: keep-all; color: #222222;"><span style="font-family: ${TS_FONT_BODY}; color: #222222;">${prefix}${bodyPart}</span></p>`;
-  }).join(`\n  ${TS_SPACER_P}\n  `);
+  // 3. Clean native bullet list for precautions/mistakes + left-bar tip quote
+  const mistakesBulletHtml = renderKeditorBulletList(kb.sec2Mistakes || []);
+  const proTipHtml = kb.sec2Sub2Body
+    ? renderKeditorTipQuote(kb.sec2Sub2Title ? humanizeHeadingText(kb.sec2Sub2Title) : '미리 알아두면 돈 아끼는 실전 팁', kb.sec2Sub2Body)
+    : '';
 
-  // 4. Weave execution steps into warm conversational prose paragraphs instead of a second rigid table!
-  const stepLeadWords = ['가장 먼저 해볼 일은', '그다음으로는', '이어서 세 번째로', '마지막 단계에서는'];
-  const stepsNarrativeHtml = (kb.steps || []).map((st, idx) => {
+  // 4. Clean native bullet list for step-by-step execution
+  const stepListItems = (kb.steps || []).map((st, idx) => {
     const cleanTitle = humanizeHeadingText(String(st.title || '').replace(/^\d+단계:\s*/, ''));
-    const cleanDesc = humanizeKoreanProse(stripTags(st.desc || '')).replace(/\.$/, '');
-    const lead = stepLeadWords[idx] || '이어서';
-    return `<p data-ke-size="size18" style="line-height: 1.95; word-break: keep-all; color: #222222;"><span style="font-family: ${TS_FONT_BODY}; color: #222222;">${lead} <b style="color: #0f172a;">${cleanTitle}</b> 과정이에요. ${cleanDesc}.</span></p>`;
-  }).join(`\n  ${TS_SPACER_P}\n  `);
+    const cleanDesc = humanizeKoreanProse(stripTags(st.desc || ''));
+    return `${idx + 1}단계 (${cleanTitle}): ${cleanDesc}`;
+  });
+  const stepsBulletHtml = renderKeditorBulletList(stepListItems);
 
-  // 5. Weave closing checklist items into a gentle reader reminder box (clean, calm, human)
-  const checklistSentence = (kb.checklist || []).slice(0, 3).map(c => humanizeKoreanProse(stripTags(c)).replace(/\.$/, '')).join(', ');
-  const closingSummaryParagraph = checklistSentence
-    ? `<p data-ke-size="size18" style="line-height: 1.95; word-break: keep-all; color: #222222;"><span style="font-family: ${TS_FONT_BODY}; color: #222222;">끝으로 신청 버튼을 누르거나 서류를 마무리하시기 전에 <b style="color: #0f172a;">${checklistSentence}</b> 여부만 차분히 한 번 더 짚어보시면 두 번 손갈 일 없이 깔끔하게 끝내실 수 있을 거예요.</span></p>`
+  // 5. Final check list as crisp native bullets
+  const finalCheckListHtml = (kb.checklist && kb.checklist.length)
+    ? renderKeditorBulletList(kb.checklist.slice(0, 4))
     : '';
 
   const faqItemsHtml = (kb.faqs || []).map((f) => `
-  <p data-ke-size="size18" style="line-height: 1.85; word-break: keep-all;"><span style="font-family: ${TS_FONT_BOLD}; color: #0f172a;"><b>Q. ${f.q}</b></span></p>
-  <p data-ke-size="size18" style="line-height: 1.95; word-break: keep-all;"><span style="font-family: ${TS_FONT_BODY}; color: #222222;">${humanizeKoreanProse(f.a)}</span></p>`).join(`\n  ${TS_SPACER_P}\n`);
+  <p data-ke-size="size18" style="line-height: 1.85;"><span style="font-family: '${fName}'; color: #006dd7;"><b>Q. ${f.q}</b></span></p>
+  ${renderAiryTistoryParagraphs(f.a)}`).join(`\n  ${TS_SPACER_P}\n`);
 
   const sourcesLine = (kb.sources || []).map(s => escapeHtml(s.label.split(' - ')[0])).join(' · ');
-
-  const renderH2 = (id, text) =>
-    `<h2 id="${id}" data-ke-size="size26" style="font-size: 22px; line-height: 1.45; color: #0f172a; border-bottom: 2px solid #e2e8f0; padding-bottom: 8px;"><span style="font-family: ${TS_FONT_BOLD}; color: #0f172a;"><b>${text}</b></span></h2>`;
-
-  const renderH3 = (text) =>
-    `<h3 data-ke-size="size23" style="font-size: 18.5px; line-height: 1.5; color: #1e293b;"><span style="font-family: ${TS_FONT_BOLD}; color: #1e293b;"><b>${humanizeHeadingText(text)}</b></span></h3>`;
-
   const jsonLdHtml = mode === 'html' ? '\n' + buildFaqJsonLdScript(kb.faqs) : '';
 
   const sec1Block = `
-  ${renderH2('ts-sec-1', h2s[0])}
+  ${renderStyledKeditorH2('ts-sec-1', '01', h2s[0])}
   ${TS_SPACER_P}
   ${renderAiryTistoryParagraphs(kb.sec1Sub1Body)}
   ${TS_SPACER_P}
-  <table data-ke-align="alignLeft" style="width: 100%; border-collapse: collapse; border: 1px solid #cbd5e1;">
+  <table data-ke-align="alignLeft" border="1" style="width: 100%; border-collapse: collapse; border: 1px solid #cbd5e1;">
     <thead>
       <tr>${compareHeadCells}</tr>
     </thead>
@@ -3635,23 +3849,24 @@ function buildTistoryArticleHtml(item, plan = 1, mode = 'wysiwyg') {
   ${TS_SPACER_P}
   ${renderAiryTistoryParagraphs(kb.sec1Sub2Body)}`;
 
+  const sec2Num = plan === 3 ? '03' : '02';
+  const sec3Num = plan === 3 ? '02' : '03';
+
   const sec2Block = `
-  ${renderH2('ts-sec-2', plan === 3 ? h2s[2] : h2s[1])}
+  ${renderStyledKeditorH2('ts-sec-2', sec2Num, plan === 3 ? h2s[2] : h2s[1])}
   ${TS_SPACER_P}
   ${pBridgeForSection2(item)}
   ${buildPhotoSlotGuideBanner(item, 2, mode)}
   ${TS_SPACER_P}
-  ${mistakesNarrativeHtml}
+  ${mistakesBulletHtml}
   ${TS_SPACER_P}
   ${renderAiryTistoryParagraphs(kb.sec2Sub1Body)}
-  ${TS_SPACER_P}
-  ${renderH3(kb.sec2Sub2Title || '함께 챙겨두면 손해 안 보는 예외 기준')}
-  ${renderAiryTistoryParagraphs(kb.sec2Sub2Body)}`;
+  ${proTipHtml ? `\n  ${TS_SPACER_P}\n  ${proTipHtml}` : ''}`;
 
   const sec3Block = `
-  ${renderH2('ts-sec-3', plan === 3 ? h2s[1] : h2s[2])}
+  ${renderStyledKeditorH2('ts-sec-3', sec3Num, plan === 3 ? h2s[1] : h2s[2])}
   ${TS_SPACER_P}
-  ${stepsNarrativeHtml}
+  ${stepsBulletHtml}
   ${buildPhotoSlotGuideBanner(item, 3, mode)}
   ${TS_SPACER_P}
   ${renderAiryTistoryParagraphs(kb.sec3Sub1Body)}
@@ -3659,19 +3874,20 @@ function buildTistoryArticleHtml(item, plan = 1, mode = 'wysiwyg') {
   ${renderAiryTistoryParagraphs(kb.sec3Sub2Body)}`;
 
   const sec4Block = `
-  ${renderH2('ts-sec-4', h2s[3])}
+  ${renderStyledKeditorH2('ts-sec-4', '04', h2s[3])}
   ${TS_SPACER_P}
-  ${renderAiryTistoryParagraphs(kb.sec4Sub1Body)}
+  ${finalCheckListHtml ? `${finalCheckListHtml}\n  ${TS_SPACER_P}\n  ` : ''}${renderAiryTistoryParagraphs(kb.sec4Sub1Body)}
   ${TS_SPACER_P}
-  ${renderAiryTistoryParagraphs(kb.sec4Sub2Body)}
-  ${closingSummaryParagraph ? `\n  ${TS_SPACER_P}\n  ${closingSummaryParagraph}` : ''}`;
+  ${renderAiryTistoryParagraphs(kb.sec4Sub2Body)}`;
 
   const middleFlow = plan === 3
     ? `${sec1Block}\n  ${TS_SPACER_P}\n  ${sec3Block}\n  ${buildAdSlotBlock(2, mode)}\n  ${TS_SPACER_P}\n  ${sec2Block}`
     : `${sec1Block}\n  ${TS_SPACER_P}\n  ${sec2Block}\n  ${buildAdSlotBlock(2, mode)}\n  ${TS_SPACER_P}\n  ${sec3Block}`;
 
-  return `<div style="font-family: ${TS_FONT_BODY}; color: #222222; line-height: 1.95; font-size: 17px; word-break: keep-all;">
+  return `<div style="line-height: 1.9; word-break: keep-all;">
   ${introHtml}
+  ${TS_SPACER_P}
+  ${summaryBoxHtml}
   ${buildPhotoSlotGuideBanner(item, 1, mode)}
   ${buildAdSlotBlock(1, mode)}
   ${TS_SPACER_P}
@@ -3680,18 +3896,20 @@ function buildTistoryArticleHtml(item, plan = 1, mode = 'wysiwyg') {
   ${sec4Block}
   ${buildAdSlotBlock(3, mode)}
   ${TS_SPACER_P}
-  ${renderH2('ts-sec-faq', faqHeadings[seed % faqHeadings.length])}
+  ${renderStyledKeditorH2('ts-sec-faq', '05', faqHeadings[seed % faqHeadings.length])}
   ${TS_SPACER_P}
   ${faqItemsHtml}
   ${buildTistoryInternalLinksBoxHtml(item)}
   ${TS_SPACER_P}
-  <p data-ke-size="size14" style="line-height: 1.75; color: #64748b;"><span style="font-family: ${TS_FONT_BODY}; color: #64748b;">※ 위 내용은 ${sourcesLine || '관련 법령 및 주무 기관'}의 최신 공식 안내 자료를 바탕으로 정리했으며, 개인별 소득·계약 조건에 따라 세부 적용 결과는 달라질 수 있습니다.</span></p>${jsonLdHtml}
+  <p data-ke-size="size14" style="line-height: 1.75;"><span style="font-family: '${fName}'; color: #666666;">※ 위 내용은 ${sourcesLine || '관련 법령 및 주무 기관'}의 최신 공식 안내 자료를 바탕으로 정리했으며, 개인별 조건에 따라 세부 적용 결과는 달라질 수 있습니다.</span></p>${jsonLdHtml}
 </div>`;
 }
 
 function pBridgeForSection2(item) {
+  const fName = getTsFontName();
   const kw = item?.keyword || '이 제도';
-  return `<p data-ke-size="size18" style="line-height: 1.95; word-break: keep-all; color: #222222;"><span style="font-family: ${TS_FONT_BODY}; color: #222222;">기본적인 숫자 기준을 대략 파악하셨다면, 이제 막상 신청하거나 적용할 때 생각지도 못한 곳에서 발목이 잡히는 예외 조건들도 미리 살펴볼 필요가 있어요. <b>${escapeHtml(kw)}</b> 관련해서 실제로 가장 아까운 실수가 나오는 지점들을 정리해 봤습니다.</span></p>`;
+  const txt = breakKoreanReadableLines(`기본 기준을 확인하셨다면, 막상 신청할 때 아깝게 놓치기 쉬운 예외 조건들도 미리 짚어볼게요. <b>${escapeHtml(kw)}</b> 진행 전 꼭 살펴볼 항목들입니다.`, 43);
+  return `<p data-ke-size="size18" style="line-height: 1.9;"><span style="font-family: '${fName}'; color: #222222;">${txt}</span></p>`;
 }
 
 // ==================== 7-LAYER ADSENSE & TISTORY POLICY SAFETY AUDIT ====================
@@ -5019,6 +5237,8 @@ function initTistoryStudioApp() {
   loadTsSettings(); // Immediately scrub any cached legacy /1~/38 or unrelated diary posts (e.g. 교근)
   CUSTOM_TS_ITEMS = safeGetJSON(TS_STORAGE_CUSTOM, []) || [];
   initTistoryFreshPhotoPool();
+  const fontSel = document.getElementById('ts-font-select');
+  if (fontSel && activeTistoryFont) fontSel.value = activeTistoryFont;
 
   const sbInput = document.getElementById('sidebar-seed-input');
   if (sbInput) {
