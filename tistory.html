@@ -4018,7 +4018,24 @@ function buildCustomAutoInsuranceEssay(item, plan = 1, mode = 'wysiwyg') {
 </div>`;
 }
 
+// Tistory builds its list summary / meta description by stripping tags, so a <br /> glues the
+// words on both sides together ("보면한숨부터"). With Tistory's zero-margin <p> rule, one <p> per
+// visual line looks identical but keeps a real space between lines in every extracted summary.
+function splitBrLinesIntoParagraphs(html) {
+  return String(html || '').replace(/<p([^>]*)><span([^>]*)>([\s\S]*?)<\/span><\/p>/g, (whole, pAttr, sAttr, inner) => {
+    if (!/<br\s*\/?>/i.test(inner) || /<span|<\/span|<p[\s>]/i.test(inner)) return whole;
+    const parts = inner.split(/\s*<br\s*\/?>\s*/i).map(x => x.trim()).filter(Boolean);
+    const balanced = parts.every(x => (x.match(/<b>/g) || []).length === (x.match(/<\/b>/g) || []).length);
+    if (!balanced || parts.length < 2) return whole;
+    return parts.map(x => `<p${pAttr}><span${sAttr}>${x}</span></p>`).join('\n  ');
+  });
+}
+
 function buildTistoryArticleHtml(item, plan = 1, mode = 'wysiwyg') {
+  return splitBrLinesIntoParagraphs(buildTistoryArticleHtmlRaw(item, plan, mode));
+}
+
+function buildTistoryArticleHtmlRaw(item, plan = 1, mode = 'wysiwyg') {
   if (!item) return '';
   const normKw = normalizeKey(item.keyword);
   if (normKw === '연말정산부양가족인적공제기준') {
