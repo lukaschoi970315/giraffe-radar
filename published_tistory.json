@@ -2,8 +2,31 @@
   "schemaVersion": 2,
   "blogUrl": "https://giraffe-choi.tistory.com",
   "rssUrl": "https://giraffe-choi.tistory.com/rss",
-  "updatedAt": "2026-12-06T17:12:34+09:00",
+  "updatedAt": "2026-12-06T18:44:19+09:00",
   "rssPosts": [
+    {
+      "url": "https://giraffe-choi.tistory.com/45",
+      "title": "연금저축펀드·IRP 세액공제 900만 원 채우면 실제로 얼마 돌려받을까?",
+      "date": "Sun, 6 Dec 2026 18:10:08 +0900",
+      "category": "세무·절세",
+      "charLen": 2862,
+      "normKey": "연금저축펀드irp세액공제900만원채우면실제로얼마돌려받을까",
+      "coreTokens": [
+        "irp",
+        "돌려받을까",
+        "세액공제",
+        "실제",
+        "얼마",
+        "연금저축",
+        "채우면",
+        "펀드"
+      ],
+      "clusters": [
+        "pension_savings_irp_900"
+      ],
+      "source": "tistory_rss",
+      "firstSeenAt": "2026-12-06T18:44:19+09:00"
+    },
     {
       "url": "https://giraffe-choi.tistory.com/44",
       "title": "퇴직연금 DB형 DC형 차이, 내 연봉 인상률에 따른 유불리 전환 기준표",

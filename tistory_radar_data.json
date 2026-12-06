@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-06T17:43:23+09:00",
+  "generatedAt": "2026-12-06T18:44:19+09:00",
   "nowKstDate": "2026-12-06",
   "seasonWindow": "2026년 12월~1월 SEO 집중 윈도우",
   "rssUrl": "https://giraffe-choi.tistory.com/rss",
@@ -14,81 +14,19 @@
     "seoOpportunityScore": "0-10점 (롱테일 구체성·표/FAQ 구조 적합도·경쟁 강도)"
   },
   "excludedCount": {
-    "rssArchived": 6,
+    "rssArchived": 7,
     "manualExcluded": 0,
-    "total": 6
+    "total": 7
   },
   "sourcesSummary": {
-    "googleTrendsKrFinanceCount": 2,
-    "googleNewsRecentCount": 20,
+    "googleTrendsKrFinanceCount": 0,
+    "googleNewsRecentCount": 19,
     "googleSuggestCount": 168,
     "daumSuggestCount": 215,
     "liveDiscoveredKept": 2,
     "feedErrors": []
   },
   "keywords": [
-    {
-      "keyword": "연금저축펀드IRP세액공제900만원",
-      "readableKeyword": "연금저축펀드와 IRP 900만 원 세액공제",
-      "slug": "pension-savings-irp-900-tax-credit",
-      "category": "📑 세무·절세",
-      "cpcUsd": "$2.35",
-      "cpcTier": "초고단가 S급",
-      "ctrScore": 97,
-      "searchVol": "126,000",
-      "badge": "12월 31일 납입 마감 · 최대 148.5만 환급",
-      "hook": "총급여 5,500만 원 기준 16.5%·13.2% 환급액 차이와 연금저축 600만 + IRP 300만 원 황금 배분·중도해지 손실 기준",
-      "heroPhotoKey": "ts_retirement_pension_irp",
-      "titles": [
-        "연금저축펀드·IRP 세액공제 900만 원 채우면 실제로 얼마 돌려받을까?",
-        "12월 31일 전 납입 마감! 연금저축 600만 + IRP 300만 배분이 유리한 이유",
-        "연봉 5,500만 원 기준으로 갈리는 16.5% vs 13.2% 세액공제 환급액 비교",
-        "세액공제 받은 연금저축·IRP 중도해지하면 기타소득세 16.5% 주의할 점",
-        "세액공제 한도 넘게 넣은 추가 납입금은 나중에 세금 없이 뺄 수 있을까?"
-      ],
-      "commaTags": "연금저축펀드, IRP세액공제, 연금계좌900만원, 148만5천원환급, 연말정산연금공제, 연금계좌중도해지",
-      "metaDesc": "12월 말 마감 전 챙겨야 할 연금저축펀드·IRP 합산 900만 원 세액공제 한도와 소득 구간별 실제 환급액을 정리했습니다.",
-      "adTriggers": [
-        "연금저축펀드 계좌개설",
-        "개인형 IRP 수수료",
-        "세액공제 계산",
-        "연금ETF 투자"
-      ],
-      "activeMonths": "all",
-      "peakMonths": [
-        11,
-        12,
-        1
-      ],
-      "expiryMonthDay": [
-        12,
-        31
-      ],
-      "evergreen": true,
-      "intentType": "계산·절세형",
-      "suggestSeeds": [
-        "연금저축 세액공제",
-        "IRP 900만원"
-      ],
-      "competition": "낮음 (시즌·고단가 SEO)",
-      "compLevel": "low",
-      "source": "curated_seasonal",
-      "seoScore": 94,
-      "scoreBreakdown": {
-        "trendScore": 23,
-        "seasonScore": 25,
-        "intentScore": 20,
-        "cpcScore": 16,
-        "seoOpportunityScore": 10
-      },
-      "seasonLabel": "⏰ 12/31 마감 D-25",
-      "trendEvidence": [
-        "구글 자동완성(연금저축 세액공제)",
-        "다음 자동완성(연말정산 연금저축 소득공제)",
-        "최신뉴스 1건"
-      ],
-      "rank": 1
-    },
     {
       "keyword": "연말정산간소화서비스환급금조회",
       "readableKeyword": "연말정산 간소화 서비스와 환급금 조회",
@@ -149,7 +87,7 @@
         "다음 자동완성(연말정산 간소화서비스)",
         "최신뉴스 2건"
       ],
-      "rank": 2
+      "rank": 1
     },
     {
       "keyword": "중개형ISA계좌세제혜택",
@@ -208,7 +146,7 @@
         "구글 자동완성(중개형 isa)",
         "다음 자동완성(중개형 isa 계좌란)"
       ],
-      "rank": 3
+      "rank": 2
     },
     {
       "keyword": "배당주연말배당기준일확인법",
@@ -271,7 +209,7 @@
         "구글 자동완성(배당기준일)",
         "다음 자동완성(배당 기준일이란)"
       ],
-      "rank": 4
+      "rank": 3
     },
     {
       "keyword": "고향사랑기부제10만원세액공제",
@@ -335,7 +273,7 @@
         "다음 자동완성(고향사랑 기부제)",
         "최신뉴스 2건"
       ],
-      "rank": 5
+      "rank": 4
     },
     {
       "keyword": "월세세액공제조건현금영수증신청",
@@ -393,7 +331,7 @@
         "구글 자동완성(연말정산 월세 세액공제)",
         "다음 자동완성(연말정산 월세공제 조건)"
       ],
-      "rank": 6
+      "rank": 5
     },
     {
       "keyword": "미국주식양도소득세손익통산",
@@ -455,7 +393,7 @@
         "구글 자동완성(미국주식 양도세)",
         "다음 자동완성(미국 주식 양도세)"
       ],
-      "rank": 7
+      "rank": 6
     },
     {
       "keyword": "연말정산부양가족인적공제기준",
@@ -521,7 +459,7 @@
         "구글 자동완성(연말정산 부양가족 기준)",
         "다음 자동완성(연말정산 부양가족 기본공제 요건)"
       ],
-      "rank": 8
+      "rank": 7
     },
     {
       "keyword": "연말정산미리보기방법",
@@ -571,7 +509,7 @@
         "구글 자동완성(연말정산 미리보기)",
         "다음 자동완성(연말정산 미리보기)"
       ],
-      "rank": 9
+      "rank": 8
     },
     {
       "keyword": "문화누리카드잔액조회연말소멸",
@@ -633,7 +571,7 @@
         "구글 자동완성(문화누리카드)",
         "다음 자동완성(문화누리카드)"
       ],
-      "rank": 10
+      "rank": 9
     },
     {
       "keyword": "파킹통장금리비교예금자보호",
@@ -688,7 +626,7 @@
         "구글 자동완성(파킹통장 금리)",
         "다음 자동완성(파킹통장 금리비교)"
       ],
-      "rank": 11
+      "rank": 10
     },
     {
       "keyword": "자동차세연납신청할인율위택스",
@@ -748,7 +686,7 @@
         "구글 자동완성(자동차세 연납)",
         "다음 자동완성(자동차세 연납신청)"
       ],
-      "rank": 12
+      "rank": 11
     },
     {
       "keyword": "신용카드소득공제황금비율체크카드",
@@ -810,7 +748,7 @@
       "trendEvidence": [
         "다음 자동완성(연말정산 신용카드공제 계산법)"
       ],
-      "rank": 13
+      "rank": 12
     },
     {
       "keyword": "건강보험피부양자자격조건탈락",
@@ -865,7 +803,7 @@
         "구글 자동완성(건강보험 피부양자 확인)",
         "다음 자동완성(건강보험 피부양자 자격조건)"
       ],
-      "rank": 14
+      "rank": 13
     },
     {
       "keyword": "알뜰폰번호이동요금제비교",
@@ -923,7 +861,7 @@
         "구글 자동완성(알뜰폰 요금제)",
         "다음 자동완성(알뜰폰 요금제)"
       ],
-      "rank": 15
+      "rank": 14
     },
     {
       "keyword": "의료비세액공제실손보험차감기준",
@@ -982,7 +920,7 @@
       "trendEvidence": [
         "다음 자동완성(연말정산 의료비공제)"
       ],
-      "rank": 16
+      "rank": 15
     },
     {
       "keyword": "연말정산기부금공제한도",
@@ -1031,7 +969,7 @@
       "trendEvidence": [
         "다음 자동완성(연말정산 기부금 공제한도)"
       ],
-      "rank": 17
+      "rank": 16
     },
     {
       "keyword": "국가건강검진연말마감짝수년생조회",
@@ -1094,7 +1032,7 @@
       "trendEvidence": [
         "구글 자동완성(건강검진 마감일)"
       ],
-      "rank": 18
+      "rank": 17
     },
     {
       "keyword": "노란우산공제소득공제한도",
@@ -1151,7 +1089,7 @@
       },
       "seasonLabel": "🔥 12월 핵심 시즌",
       "trendEvidence": [],
-      "rank": 19
+      "rank": 18
     },
     {
       "keyword": "운전자보험변호사선임비용비교",
@@ -1205,7 +1143,7 @@
       },
       "seasonLabel": "📌 상시 고수요",
       "trendEvidence": [],
-      "rank": 20
+      "rank": 19
     },
     {
       "keyword": "전세보증보험가입조건HUG",
@@ -1261,7 +1199,7 @@
       },
       "seasonLabel": "📌 상시 고수요",
       "trendEvidence": [],
-      "rank": 21
+      "rank": 20
     },
     {
       "keyword": "국민연금추납예상수령액조기수령",
@@ -1315,7 +1253,7 @@
       },
       "seasonLabel": "📌 상시 고수요",
       "trendEvidence": [],
-      "rank": 22
+      "rank": 21
     },
     {
       "keyword": "개인사업자부가가치세절세체크",
@@ -1372,7 +1310,7 @@
       },
       "seasonLabel": "📅 1월 시즌 임박",
       "trendEvidence": [],
-      "rank": 23
+      "rank": 22
     },
     {
       "keyword": "인터넷약정만기재약정이동비교",
@@ -1426,7 +1364,7 @@
       },
       "seasonLabel": "📌 상시 고수요",
       "trendEvidence": [],
-      "rank": 24
+      "rank": 23
     },
     {
       "keyword": "청년도약계좌기여금중도해지조건",
@@ -1478,7 +1416,7 @@
       },
       "seasonLabel": "📅 1월 시즌 임박",
       "trendEvidence": [],
-      "rank": 25
+      "rank": 24
     },
     {
       "keyword": "청년주택드림청약통장전환",
@@ -1535,7 +1473,7 @@
       },
       "seasonLabel": "📅 1월 시즌 임박",
       "trendEvidence": [],
-      "rank": 26
+      "rank": 25
     },
     {
       "keyword": "숨은보험금찾기내보험찾아줌",
@@ -1587,7 +1525,7 @@
       },
       "seasonLabel": "📌 상시 고수요",
       "trendEvidence": [],
-      "rank": 27
+      "rank": 26
     },
     {
       "keyword": "실업급여구직급여신청조건모의계산",
@@ -1640,7 +1578,7 @@
       },
       "seasonLabel": "📌 상시 고수요",
       "trendEvidence": [],
-      "rank": 28
+      "rank": 27
     },
     {
       "keyword": "전기요금한전에너지캐시백신청",
@@ -1694,7 +1632,7 @@
       },
       "seasonLabel": "📅 1월 시즌 임박",
       "trendEvidence": [],
-      "rank": 29
+      "rank": 28
     },
     {
       "keyword": "건강보험료환급금본인부담상한제",
@@ -1749,7 +1687,7 @@
       },
       "seasonLabel": "📌 상시 고수요",
       "trendEvidence": [],
-      "rank": 30
+      "rank": 29
     },
     {
       "keyword": "신용점수올리는법KCB나이스차이",
@@ -1801,7 +1739,7 @@
       },
       "seasonLabel": "📌 상시 고수요",
       "trendEvidence": [],
-      "rank": 31
+      "rank": 30
     },
     {
       "keyword": "근로장려금반기정기신청자격",
@@ -1860,6 +1798,58 @@
       },
       "seasonLabel": "📌 상시 고수요",
       "trendEvidence": [],
+      "rank": 31
+    },
+    {
+      "keyword": "휴면예금찾아줌어카운트인포",
+      "readableKeyword": "어카운트인포 휴면예금 조회",
+      "slug": "dormant-deposit-accountinfo-lookup",
+      "category": "🏦 대출·금융",
+      "cpcUsd": "$1.80",
+      "cpcTier": "고단가 A+급",
+      "ctrScore": 93,
+      "searchVol": "99,300",
+      "competition": "낮음 (구글·다음 SEO 공략)",
+      "compLevel": "low",
+      "badge": "장기 미사용 계좌 잔액 원클릭 이전",
+      "hook": "서민금융진흥원 휴면예금찾아줌 및 금융결제원 계좌정보통합관리(어카운트인포) 1년 이상 미사용 소액 계좌 잔액 회수",
+      "heroPhotoKey": "",
+      "titles": [
+        "어카운트인포 휴면예금 조회, 나도 대상일까? 조건부터 신청까지 쉽게 정리",
+        "어카운트인포 휴면예금 조회 진행 전 꼭 확인할 3가지 (모르면 손해)",
+        "어카운트인포 휴면예금 조회 온라인 신청 방법과 준비 서류 순서대로 따라하기",
+        "어카운트인포 휴면예금 조회 조건별로 유리한 경우와 불리한 경우 비교",
+        "어카운트인포 휴면예금 조회 자주 묻는 질문 3가지, 헷갈리는 부분만 골라서"
+      ],
+      "commaTags": "휴면예금찾아줌어카운트인포, 휴면예금찾아줌어카운트인포조건, 휴면예금찾아줌어카운트인포신청방법, 휴면예금찾아줌어카운트인포비교",
+      "metaDesc": "서민금융진흥원 휴면예금찾아줌 및 금융결제원 계좌정보통합관리(어카운트인포) 1년 이상 미사용 소액 계좌 잔액 회수",
+      "adTriggers": [
+        "어카운트인포 휴면예금 조회 비교",
+        "어카운트인포 휴면예금 조회 조건",
+        "비대면 신청"
+      ],
+      "activeMonths": "all",
+      "peakMonths": [
+        5,
+        10
+      ],
+      "expiryMonthDay": null,
+      "evergreen": true,
+      "intentType": "환급·조회형",
+      "suggestSeeds": [
+        "휴면예금 찾아줌"
+      ],
+      "source": "curated_catalog",
+      "seoScore": 58,
+      "scoreBreakdown": {
+        "trendScore": 8,
+        "seasonScore": 15,
+        "intentScore": 15,
+        "cpcScore": 11,
+        "seoOpportunityScore": 9
+      },
+      "seasonLabel": "📌 상시 고수요",
+      "trendEvidence": [],
       "rank": 32
     }
   ],
@@ -1900,6 +1890,12 @@
         "readableKeyword": "퇴직연금 DB형·DC형 차이와 IRP",
         "matchType": "title_match",
         "matchedRef": "퇴직연금 DB형 DC형 차이, 내 연봉 인상률에 따른 유불리 전환 기준표"
+      },
+      {
+        "keyword": "연금저축펀드IRP세액공제900만원",
+        "readableKeyword": "연금저축펀드와 IRP 900만 원 세액공제",
+        "matchType": "substring_key",
+        "matchedRef": "연금저축펀드·IRP 세액공제 900만 원 채우면 실제로 얼마 돌려받을까?"
       }
     ],
     "staleOrExpired": [
@@ -2019,7 +2015,35 @@
     "duplicateCandidates": [],
     "irrelevantTrends": [
       {
+        "term": "persebaya vs persib bandung",
+        "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
+      },
+      {
+        "term": "무기",
+        "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
+      },
+      {
+        "term": "조세",
+        "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
+      },
+      {
+        "term": "수학",
+        "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
+      },
+      {
+        "term": "대한민국 청와대",
+        "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
+      },
+      {
+        "term": "더 제너레이션 매치",
+        "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
+      },
+      {
         "term": "노화",
+        "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
+      },
+      {
+        "term": "원주 db 대 울산 현대모비스",
         "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
       },
       {
@@ -2028,26 +2052,6 @@
       },
       {
         "term": "인도네시아",
-        "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
-      },
-      {
-        "term": "류효영",
-        "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
-      },
-      {
-        "term": "돈",
-        "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
-      },
-      {
-        "term": "일본 엔",
-        "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
-      },
-      {
-        "term": "우박",
-        "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
-      },
-      {
-        "term": "hd한국조선해양",
         "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
       }
     ]
