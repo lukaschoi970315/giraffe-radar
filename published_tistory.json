@@ -2,7 +2,7 @@
   "schemaVersion": 2,
   "blogUrl": "https://giraffe-choi.tistory.com",
   "rssUrl": "https://giraffe-choi.tistory.com/rss",
-  "updatedAt": "2026-12-06T18:44:19+09:00",
+  "updatedAt": "2026-12-06T21:35:53+09:00",
   "rssPosts": [
     {
       "url": "https://giraffe-choi.tistory.com/45",
@@ -25,7 +25,10 @@
         "pension_savings_irp_900"
       ],
       "source": "tistory_rss",
-      "firstSeenAt": "2026-12-06T18:44:19+09:00"
+      "firstSeenAt": "2026-12-06T21:35:53+09:00",
+      "usedPhotos": [
+        "ts_retirement_pension_irp"
+      ]
     },
     {
       "url": "https://giraffe-choi.tistory.com/44",
@@ -43,7 +46,10 @@
         "retirement_pension_db_dc"
       ],
       "source": "tistory_rss",
-      "firstSeenAt": "2026-12-06T17:10:49+09:00"
+      "firstSeenAt": "2026-12-06T17:10:49+09:00",
+      "usedPhotos": [
+        "ts_retirement_pension_irp"
+      ]
     },
     {
       "url": "https://giraffe-choi.tistory.com/43",
@@ -64,7 +70,11 @@
         "hometax_oneclick_refund"
       ],
       "source": "tistory_rss",
-      "firstSeenAt": "2026-12-06T17:10:49+09:00"
+      "firstSeenAt": "2026-12-06T17:10:49+09:00",
+      "usedPhotos": [
+        "ts_tax_refund_hometax",
+        "ts_yearend_income_calc_2"
+      ]
     },
     {
       "url": "https://giraffe-choi.tistory.com/42",
@@ -84,7 +94,12 @@
         "silson_gen_compare"
       ],
       "source": "tistory_rss",
-      "firstSeenAt": "2026-12-06T17:10:49+09:00"
+      "firstSeenAt": "2026-12-06T17:10:49+09:00",
+      "usedPhotos": [
+        "ts_silson_4th_gen_medical",
+        "nhis_refund_mobile_kr",
+        "deposit_protection_bankbook"
+      ]
     },
     {
       "url": "https://giraffe-choi.tistory.com/41",
@@ -103,7 +118,11 @@
         "auto_insurance_direct"
       ],
       "source": "tistory_rss",
-      "firstSeenAt": "2026-12-06T17:10:49+09:00"
+      "firstSeenAt": "2026-12-06T17:10:49+09:00",
+      "usedPhotos": [
+        "ts_auto_insurance_direct",
+        "parking_cma_bankbook_kr"
+      ]
     },
     {
       "url": "https://giraffe-choi.tistory.com/40",
@@ -123,7 +142,10 @@
         "newborn_special_loan"
       ],
       "source": "tistory_rss",
-      "firstSeenAt": "2026-12-06T17:10:49+09:00"
+      "firstSeenAt": "2026-12-06T17:10:49+09:00",
+      "usedPhotos": [
+        "newborn_housing_loan_kr"
+      ]
     },
     {
       "url": "https://giraffe-choi.tistory.com/39",
@@ -142,8 +164,123 @@
         "mortgage_refinance"
       ],
       "source": "tistory_rss",
-      "firstSeenAt": "2026-12-06T17:10:49+09:00"
+      "firstSeenAt": "2026-12-06T17:10:49+09:00",
+      "usedPhotos": [
+        "ts_refinance_mortgage_home",
+        "mortgage_prepayment_fee_kr",
+        "confirmed_date_lease_kr"
+      ]
     }
   ],
-  "manualExcluded": []
+  "manualExcluded": [],
+  "usedPhotos": [
+    {
+      "photoKey": "ts_retirement_pension_irp",
+      "photoUrl": "photos/ts_retirement_pension_irp.jpg",
+      "postKeyword": "연금저축펀드irp세액공제900만원채우면실제로얼마돌려받을까",
+      "postTitle": "연금저축펀드·IRP 세액공제 900만 원 채우면 실제로 얼마 돌려받을까?",
+      "postUrl": "https://giraffe-choi.tistory.com/45",
+      "source": "tistory_rss",
+      "recordedAt": "2026-12-06T21:35:53+09:00"
+    },
+    {
+      "photoKey": "ts_yearend_income_calc_2",
+      "photoUrl": "photos/ts_yearend_income_calc_2.jpg",
+      "postKeyword": "국세청원클릭환급신고방법최근5년치종합소득세수수료0원조회및신청절차",
+      "postTitle": "국세청 원클릭 환급 신고 방법: 최근 5년 치 종합소득세 수수료 0원 조회 및 신청 절차",
+      "postUrl": "https://giraffe-choi.tistory.com/43",
+      "source": "tistory_rss",
+      "recordedAt": "2026-12-06T17:10:49+09:00"
+    },
+    {
+      "photoKey": "ts_tax_refund_hometax",
+      "photoUrl": "photos/ts_tax_refund_hometax.jpg",
+      "postKeyword": "국세청원클릭환급신고방법최근5년치종합소득세수수료0원조회및신청절차",
+      "postTitle": "국세청 원클릭 환급 신고 방법: 최근 5년 치 종합소득세 수수료 0원 조회 및 신청 절차",
+      "postUrl": "https://giraffe-choi.tistory.com/43",
+      "source": "tistory_rss",
+      "recordedAt": "2026-12-06T17:10:49+09:00"
+    },
+    {
+      "photoKey": "ts_silson_4th_gen_medical",
+      "photoUrl": "photos/ts_silson_4th_gen_medical.jpg",
+      "postKeyword": "실손보험세대별차이쉽게비교12세대유지할까45세대로갈아탈까",
+      "postTitle": "실손보험 세대별 차이 쉽게 비교, 1·2세대 유지할까 4·5세대로 갈아탈까?",
+      "postUrl": "https://giraffe-choi.tistory.com/42",
+      "source": "tistory_rss",
+      "recordedAt": "2026-12-06T17:10:49+09:00"
+    },
+    {
+      "photoKey": "ts_refinance_mortgage_home",
+      "photoUrl": "photos/ts_refinance_mortgage_home.jpg",
+      "postKeyword": "주택담보대출갈아타기조건중도상환수수료인하후손익분기점따져보는법",
+      "postTitle": "주택담보대출 갈아타기 조건, 중도상환수수료 인하 후 손익분기점 따져보는 법",
+      "postUrl": "https://giraffe-choi.tistory.com/39",
+      "source": "tistory_rss",
+      "recordedAt": "2026-12-06T17:10:49+09:00"
+    },
+    {
+      "photoKey": "ts_auto_insurance_direct",
+      "photoUrl": "photos/ts_auto_insurance_direct.jpg",
+      "postKeyword": "다이렉트자동차보험비교견적내는법전화없이보험다모아로아끼는현실팁",
+      "postTitle": "다이렉트 자동차보험 비교견적 내는 법, 전화 없이 보험다모아로 아끼는 현실 팁",
+      "postUrl": "https://giraffe-choi.tistory.com/41",
+      "source": "tistory_rss",
+      "recordedAt": "2026-12-06T17:10:49+09:00"
+    },
+    {
+      "photoKey": "parking_cma_bankbook_kr",
+      "photoUrl": "photos/parking_cma_bankbook_kr.jpg",
+      "postKeyword": "다이렉트자동차보험비교견적내는법전화없이보험다모아로아끼는현실팁",
+      "postTitle": "다이렉트 자동차보험 비교견적 내는 법, 전화 없이 보험다모아로 아끼는 현실 팁",
+      "postUrl": "https://giraffe-choi.tistory.com/41",
+      "source": "tistory_rss",
+      "recordedAt": "2026-12-06T17:10:49+09:00"
+    },
+    {
+      "photoKey": "nhis_refund_mobile_kr",
+      "photoUrl": "photos/nhis_refund_mobile_kr.jpg",
+      "postKeyword": "실손보험세대별차이쉽게비교12세대유지할까45세대로갈아탈까",
+      "postTitle": "실손보험 세대별 차이 쉽게 비교, 1·2세대 유지할까 4·5세대로 갈아탈까?",
+      "postUrl": "https://giraffe-choi.tistory.com/42",
+      "source": "tistory_rss",
+      "recordedAt": "2026-12-06T17:10:49+09:00"
+    },
+    {
+      "photoKey": "newborn_housing_loan_kr",
+      "photoUrl": "photos/newborn_housing_loan_kr.jpg",
+      "postKeyword": "신생아특례디딤돌버팀목대출자격조건맞벌이소득기준과한도쉽게정리",
+      "postTitle": "신생아 특례 디딤돌·버팀목 대출 자격 조건, 맞벌이 소득 기준과 한도 쉽게 정리",
+      "postUrl": "https://giraffe-choi.tistory.com/40",
+      "source": "tistory_rss",
+      "recordedAt": "2026-12-06T17:10:49+09:00"
+    },
+    {
+      "photoKey": "mortgage_prepayment_fee_kr",
+      "photoUrl": "photos/mortgage_prepayment_fee_kr.jpg",
+      "postKeyword": "주택담보대출갈아타기조건중도상환수수료인하후손익분기점따져보는법",
+      "postTitle": "주택담보대출 갈아타기 조건, 중도상환수수료 인하 후 손익분기점 따져보는 법",
+      "postUrl": "https://giraffe-choi.tistory.com/39",
+      "source": "tistory_rss",
+      "recordedAt": "2026-12-06T17:10:49+09:00"
+    },
+    {
+      "photoKey": "deposit_protection_bankbook",
+      "photoUrl": "photos/deposit_protection_bankbook.jpg",
+      "postKeyword": "실손보험세대별차이쉽게비교12세대유지할까45세대로갈아탈까",
+      "postTitle": "실손보험 세대별 차이 쉽게 비교, 1·2세대 유지할까 4·5세대로 갈아탈까?",
+      "postUrl": "https://giraffe-choi.tistory.com/42",
+      "source": "tistory_rss",
+      "recordedAt": "2026-12-06T17:10:49+09:00"
+    },
+    {
+      "photoKey": "confirmed_date_lease_kr",
+      "photoUrl": "photos/confirmed_date_lease_kr.jpg",
+      "postKeyword": "주택담보대출갈아타기조건중도상환수수료인하후손익분기점따져보는법",
+      "postTitle": "주택담보대출 갈아타기 조건, 중도상환수수료 인하 후 손익분기점 따져보는 법",
+      "postUrl": "https://giraffe-choi.tistory.com/39",
+      "source": "tistory_rss",
+      "recordedAt": "2026-12-06T17:10:49+09:00"
+    }
+  ]
 }

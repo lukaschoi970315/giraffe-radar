@@ -107,6 +107,120 @@ def parse_tistory_rss_xml(xml_text: str) -> List[Dict[str, Any]]:
     return posts
 
 
+KNOWN_CLUSTER_USED_PHOTOS: Dict[str, List[str]] = {
+    "mortgage_refinance": [
+        "ts_refinance_mortgage_home",
+        "mortgage_prepayment_fee_kr",
+        "confirmed_date_lease_kr",
+    ],
+    "newborn_special_loan": [
+        "newborn_housing_loan_kr",
+    ],
+    "auto_insurance_direct": [
+        "ts_auto_insurance_direct",
+        "parking_cma_bankbook_kr",
+    ],
+    "silson_gen_compare": [
+        "ts_silson_4th_gen_medical",
+        "nhis_refund_mobile_kr",
+        "deposit_protection_bankbook",
+    ],
+    "hometax_oneclick_refund": [
+        "ts_tax_refund_hometax",
+        "ts_yearend_income_calc_2",
+    ],
+    "retirement_pension_db_dc": [
+        "ts_retirement_pension_irp",
+    ],
+    "jeonse_hug_guarantee": [
+        "ts_jeonse_hug_guarantee",
+    ],
+    "mvno_number_porting": [
+        "ts_mvno_usim_smartphone",
+        "mvno_esim_saving_kr",
+    ],
+    "us_stock_capital_gain": [
+        "ts_us_stock_capital_gain_tax",
+        "dividend_stock_calendar_kr",
+    ],
+    "yearend_dependents": [
+        "ts_yearend_family_docs_1",
+        "ts_yearend_income_calc_2",
+        "ts_yearend_parent_consent_3",
+        "ts_yearend_tax_family_2026",
+    ],
+}
+
+
+def _normalize_photo_key(raw: Any) -> str:
+    s = str(raw or "").strip()
+    if not s:
+        return ""
+    if s.startswith("cc0:"):
+        s = s[4:]
+    if "/" in s:
+        s = s.rsplit("/", 1)[-1]
+    s = re.sub(r"\.(jpg|jpeg|png|webp)$", "", s, flags=re.I)
+    return s.strip()
+
+
+def _infer_photos_for_post(post: Dict[str, Any]) -> List[str]:
+    found: List[str] = []
+    seen: Set[str] = set()
+    for raw in post.get("usedPhotos") or []:
+        k = _normalize_photo_key(raw)
+        if k and k not in seen:
+            seen.add(k)
+            found.append(k)
+    for cl in post.get("clusters") or []:
+        for k in KNOWN_CLUSTER_USED_PHOTOS.get(cl, []):
+            if k not in seen:
+                seen.add(k)
+                found.append(k)
+    # Also check catalog heroPhotoKey if post matches a catalog topic
+    if not found:
+        for item in cat.TISTORY_KEYWORD_CATALOG:
+            is_hit, _, _ = cat.match_against_excluded(item, [post])
+            if is_hit and item.get("heroPhotoKey"):
+                hk = _normalize_photo_key(item.get("heroPhotoKey"))
+                if hk and hk not in seen:
+                    seen.add(hk)
+                    found.append(hk)
+                break
+    return found
+
+
+def sanitize_used_photo_entry(entry: Dict[str, Any], default_ts: str = "") -> Optional[Dict[str, Any]]:
+    if isinstance(entry, str):
+        pk = _normalize_photo_key(entry)
+        if not pk:
+            return None
+        return {
+            "photoKey": pk,
+            "photoUrl": f"photos/{pk}.jpg",
+            "postKeyword": "",
+            "postTitle": "",
+            "postUrl": "",
+            "source": "legacy",
+            "recordedAt": default_ts,
+        }
+    if not isinstance(entry, dict):
+        return None
+    pk = _normalize_photo_key(entry.get("photoKey") or entry.get("photoUrl") or entry.get("key") or entry.get("url"))
+    if not pk:
+        return None
+    photo_url = str(entry.get("photoUrl") or entry.get("url") or f"photos/{pk}.jpg").strip()
+    return {
+        "photoKey": pk,
+        "photoUrl": photo_url,
+        "postKeyword": cat.decode_html_entities(entry.get("postKeyword") or ""),
+        "postTitle": cat.decode_html_entities(entry.get("postTitle") or ""),
+        "postUrl": str(entry.get("postUrl") or "").strip(),
+        "source": str(entry.get("source") or "tistory_rss").strip(),
+        "recordedAt": str(entry.get("recordedAt") or default_ts),
+    }
+
+
 def sanitize_post_record(p: Dict[str, Any], default_source: str = "tistory_rss") -> Optional[Dict[str, Any]]:
     title = cat.decode_html_entities(p.get("title") or "")
     url = str(p.get("url") or "").strip().split("?")[0].rstrip("/")
@@ -114,6 +228,11 @@ def sanitize_post_record(p: Dict[str, Any], default_source: str = "tistory_rss")
     date_str = str(p.get("date") or "").strip()
     if not title or not url:
         return None
+    used_photos_clean: List[str] = []
+    for raw_p in p.get("usedPhotos") or []:
+        pk = _normalize_photo_key(raw_p)
+        if pk and pk not in used_photos_clean:
+            used_photos_clean.append(pk)
     rec: Dict[str, Any] = {
         "url": url,
         "title": title,
@@ -126,6 +245,8 @@ def sanitize_post_record(p: Dict[str, Any], default_source: str = "tistory_rss")
         "source": p.get("source") or default_source,
         "firstSeenAt": p.get("firstSeenAt") or "",
     }
+    if used_photos_clean:
+        rec["usedPhotos"] = used_photos_clean
     if cat.is_legacy_tistory_post(rec):
         return None
     return rec
@@ -141,7 +262,12 @@ def sanitize_manual_entry(entry: Dict[str, Any], default_ts: str = "") -> Option
         reason = "published"
     title = cat.decode_html_entities(entry.get("title") or "")
     combined = f"{kw} {readable} {title}"
-    return {
+    used_photos_clean: List[str] = []
+    for raw_p in entry.get("usedPhotos") or []:
+        pk = _normalize_photo_key(raw_p)
+        if pk and pk not in used_photos_clean:
+            used_photos_clean.append(pk)
+    out: Dict[str, Any] = {
         "keyword": kw,
         "readableKeyword": readable,
         "normKey": cat.normalize_key(kw),
@@ -151,6 +277,9 @@ def sanitize_manual_entry(entry: Dict[str, Any], default_ts: str = "") -> Option
         "clusters": sorted(cat.detect_topic_clusters(combined)),
         "recordedAt": str(entry.get("recordedAt") or default_ts),
     }
+    if used_photos_clean:
+        out["usedPhotos"] = used_photos_clean
+    return out
 
 
 def _post_sort_key(p: Dict[str, Any]) -> Tuple[float, int]:
@@ -170,8 +299,9 @@ def load_and_update_published_state(
     add_excluded: Optional[str] = None,
     exclude_reason: str = "published",
     remove_excluded: Optional[str] = None,
+    add_used_photos: Optional[str] = None,
 ) -> Tuple[Dict[str, Any], bool]:
-    """Load published_tistory.json, merge RSS + live seed + CLI manual updates WITHOUT overwriting history."""
+    """Load published_tistory.json, merge RSS + live seed + CLI manual updates + usedPhotos WITHOUT overwriting history."""
     now_iso = now_kst.isoformat(timespec="seconds")
     existing: Dict[str, Any] = {}
     existed_on_disk = os.path.exists(published_file)
@@ -209,6 +339,8 @@ def load_and_update_published_state(
         prev = rss_by_url.get(clean["url"])
         if prev:
             clean["firstSeenAt"] = prev.get("firstSeenAt") or now_iso
+            if prev.get("usedPhotos") and not clean.get("usedPhotos"):
+                clean["usedPhotos"] = list(prev["usedPhotos"])
         else:
             clean["firstSeenAt"] = now_iso
         rss_by_url[clean["url"]] = clean
@@ -228,20 +360,27 @@ def load_and_update_published_state(
             if rk in manual_by_norm:
                 del manual_by_norm[rk]
 
+    cli_used_photo_keys: List[str] = []
+    if add_used_photos:
+        for raw_pk in str(add_used_photos).split(","):
+            pk = _normalize_photo_key(raw_pk)
+            if pk and pk not in cli_used_photo_keys:
+                cli_used_photo_keys.append(pk)
+
     if add_excluded:
         for raw in str(add_excluded).split(","):
             kw = cat.decode_html_entities(raw)
             if not kw:
                 continue
-            entry = sanitize_manual_entry(
-                {
-                    "keyword": kw,
-                    "readableKeyword": kw,
-                    "reason": exclude_reason,
-                    "recordedAt": now_iso,
-                },
-                default_ts=now_iso,
-            )
+            entry_payload: Dict[str, Any] = {
+                "keyword": kw,
+                "readableKeyword": kw,
+                "reason": exclude_reason,
+                "recordedAt": now_iso,
+            }
+            if exclude_reason == "published" and cli_used_photo_keys:
+                entry_payload["usedPhotos"] = list(cli_used_photo_keys)
+            entry = sanitize_manual_entry(entry_payload, default_ts=now_iso)
             if entry and entry["normKey"]:
                 manual_by_norm[entry["normKey"]] = entry
 
@@ -251,11 +390,78 @@ def load_and_update_published_state(
         reverse=True,
     )
 
+    # Permanent usedPhotos archive (cumulatively preserved across updates & RSS rollovers)
+    used_photos_by_key: Dict[str, Dict[str, Any]] = {}
+    for up in existing.get("usedPhotos") or []:
+        clean_up = sanitize_used_photo_entry(up, default_ts=now_iso)
+        if clean_up:
+            used_photos_by_key[clean_up["photoKey"]] = clean_up
+
+    # Link RSS-published posts to their used local photos
+    for post in merged_rss:
+        inferred = _infer_photos_for_post(post)
+        if inferred:
+            post["usedPhotos"] = inferred
+            for pk in inferred:
+                if pk not in used_photos_by_key:
+                    used_photos_by_key[pk] = {
+                        "photoKey": pk,
+                        "photoUrl": f"photos/{pk}.jpg",
+                        "postKeyword": post.get("normKey") or "",
+                        "postTitle": post.get("title") or "",
+                        "postUrl": post.get("url") or "",
+                        "source": post.get("source") or "tistory_rss",
+                        "recordedAt": post.get("firstSeenAt") or now_iso,
+                    }
+
+    # Link manual published exclusions to their used local photos
+    for man in merged_manual:
+        if man.get("reason") != "published":
+            continue
+        for pk in man.get("usedPhotos") or []:
+            npk = _normalize_photo_key(pk)
+            if npk and npk not in used_photos_by_key:
+                used_photos_by_key[npk] = {
+                    "photoKey": npk,
+                    "photoUrl": f"photos/{npk}.jpg",
+                    "postKeyword": man.get("keyword") or "",
+                    "postTitle": man.get("title") or man.get("readableKeyword") or "",
+                    "postUrl": "",
+                    "source": "manual_published",
+                    "recordedAt": man.get("recordedAt") or now_iso,
+                }
+
+    # Add explicit CLI --add-used-photos entries
+    for pk in cli_used_photo_keys:
+        if pk not in used_photos_by_key:
+            used_photos_by_key[pk] = {
+                "photoKey": pk,
+                "photoUrl": f"photos/{pk}.jpg",
+                "postKeyword": str(add_excluded or ""),
+                "postTitle": "",
+                "postUrl": "",
+                "source": "cli_published",
+                "recordedAt": now_iso,
+            }
+
+    merged_used_photos = sorted(
+        used_photos_by_key.values(),
+        key=lambda x: (str(x.get("recordedAt") or ""), str(x.get("photoKey") or "")),
+        reverse=True,
+    )
+
     old_rss_norm = json.dumps(existing.get("rssPosts") or [], ensure_ascii=False, sort_keys=True)
     new_rss_norm = json.dumps(merged_rss, ensure_ascii=False, sort_keys=True)
     old_man_norm = json.dumps(existing.get("manualExcluded") or [], ensure_ascii=False, sort_keys=True)
     new_man_norm = json.dumps(merged_manual, ensure_ascii=False, sort_keys=True)
-    changed = (not existed_on_disk) or (old_rss_norm != new_rss_norm) or (old_man_norm != new_man_norm)
+    old_photo_norm = json.dumps(existing.get("usedPhotos") or [], ensure_ascii=False, sort_keys=True)
+    new_photo_norm = json.dumps(merged_used_photos, ensure_ascii=False, sort_keys=True)
+    changed = (
+        (not existed_on_disk)
+        or (old_rss_norm != new_rss_norm)
+        or (old_man_norm != new_man_norm)
+        or (old_photo_norm != new_photo_norm)
+    )
 
     state = {
         "schemaVersion": 2,
@@ -264,6 +470,7 @@ def load_and_update_published_state(
         "updatedAt": now_iso if changed else (existing.get("updatedAt") or now_iso),
         "rssPosts": merged_rss,
         "manualExcluded": merged_manual,
+        "usedPhotos": merged_used_photos,
     }
     return state, changed
 
@@ -722,6 +929,7 @@ def run_pipeline(
     add_excluded: Optional[str] = None,
     exclude_reason: str = "published",
     remove_excluded: Optional[str] = None,
+    add_used_photos: Optional[str] = None,
     now_arg: Optional[str] = None,
     offline: bool = False,
     rss_xml_override: Optional[str] = None,
@@ -751,6 +959,7 @@ def run_pipeline(
         add_excluded=add_excluded,
         exclude_reason=exclude_reason,
         remove_excluded=remove_excluded,
+        add_used_photos=add_used_photos,
     )
 
     with open(published_file, "w", encoding="utf-8") as f:
@@ -892,6 +1101,14 @@ def run_pipeline(
     for idx, item in enumerate(final_keywords, 1):
         item["rank"] = idx
 
+    used_photo_keys = sorted(
+        {
+            str(u.get("photoKey") or "").strip()
+            for u in (published_state.get("usedPhotos") or [])
+            if str(u.get("photoKey") or "").strip()
+        }
+    )
+
     radar_payload = {
         "schemaVersion": 2,
         "generatedAt": now_kst.isoformat(timespec="seconds"),
@@ -905,6 +1122,11 @@ def run_pipeline(
             "rssArchived": len(published_state["rssPosts"]),
             "manualExcluded": len(published_state["manualExcluded"]),
             "total": len(excluded_entries),
+            "usedPhotosArchived": len(used_photo_keys),
+        },
+        "usedPhotosSummary": {
+            "count": len(used_photo_keys),
+            "photoKeys": used_photo_keys,
         },
         "sourcesSummary": {
             "googleTrendsKrFinanceCount": len(signals.get("googleTrendsKr", [])),
@@ -924,6 +1146,7 @@ def run_pipeline(
             {
                 "keywords": p.get("keywords") or [],
                 "excludedCount": p.get("excludedCount") or {},
+                "usedPhotosSummary": p.get("usedPhotosSummary") or {},
                 "seasonWindow": p.get("seasonWindow") or "",
                 "alreadyPublishedOrExcluded": da.get("alreadyPublishedOrExcluded") or [],
                 "staleOrExpired": da.get("staleOrExpired") or [],
@@ -959,6 +1182,7 @@ def main() -> int:
     parser.add_argument("--add-excluded", default=None, help="Comma-separated keywords to permanently exclude")
     parser.add_argument("--exclude-reason", choices=("published", "deleted"), default="published")
     parser.add_argument("--remove-excluded", default=None, help="Comma-separated keywords to un-exclude")
+    parser.add_argument("--add-used-photos", default=None, help="Comma-separated photo keys/filenames to permanently block")
     parser.add_argument("--now", default=None, help="Override KST date (YYYY-MM-DD) for deterministic testing")
     parser.add_argument("--offline", action="store_true", help="Skip network requests")
     args = parser.parse_args()
@@ -971,13 +1195,15 @@ def main() -> int:
         add_excluded=args.add_excluded,
         exclude_reason=args.exclude_reason,
         remove_excluded=args.remove_excluded,
+        add_used_photos=args.add_used_photos,
         now_arg=args.now,
         offline=args.offline,
     )
 
     print(
         f"[update_tistory_radar] excluded={payload['excludedCount']['total']} "
-        f"(rss={payload['excludedCount']['rssArchived']}, manual={payload['excludedCount']['manualExcluded']}) | "
+        f"(rss={payload['excludedCount']['rssArchived']}, manual={payload['excludedCount']['manualExcluded']}, "
+        f"usedPhotos={payload['excludedCount']['usedPhotosArchived']}) | "
         f"kept={len(payload['keywords'])} | dropped_excl={len(payload['droppedAudit']['alreadyPublishedOrExcluded'])}"
     )
     for kw in payload["keywords"][:8]:

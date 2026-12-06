@@ -408,6 +408,285 @@ console.log('NODE_TISTORY_RUNTIME_OK initKw=' + initKw);
             radar_json = json.load(f)
         self.assertFalse(radar_json.get("externalAiApiUsed", True))
 
+    def test_photo_zero_duplication_swap_and_persistence(self):
+        # 1. Python persistence of usedPhotos across RSS rollover and CLI --add-used-photos
+        with tempfile.TemporaryDirectory() as tmpdir:
+            pub_file = os.path.join(tmpdir, "published_tistory.json")
+            out_file = os.path.join(tmpdir, "tistory_radar_data.json")
+            empty_live = os.path.join(tmpdir, "empty_live.json")
+            with open(empty_live, "w", encoding="utf-8") as f:
+                json.dump({"posts": []}, f)
+
+            radar.run_pipeline(
+                published_file=pub_file,
+                live_tistory_file=empty_live,
+                output_file=out_file,
+                add_excluded="중개형ISA계좌세제혜택",
+                exclude_reason="published",
+                add_used_photos="photos/ts_yearend_family_docs_1.jpg,ts_yearend_parent_consent_3",
+                now_arg="2026-12-06",
+                offline=True,
+                rss_xml_override=SAMPLE_RSS_39_44,
+            )
+            with open(pub_file, encoding="utf-8") as f:
+                pub_data = json.load(f)
+            used_keys = {u["photoKey"] for u in pub_data.get("usedPhotos", [])}
+            self.assertIn("ts_refinance_mortgage_home", used_keys)
+            self.assertIn("ts_yearend_family_docs_1", used_keys)
+            self.assertIn("ts_yearend_parent_consent_3", used_keys)
+
+            # Simulate RSS rollover (empty RSS) — usedPhotos must remain permanently archived
+            radar.run_pipeline(
+                published_file=pub_file,
+                live_tistory_file=empty_live,
+                output_file=out_file,
+                now_arg="2026-12-06",
+                offline=True,
+                rss_xml_override="<rss><channel></channel></rss>",
+            )
+            with open(pub_file, encoding="utf-8") as f:
+                pub_after = json.load(f)
+            used_after = {u["photoKey"] for u in pub_after.get("usedPhotos", [])}
+            self.assertTrue(used_keys.issubset(used_after), "usedPhotos lost after RSS rollover!")
+
+        # 2. Headless Node VM verification on tistory.html: 3-tier dedupe + swap + shortage + reload persistence
+        node_test = r"""
+const fs = require('fs');
+const vm = require('vm');
+const assert = require('assert');
+
+const html = fs.readFileSync('REPOSITORY_TISTORY_HTML', 'utf8');
+const scripts = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m => m[1]);
+const mainScript = scripts[scripts.length - 1];
+
+function bootVm(initialStorage = {}) {
+  const domNodes = new Map();
+  function makeNode(id) {
+    return {
+      id,
+      innerHTML: '',
+      textContent: '',
+      value: '',
+      style: {},
+      classList: { toggle() {}, add() {}, remove() {}, contains() { return false; } },
+      querySelector() { return null; },
+      querySelectorAll() { return []; },
+      scrollIntoView() {},
+      addEventListener() {},
+      appendChild() {},
+      removeChild() {},
+      getContext() {
+        return {
+          fillStyle: '',
+          font: '',
+          textAlign: '',
+          textBaseline: '',
+          fillRect() {},
+          drawImage() {},
+          fillText() {},
+          measureText() { return { width: 50 }; },
+          createLinearGradient() { return { addColorStop() {} }; },
+        };
+      },
+      toDataURL() { return 'data:image/jpeg;base64,TEST'; },
+    };
+  }
+  const storage = new Map(Object.entries(initialStorage));
+  let lastToast = '';
+  const ctx = {
+    console,
+    setTimeout: () => 0,
+    clearTimeout: () => {},
+    Promise,
+    Date,
+    Math,
+    JSON,
+    Set,
+    Map,
+    Array,
+    Object,
+    RegExp,
+    Number,
+    String,
+    Boolean,
+    URLSearchParams,
+    encodeURIComponent,
+    decodeURIComponent,
+    btoa: (s) => Buffer.from(s, 'binary').toString('base64'),
+    atob: (s) => Buffer.from(s, 'base64').toString('binary'),
+    localStorage: {
+      getItem: (k) => (storage.has(k) ? storage.get(k) : null),
+      setItem: (k, v) => storage.set(k, String(v)),
+      removeItem: (k) => storage.delete(k),
+    },
+    navigator: { clipboard: { writeText: async () => {}, write: async () => {} } },
+    fetch: async () => ({ ok: false, status: 404, json: async () => ({}) }),
+    window: {},
+    location: { search: '' },
+    Image: class { set src(_) { setTimeout(() => { if (this.onload) this.onload(); }, 0); } },
+    document: {
+      visibilityState: 'visible',
+      getElementById(id) {
+        if (!domNodes.has(id)) domNodes.set(id, makeNode(id));
+        return domNodes.get(id);
+      },
+      querySelector() { return null; },
+      querySelectorAll() { return []; },
+      addEventListener() {},
+      createElement(tag) { return makeNode(tag); },
+      body: { appendChild() {}, removeChild() {} },
+    },
+  };
+  ctx.window = ctx;
+  ctx.window.addEventListener = () => {};
+  ctx.window.open = () => {};
+  vm.createContext(ctx);
+  vm.runInContext(mainScript, ctx);
+  // Override stamp renderer & toast capture for synchronous/fast headless testing
+  vm.runInContext(`
+    renderTistoryRealPhotoStamp = async (url) => 'stamped:' + url;
+    const _origToast = showToast;
+    window.__lastToast = '';
+    showToast = (msg) => { window.__lastToast = String(msg || ''); };
+  `, ctx);
+  ctx.initTistoryFreshPhotoPool();
+  return { ctx, domNodes, storage };
+}
+
+(async () => {
+  const { ctx, domNodes, storage } = bootVm();
+  vm.runInContext(`
+    const fresh = getActiveQueueItemsForPhotoAllocation();
+    currentItem = fresh[0];
+  `, ctx);
+
+  // A. Check 3-tier zero duplication across ENTIRE waiting queue
+  const alloc = ctx.allocateUniquePhotosForQueue(3);
+  const globalSeen = new Set();
+  const blockedMap = ctx.getUnifiedUsedPhotosMap();
+  let assignedPosts = 0;
+  let missingSlots = 0;
+
+  for (const [kwNorm, slots] of alloc.assignments.entries()) {
+    const intraSeen = new Set();
+    let nonNull = 0;
+    for (const p of slots) {
+      if (!p) {
+        missingSlots++;
+        continue;
+      }
+      nonNull++;
+      assert(!intraSeen.has(p.key), 'Intra-post duplicate photo: ' + p.key + ' in ' + kwNorm);
+      intraSeen.add(p.key);
+      assert(!globalSeen.has(p.key), 'Cross-queue duplicate photo: ' + p.key + ' in ' + kwNorm);
+      globalSeen.add(p.key);
+      assert(!blockedMap[p.key], 'Published photo reused in queue: ' + p.key);
+      assert(!ctx.isPhotoPermanentlyBlocked(p.key), 'Blocked photo reused in queue: ' + p.key);
+    }
+    if (nonNull === 3) assignedPosts++;
+  }
+  assert(assignedPosts >= 5, 'Expected at least 5 full posts assigned, got ' + assignedPosts);
+  assert(alloc.stats.shortageCount > 0 && missingSlots > 0, 'Expected pool shortage guard to leave excess slots null');
+
+  // Render dock & verify shortage banner shows exact guidance
+  await ctx.renderPhotoDock();
+  const bannerHtml = domNodes.get('ts-photo-pool-banner').innerHTML;
+  assert(bannerHtml.includes('이미지 풀 보충 필요'), 'Shortage banner missing warning: ' + bannerHtml);
+  assert(bannerHtml.includes('잔여 미사용'), 'Shortage banner missing remaining count');
+
+  // Verify unassigned post renders shortage warning card instead of duplicate photo
+  vm.runInContext(`{
+    const q = getActiveQueueItemsForPhotoAllocation();
+    currentItem = q[q.length - 1];
+  }`, ctx);
+  await ctx.renderPhotoDock();
+  const tailDockHtml = domNodes.get('tistory-photo-dock').innerHTML;
+  assert(tailDockHtml.includes('이미지 풀 보충 필요') && tailDockHtml.includes('미배정 (중복 차단)'), 'Tail post should show shortage placeholder');
+
+  // B. Verify swapTistoryPhoto when spareUnusedCount === 0 blocks duplicate & warns
+  vm.runInContext(`{
+    const q = getActiveQueueItemsForPhotoAllocation();
+    currentItem = q[0];
+  }`, ctx);
+  await ctx.renderPhotoDock();
+  const firstPostBeforeSwap = vm.runInContext(`(() => {
+    const kwN = normalizeKey(currentItem.keyword);
+    return allocateUniquePhotosForQueue(3).assignments.get(kwN).map(p => p && p.key);
+  })()`, ctx);
+  ctx.swapTistoryPhoto(0);
+  assert(ctx.__lastToast.includes('이미지 풀 보충 필요'), 'Swap with 0 spare should warn shortage, got: ' + ctx.__lastToast);
+  const firstPostAfterBlockedSwap = vm.runInContext(`(() => {
+    const kwN = normalizeKey(currentItem.keyword);
+    return allocateUniquePhotosForQueue(3).assignments.get(kwN).map(p => p && p.key);
+  })()`, ctx);
+  assert.deepStrictEqual(firstPostAfterBlockedSwap, firstPostBeforeSwap, 'Swap with 0 spare must not mutate or duplicate');
+
+  // C. Verify swapTistoryPhoto when spare unused photos exist picks strictly unused photo
+  vm.runInContext(`{
+    photoCountMode = 1;
+    const q5 = getActiveQueueItemsForPhotoAllocation().slice(0, 5);
+    window.__origGetActive = getActiveQueueItemsForPhotoAllocation;
+    getActiveQueueItemsForPhotoAllocation = () => q5;
+    currentItem = q5[0];
+  }`, ctx);
+  const allocSpare = ctx.allocateUniquePhotosForQueue(1);
+  assert(allocSpare.stats.spareUnusedCount >= 5, 'Expected spare unused photos for swap test');
+  const beforeKey = allocSpare.assignments.get(ctx.normalizeKey(vm.runInContext('currentItem.keyword', ctx)))[0].key;
+  const otherQueueKeys = new Set();
+  for (const [k, sl] of allocSpare.assignments.entries()) {
+    if (k !== ctx.normalizeKey(vm.runInContext('currentItem.keyword', ctx)) && sl[0]) otherQueueKeys.add(sl[0].key);
+  }
+  ctx.swapTistoryPhoto(0);
+  const allocAfterSwap = ctx.allocateUniquePhotosForQueue(1);
+  const afterKey = allocAfterSwap.assignments.get(ctx.normalizeKey(vm.runInContext('currentItem.keyword', ctx)))[0].key;
+  assert.notStrictEqual(afterKey, beforeKey, 'Swap should replace with a different unused photo');
+  assert(!otherQueueKeys.has(afterKey), 'Swap collided with another queue post photo: ' + afterKey);
+  assert(!ctx.isPhotoPermanentlyBlocked(afterKey), 'Swap picked a permanently blocked photo: ' + afterKey);
+
+  // Restore full queue & 3-photo mode
+  vm.runInContext(`
+    getActiveQueueItemsForPhotoAllocation = window.__origGetActive;
+    photoCountMode = 3;
+    manualPhotoOverrides = {};
+    currentItem = getActiveQueueItemsForPhotoAllocation()[0];
+  `, ctx);
+  await ctx.renderPhotoDock();
+
+  // D. Mark post #1 as 'published' -> verify its 3 photos are permanently saved & NEVER reused after reload!
+  const targetKw = vm.runInContext('currentItem.keyword', ctx);
+  const targetPhotos = vm.runInContext(`
+    allocateUniquePhotosForQueue(3).assignments.get(normalizeKey(currentItem.keyword)).map(p => p && p.key).filter(Boolean);
+  `, ctx);
+  assert.strictEqual(targetPhotos.length, 3, 'Post #1 should have 3 photos before publishing');
+
+  ctx.markTistoryExcluded(targetKw, 'published');
+  const mergedPayload = ctx.buildMergedPublishedTistoryPayload();
+  const payloadPhotoKeys = new Set((mergedPayload.usedPhotos || []).map(u => u.photoKey));
+  for (const pk of targetPhotos) {
+    assert(payloadPhotoKeys.has(pk), 'Merged published_tistory.json missing usedPhoto: ' + pk);
+  }
+
+  // Simulate full browser page reload using persisted localStorage!
+  const persisted = Object.fromEntries(storage.entries());
+  const reloaded = bootVm(persisted);
+  assert.strictEqual(reloaded.ctx.isTistoryExcluded(targetKw), true, 'Published keyword resurfaced after reload');
+  const reloadedAlloc = reloaded.ctx.allocateUniquePhotosForQueue(3);
+  for (const pk of targetPhotos) {
+    assert(reloaded.ctx.isPhotoPermanentlyBlocked(pk), 'Used photo not blocked after reload: ' + pk);
+    assert(!reloadedAlloc.allocatedGlobal.has(pk), 'Used photo re-allocated to queue after reload: ' + pk);
+  }
+
+  console.log('NODE_PHOTO_DEDUPE_OK assignedPosts=' + assignedPosts + ' availableFresh=' + alloc.stats.availableFreshCount + ' shortage=' + alloc.stats.shortageCount);
+})().catch(err => {
+  console.error(err);
+  process.exit(1);
+});
+""".replace("REPOSITORY_TISTORY_HTML", os.path.join(REPO_DIR, "tistory.html"))
+
+        proc = subprocess.run(["node", "-e", node_test], capture_output=True, text=True)
+        self.assertEqual(proc.returncode, 0, msg=f"Photo dedupe Node test failed:\nSTDOUT:\n{proc.stdout}\nSTDERR:\n{proc.stderr}")
+        self.assertIn("NODE_PHOTO_DEDUPE_OK", proc.stdout)
+
 
 if __name__ == "__main__":
     unittest.main()

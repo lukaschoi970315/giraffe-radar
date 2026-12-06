@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-06T18:44:19+09:00",
+  "generatedAt": "2026-12-06T21:35:53+09:00",
   "nowKstDate": "2026-12-06",
   "seasonWindow": "2026년 12월~1월 SEO 집중 윈도우",
   "rssUrl": "https://giraffe-choi.tistory.com/rss",
@@ -16,12 +16,30 @@
   "excludedCount": {
     "rssArchived": 7,
     "manualExcluded": 0,
-    "total": 7
+    "total": 7,
+    "usedPhotosArchived": 12
+  },
+  "usedPhotosSummary": {
+    "count": 12,
+    "photoKeys": [
+      "confirmed_date_lease_kr",
+      "deposit_protection_bankbook",
+      "mortgage_prepayment_fee_kr",
+      "newborn_housing_loan_kr",
+      "nhis_refund_mobile_kr",
+      "parking_cma_bankbook_kr",
+      "ts_auto_insurance_direct",
+      "ts_refinance_mortgage_home",
+      "ts_retirement_pension_irp",
+      "ts_silson_4th_gen_medical",
+      "ts_tax_refund_hometax",
+      "ts_yearend_income_calc_2"
+    ]
   },
   "sourcesSummary": {
     "googleTrendsKrFinanceCount": 0,
     "googleNewsRecentCount": 19,
-    "googleSuggestCount": 168,
+    "googleSuggestCount": 167,
     "daumSuggestCount": 215,
     "liveDiscoveredKept": 2,
     "feedErrors": []
@@ -271,7 +289,7 @@
       "trendEvidence": [
         "구글 자동완성(고향사랑기부제)",
         "다음 자동완성(고향사랑 기부제)",
-        "최신뉴스 2건"
+        "최신뉴스 3건"
       ],
       "rank": 4
     },
@@ -2015,43 +2033,43 @@
     "duplicateCandidates": [],
     "irrelevantTrends": [
       {
-        "term": "persebaya vs persib bandung",
+        "term": "천하장사 씨름대회",
         "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
       },
       {
-        "term": "무기",
+        "term": "klasemen persebaya vs persib bandung",
         "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
       },
       {
-        "term": "조세",
+        "term": "sk하이닉스 자회사 솔리다임의 미국 반도체 공장 건설 철회 이유와 최신 소식 알려줘",
         "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
       },
       {
-        "term": "수학",
+        "term": "다랑어",
         "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
       },
       {
-        "term": "대한민국 청와대",
+        "term": "오세훈 편입",
         "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
       },
       {
-        "term": "더 제너레이션 매치",
+        "term": "홍진경",
         "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
       },
       {
-        "term": "노화",
+        "term": "버치 스미스",
         "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
       },
       {
-        "term": "원주 db 대 울산 현대모비스",
+        "term": "아시아 아티스트 어워즈",
         "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
       },
       {
-        "term": "사관학교",
+        "term": "복면가왕",
         "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
       },
       {
-        "term": "인도네시아",
+        "term": "관저",
         "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
       }
     ]
