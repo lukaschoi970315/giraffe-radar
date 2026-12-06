@@ -2,8 +2,8 @@
   "schemaVersion": 2,
   "longtailMode": true,
   "recommendedPace": "1일 1포스팅 (주 4~5개 고품질 발행)",
-  "generatedAt": "2026-12-06T22:30:06+09:00",
-  "nowKstDate": "2026-12-06",
+  "generatedAt": "2026-12-07T08:29:24+09:00",
+  "nowKstDate": "2026-12-07",
   "seasonWindow": "2026년 12월~1월 구글 1페이지 롱테일 윈도우",
   "rssUrl": "https://giraffe-choi.tistory.com/rss",
   "rssFetchStatus": "ok",
@@ -41,7 +41,7 @@
   "sourcesSummary": {
     "googleTrendsKrFinanceCount": 0,
     "googleNewsRecentCount": 19,
-    "googleSuggestCount": 73,
+    "googleSuggestCount": 69,
     "daumSuggestCount": 28,
     "liveDiscoveredKept": 2,
     "feedErrors": []
@@ -556,7 +556,7 @@
         "cpcScore": 14,
         "seoOpportunityScore": 10
       },
-      "seasonLabel": "⏰ 12/31 마감 D-25",
+      "seasonLabel": "⏰ 12/31 마감 D-24",
       "trendEvidence": [
         "구글 자동완성(isa 연금저축 전환 방법)",
         "최신뉴스 1건"
@@ -625,6 +625,69 @@
       "rank": 9
     },
     {
+      "keyword": "연말정산월세세액공제집주인동의없이현금영수증신청",
+      "readableKeyword": "월세 세액공제 집주인 동의 없이 현금영수증 신청",
+      "slug": "yearend-rent-tax-credit-no-landlord-consent",
+      "category": "📑 세무·절세",
+      "cpcUsd": "$2.05",
+      "cpcTier": "초고단가 S급",
+      "ctrScore": 98,
+      "searchVol": "9,200",
+      "competition": "낮음 (구글 1페이지 롱테일 공략)",
+      "compLevel": "low",
+      "badge": "총급여 8천만 이하 · 집주인 동의 불필요",
+      "targetAudience": "총급여 8천만 이하 무주택 월세 직장인",
+      "searchIntent": "예외·신청절차",
+      "longtailAngle": "특약 거부하는 집주인 눈치 안 보고 홈택스 현금영수증으로 공제·이사 후 경정청구하는 법",
+      "intentType": "예외·신청절차",
+      "isLongtail": true,
+      "hook": "총급여 8,000만 원 이하 무주택자가 임대인 동의 없이 홈택스 주택임차료 현금영수증으로 15~17% 세액공제받는 순서와 소득 8천 초과 시 대안 비교",
+      "heroPhotoKey": "monthly_rent_tax_credit_kr",
+      "titles": [
+        "집주인 동의 없어도 되는 월세 세액공제, 홈택스 현금영수증 신청 후 불이익 없을까?",
+        "총급여 5,500만·8,000만 원 구간별 월세 세액공제 실제 환급액 비교(17% vs 15%)",
+        "월세 세액공제 vs 현금영수증 소득공제, 연봉 8천만 원 초과자는 어떻게 해야 유리할까?",
+        "임대인이 '월세 공제 금지' 특약 넣었어도 효력 있을까? 이사 후 5년 내 경정청구",
+        "고시원·주거용 오피스텔·부모님 집 월세는 공제될까? 전입신고일 예외 기준"
+      ],
+      "commaTags": "월세세액공제집주인동의, 주택임차료현금영수증, 총급여8천만원월세, 월세경정청구5년, 무주택월세공제, 오피스텔월세세액공제",
+      "metaDesc": "임대인 동의 없이 신청하는 홈택스 월세 현금영수증 절차와 총급여 5,500만·8,000만 원 구간별 환급액(17%·15%), 이사 후 5년 내 경정청구 전략을 정리했습니다.",
+      "adTriggers": [
+        "월세 현금영수증 신고",
+        "무주택 월세 환급",
+        "월세 경정청구",
+        "총급여 8천만 공제"
+      ],
+      "activeMonths": "all",
+      "peakMonths": [
+        12,
+        1,
+        2,
+        5
+      ],
+      "expiryMonthDay": null,
+      "evergreen": true,
+      "suggestSeeds": [
+        "월세 세액공제 집주인 동의",
+        "월세 현금영수증 신청"
+      ],
+      "source": "curated_catalog",
+      "seoScore": 77,
+      "scoreBreakdown": {
+        "trendScore": 12,
+        "seasonScore": 24,
+        "intentScore": 18,
+        "cpcScore": 13,
+        "seoOpportunityScore": 10
+      },
+      "seasonLabel": "🔥 12월 핵심 시즌",
+      "trendEvidence": [
+        "구글 자동완성(연말정산 월세 집주인)",
+        "최신뉴스 1건"
+      ],
+      "rank": 10
+    },
+    {
       "keyword": "고향사랑기부제10만원초과기부시연봉별환급손익계산",
       "readableKeyword": "고향사랑기부제 10만 원 vs 20만 원 연봉별 실제 손익 계산",
       "slug": "hometown-donation-100k-200k-salary-calc",
@@ -686,12 +749,12 @@
         "cpcScore": 9,
         "seoOpportunityScore": 10
       },
-      "seasonLabel": "⏰ 12/31 마감 D-25",
+      "seasonLabel": "⏰ 12/31 마감 D-24",
       "trendEvidence": [
         "구글 자동완성(고향사랑기부제 10만원 초과)",
         "최신뉴스 3건"
       ],
-      "rank": 10
+      "rank": 11
     },
     {
       "keyword": "미국주식양도소득세250만원손익통산연말매도마감일",
@@ -751,11 +814,11 @@
         "cpcScore": 14,
         "seoOpportunityScore": 10
       },
-      "seasonLabel": "⏰ 12/31 마감 D-25",
+      "seasonLabel": "⏰ 12/31 마감 D-24",
       "trendEvidence": [
         "구글 자동완성(미국주식 양도세 250만원)"
       ],
-      "rank": 11
+      "rank": 12
     },
     {
       "keyword": "임금피크제직전DC형전환시점퇴직금손해계산기준",
@@ -815,7 +878,7 @@
       },
       "seasonLabel": "🔥 12월 핵심 시즌",
       "trendEvidence": [],
-      "rank": 12
+      "rank": 13
     },
     {
       "keyword": "국민연금임의계속가입자격",
@@ -867,7 +930,7 @@
         "구글 자동완성(임의계속가입제도)",
         "다음 자동완성(국민연금 임의계속가입제도)"
       ],
-      "rank": 13
+      "rank": 14
     },
     {
       "keyword": "건강보험피부양자탈락기준소득2000만원재산54억예외계산",
@@ -927,68 +990,6 @@
       "seasonLabel": "🔥 12월 핵심 시즌",
       "trendEvidence": [
         "구글 자동완성(건강보험 피부양자 2000만원)"
-      ],
-      "rank": 14
-    },
-    {
-      "keyword": "연말정산월세세액공제집주인동의없이현금영수증신청",
-      "readableKeyword": "월세 세액공제 집주인 동의 없이 현금영수증 신청",
-      "slug": "yearend-rent-tax-credit-no-landlord-consent",
-      "category": "📑 세무·절세",
-      "cpcUsd": "$2.05",
-      "cpcTier": "초고단가 S급",
-      "ctrScore": 98,
-      "searchVol": "9,200",
-      "competition": "낮음 (구글 1페이지 롱테일 공략)",
-      "compLevel": "low",
-      "badge": "총급여 8천만 이하 · 집주인 동의 불필요",
-      "targetAudience": "총급여 8천만 이하 무주택 월세 직장인",
-      "searchIntent": "예외·신청절차",
-      "longtailAngle": "특약 거부하는 집주인 눈치 안 보고 홈택스 현금영수증으로 공제·이사 후 경정청구하는 법",
-      "intentType": "예외·신청절차",
-      "isLongtail": true,
-      "hook": "총급여 8,000만 원 이하 무주택자가 임대인 동의 없이 홈택스 주택임차료 현금영수증으로 15~17% 세액공제받는 순서와 소득 8천 초과 시 대안 비교",
-      "heroPhotoKey": "monthly_rent_tax_credit_kr",
-      "titles": [
-        "집주인 동의 없어도 되는 월세 세액공제, 홈택스 현금영수증 신청 후 불이익 없을까?",
-        "총급여 5,500만·8,000만 원 구간별 월세 세액공제 실제 환급액 비교(17% vs 15%)",
-        "월세 세액공제 vs 현금영수증 소득공제, 연봉 8천만 원 초과자는 어떻게 해야 유리할까?",
-        "임대인이 '월세 공제 금지' 특약 넣었어도 효력 있을까? 이사 후 5년 내 경정청구",
-        "고시원·주거용 오피스텔·부모님 집 월세는 공제될까? 전입신고일 예외 기준"
-      ],
-      "commaTags": "월세세액공제집주인동의, 주택임차료현금영수증, 총급여8천만원월세, 월세경정청구5년, 무주택월세공제, 오피스텔월세세액공제",
-      "metaDesc": "임대인 동의 없이 신청하는 홈택스 월세 현금영수증 절차와 총급여 5,500만·8,000만 원 구간별 환급액(17%·15%), 이사 후 5년 내 경정청구 전략을 정리했습니다.",
-      "adTriggers": [
-        "월세 현금영수증 신고",
-        "무주택 월세 환급",
-        "월세 경정청구",
-        "총급여 8천만 공제"
-      ],
-      "activeMonths": "all",
-      "peakMonths": [
-        12,
-        1,
-        2,
-        5
-      ],
-      "expiryMonthDay": null,
-      "evergreen": true,
-      "suggestSeeds": [
-        "월세 세액공제 집주인 동의",
-        "월세 현금영수증 신청"
-      ],
-      "source": "curated_catalog",
-      "seoScore": 73,
-      "scoreBreakdown": {
-        "trendScore": 8,
-        "seasonScore": 24,
-        "intentScore": 18,
-        "cpcScore": 13,
-        "seoOpportunityScore": 10
-      },
-      "seasonLabel": "🔥 12월 핵심 시즌",
-      "trendEvidence": [
-        "구글 자동완성(연말정산 월세 집주인)"
       ],
       "rank": 15
     },
@@ -1811,11 +1812,6 @@
         "source": "suggest"
       },
       {
-        "keyword": "자동차세 연납 환급 신청",
-        "reason": "대형 포괄 키워드 (구글 1페이지 공략 불리 · 구체적 조건/상황 롱테일 필요)",
-        "source": "suggest"
-      },
-      {
         "keyword": "자동차세 연납 환급 방법",
         "reason": "대형 포괄 키워드 (구글 1페이지 공략 불리 · 구체적 조건/상황 롱테일 필요)",
         "source": "suggest"
@@ -1830,20 +1826,15 @@
       {
         "keyword": "프리랜서종합소득세5월단순경비율기준경비율세금차이",
         "readableKeyword": "프리랜서 5월 종합소득세 단순경비율 vs 기준경비율 세금 차이",
-        "reason": "시즌 마감일(5/31) 경과 189일"
+        "reason": "시즌 마감일(5/31) 경과 190일"
       },
       {
         "keyword": "여름철에어컨전기요금누진세450kWh구간돌파시요금폭탄계산",
         "readableKeyword": "여름철 에어컨 전기요금 누진세 450kWh 돌파 시 요금 계산",
-        "reason": "시즌 마감일(8/31) 경과 97일"
+        "reason": "시즌 마감일(8/31) 경과 98일"
       }
     ],
     "ambiguousOrUnsafe": [
-      {
-        "keyword": "연말정산 부모님 소득 확인",
-        "reason": "검색 의도(조건·비교·계산·환급·신청) 불명확",
-        "source": "suggest"
-      },
       {
         "keyword": "중도퇴사자 연말정산",
         "reason": "검색 의도(조건·비교·계산·환급·신청) 불명확",
@@ -1915,12 +1906,12 @@
         "source": "suggest"
       },
       {
-        "keyword": "25년 중도퇴사자 연말정산",
+        "keyword": "연말정산 부모님 소득 확인",
         "reason": "검색 의도(조건·비교·계산·환급·신청) 불명확",
         "source": "suggest"
       },
       {
-        "keyword": "소득있는 부모님 연말정산",
+        "keyword": "25년 중도퇴사자 연말정산",
         "reason": "검색 의도(조건·비교·계산·환급·신청) 불명확",
         "source": "suggest"
       },
@@ -1938,48 +1929,53 @@
         "keyword": "중도퇴사자 연말정산 의무",
         "reason": "검색 의도(조건·비교·계산·환급·신청) 불명확",
         "source": "suggest"
+      },
+      {
+        "keyword": "중도퇴사자 연말정산 5월",
+        "reason": "검색 의도(조건·비교·계산·환급·신청) 불명확",
+        "source": "suggest"
       }
     ],
     "duplicateCandidates": [],
     "irrelevantTrends": [
       {
-        "term": "번리 대 프레스턴 노스 엔드",
+        "term": "백지영",
         "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
       },
       {
-        "term": "내일 날씨",
+        "term": "손흥민",
         "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
       },
       {
-        "term": "owcs",
+        "term": "주가",
         "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
       },
       {
-        "term": "국가유공자",
+        "term": "thời tiết",
         "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
       },
       {
-        "term": "cuaca besok",
+        "term": "天气",
         "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
       },
       {
-        "term": "엄지원",
+        "term": "thứ hạng của athletic bilbao gặp real madrid",
         "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
       },
       {
-        "term": "sxmb",
+        "term": "날씨",
         "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
       },
       {
-        "term": "천하장사 씨름대회",
+        "term": "weather",
         "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
       },
       {
-        "term": "sk하이닉스 자회사 솔리다임의 미국 반도체 공장 건설 철회 이유와 최신 소식 알려줘",
+        "term": "klasemen athletic bilbao vs real madrid",
         "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
       },
       {
-        "term": "다랑어",
+        "term": "thứ hạng của tottenham gặp arsenal",
         "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
       }
     ]
