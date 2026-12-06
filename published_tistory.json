@@ -2,7 +2,7 @@
   "schemaVersion": 2,
   "blogUrl": "https://giraffe-choi.tistory.com",
   "rssUrl": "https://giraffe-choi.tistory.com/rss",
-  "updatedAt": "2026-12-06T21:35:53+09:00",
+  "updatedAt": "2026-12-06T22:30:06+09:00",
   "rssPosts": [
     {
       "url": "https://giraffe-choi.tistory.com/45",
@@ -15,7 +15,6 @@
         "irp",
         "돌려받을까",
         "세액공제",
-        "실제",
         "얼마",
         "연금저축",
         "채우면",
@@ -63,8 +62,7 @@
         "5년",
         "국세청",
         "원클릭",
-        "종합소득세",
-        "환급"
+        "종합소득세"
       ],
       "clusters": [
         "hometax_oneclick_refund"

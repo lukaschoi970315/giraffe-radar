@@ -135,8 +135,10 @@ class TistoryPipelineTests(unittest.TestCase):
                 "퇴직연금DC형DB형차이IRP",
             }
             self.assertTrue(kept_kws_1.isdisjoint(published_6), f"Published slipped through: {kept_kws_1 & published_6}")
-            # Ensure related but distinct topic is NOT falsely blocked by 퇴직연금 DB/DC exclusion
-            self.assertIn("연금저축펀드IRP세액공제900만원", kept_kws_1)
+            # Distinct long-tail follow-up guides MUST NOT be falsely blocked by /42, /44, /45
+            self.assertIn("IRP중도해지기타소득세165%미공제납입금환급", kept_kws_1)
+            self.assertIn("4세대실손전환후후회하는경우와6개월내철회조건", kept_kws_1)
+            self.assertIn("임금피크제직전DC형전환시점퇴직금손해계산기준", kept_kws_1)
 
             # Simulate RSS rollover: feed now returns ONLY /45 (39~44 scrolled off feed limit)
             payload2 = radar.run_pipeline(
@@ -164,27 +166,30 @@ class TistoryPipelineTests(unittest.TestCase):
                 published_file=pub_path,
                 live_tistory_file="",
                 output_file=out_path,
-                add_excluded="연말정산부양가족인적공제기준",
+                add_excluded="연말정산부모님인적공제소득100만원연금계산",
                 exclude_reason="published",
                 now_arg="2026-12-06",
                 offline=True,
                 rss_xml_override=SAMPLE_RSS_39_44,
             )
-            # Add a second deleted item + inject similar live Suggest variants
+            # Add a second deleted item + inject similar live Suggest variants & broad head terms
             signals = {
                 "googleTrendsKr": [],
                 "googleNewsRecent": [],
                 "googleSuggest": [
-                    "연말정산 부양가족 인적공제 요건",
-                    "알뜰폰 요금제 번호이동 비교",
+                    "연말정산 부모님 인적공제 요건",
+                    "알뜰폰 프로모션 종료 후 요금 폭탄",
                     "연말정산 영어로",
                     "토렌트 무료 다운로드",
-                    "연말정산 미리보기 신청 방법",
+                    "실손보험 세대별 차이",
+                    "퇴직연금 DB형 DC형 차이",
+                    "연말정산 미리보기 12월 카드공제 25% 초과",
                 ],
                 "daumSuggest": [
-                    "연말정산 부양가족 기본공제 기준",
-                    "알뜰폰 번호이동 유심 비교",
-                    "연말정산 미리보기 신청 방법",
+                    "연말정산 부모님 소득금액 100만원 기준",
+                    "알뜰폰 번호이동 90일 유지기간",
+                    "연말정산 미리보기 12월 카드공제 25% 초과",
+                    "실손보험 세대별 차이",
                 ],
                 "droppedTrends": [],
                 "feedErrors": [],
@@ -193,7 +198,7 @@ class TistoryPipelineTests(unittest.TestCase):
                 published_file=pub_path,
                 live_tistory_file="",
                 output_file=out_path,
-                add_excluded="알뜰폰번호이동요금제비교",
+                add_excluded="알뜰폰번호이동프로모션종료후요금폭탄피하는유지기간계산",
                 exclude_reason="deleted",
                 now_arg="2026-12-06",
                 offline=False,
@@ -201,13 +206,17 @@ class TistoryPipelineTests(unittest.TestCase):
                 signals_override=signals,
             )
             kept_kws = {k["keyword"] for k in payload["keywords"]}
-            self.assertNotIn("연말정산부양가족인적공제기준", kept_kws)
-            self.assertNotIn("알뜰폰번호이동요금제비교", kept_kws)
+            self.assertNotIn("연말정산부모님인적공제소득100만원연금계산", kept_kws)
+            self.assertNotIn("알뜰폰번호이동프로모션종료후요금폭탄피하는유지기간계산", kept_kws)
             for k in kept_kws:
-                self.assertFalse("부양가족" in k and "연말정산" in k, f"Lookalike slipped through: {k}")
-                self.assertFalse("알뜰폰" in k and "번호이동" in k, f"Lookalike slipped through: {k}")
-            # Valid cross-platform discovery should survive
-            self.assertTrue(any("미리보기" in k for k in kept_kws))
+                self.assertFalse("부모님" in k and "인적공제" in k, f"Lookalike slipped through: {k}")
+                self.assertFalse("알뜰폰" in k and "프로모션" in k, f"Lookalike slipped through: {k}")
+            # Concrete long-tail cross-platform discovery should survive
+            self.assertTrue(any("미리보기" in k and "25%" in k for k in kept_kws), f"Longtail discovery missing: {kept_kws}")
+            # Broad head queries should be in droppedAudit.broadHeadKeywords
+            broad_kws = {x["keyword"] for x in payload["droppedAudit"].get("broadHeadKeywords", [])}
+            self.assertIn("실손보험 세대별 차이", broad_kws)
+            self.assertIn("퇴직연금 DB형 DC형 차이", broad_kws)
             # Ambiguous/unsafe queries should be in droppedAudit.ambiguousOrUnsafe
             ambig_kws = {x["keyword"] for x in payload["droppedAudit"]["ambiguousOrUnsafe"]}
             self.assertIn("연말정산 영어로", ambig_kws)
@@ -231,10 +240,10 @@ class TistoryPipelineTests(unittest.TestCase):
                 rss_xml_override=SAMPLE_RSS_39_44,
             )
             stale_kws = {x["keyword"] for x in payload_dec["droppedAudit"]["staleOrExpired"]}
-            self.assertIn("종합소득세정기신고5월환급방법", stale_kws)
-            self.assertIn("여름철에어컨전기요금누진세절약", stale_kws)
+            self.assertIn("프리랜서종합소득세5월단순경비율기준경비율세금차이", stale_kws)
+            self.assertIn("여름철에어컨전기요금누진세450kWh구간돌파시요금폭탄계산", stale_kws)
 
-            # In May 2026, May 종합소득세 MUST become active and NOT stale!
+            # In May 2026, May freelancer long-tail topic MUST become active and NOT stale!
             payload_may = radar.run_pipeline(
                 published_file=pub_path,
                 live_tistory_file="",
@@ -244,7 +253,7 @@ class TistoryPipelineTests(unittest.TestCase):
                 rss_xml_override=SAMPLE_RSS_39_44,
             )
             may_kept = {k["keyword"] for k in payload_may["keywords"]}
-            self.assertIn("종합소득세정기신고5월환급방법", may_kept)
+            self.assertIn("프리랜서종합소득세5월단순경비율기준경비율세금차이", may_kept)
 
     def test_tistory_html_headless_runtime_and_entity_fix(self):
         node_test = r"""
@@ -284,12 +293,12 @@ function makeNode(id = '') {
 }
 const ids = [
   'sidebar-kw-list','sidebar-fresh-count','sidebar-excluded-count','sidebar-restore-btn','sidebar-seed-input',
-  'nav-current-kw','writer-active-kw','writer-active-cpc','writer-active-cat','writer-naver-status',
+  'nav-current-kw','writer-active-kw','writer-active-cpc','writer-active-cat','writer-active-target','writer-active-intent','writer-naver-status',
   'personal-note-input','preview-h1-title','blog-preview-wrapper','adsense-safety-live-banner',
   'titles-container','seo-meta-container','tistory-photo-dock','cluster-next-box','quick-seed-row',
   'radar-grid','radar-search-input','radar-sort-select','schedule-start-input','schedule-interval-select',
   'schedule-queue-list','sim-visitors','sim-pv','sim-rpm','sim-result-bar','top-sync-pill',
-  'conv-naver-count','conv-naver-list','ts-font-select','status-badge','toast-popup',
+  'conv-naver-count','conv-naver-list','ts-font-select','status-badge','toast-popup','btn-toggle-human-guides',
   'radar-season-badge','hist-rss-count','hist-manual-count','hist-rss-list','hist-manual-list',
   'hist-gh-pat','excluded-history-modal','set-ts-post-title','set-ts-post-url','my-ts-links-list',
   'discovered-cpc-box','discovered-cpc-grid','discovery-seed-input','discovery-cat-select'
@@ -352,27 +361,27 @@ for (const k of pub6) {
 }
 assert(!sbHtml.includes('&middot;') && !radarHtml.includes('&amp;middot;'), 'Raw entity leaked in UI');
 
-// 3. Assert adding internal link (myPosts) immediately excludes matching topic & decodes title
+// 3. Assert adding internal link (myPosts) immediately excludes matching long-tail topic & decodes title
 domNodes.get('set-ts-post-title').value = '월세 세액공제 조건과 현금영수증&middot;경정청구 방법';
 domNodes.get('set-ts-post-url').value = 'https://giraffe-choi.tistory.com/46';
 ctx.addMyTistoryInternalLink();
-assert.strictEqual(ctx.isTistoryExcluded('월세세액공제조건현금영수증신청'), true, 'Internal link topic must be excluded');
-assert(!domNodes.get('sidebar-kw-list').innerHTML.includes('월세세액공제조건현금영수증신청'));
+assert.strictEqual(ctx.isTistoryExcluded('연말정산월세세액공제집주인동의없이현금영수증신청'), true, 'Internal link topic must be excluded');
+assert(!domNodes.get('sidebar-kw-list').innerHTML.includes('연말정산월세세액공제집주인동의없이현금영수증신청'));
 assert(!domNodes.get('my-ts-links-list').innerHTML.includes('&amp;middot;') && !domNodes.get('my-ts-links-list').innerHTML.includes('영수증&middot;'));
 
 // 4. Assert manual delete persists across fresh RUNTIME_RADAR_DATA reloads and blocks similar lookalikes
-ctx.markTistoryExcluded('파킹통장금리비교예금자보호', 'deleted');
-assert.strictEqual(ctx.isTistoryExcluded('파킹통장금리비교예금자보호'), true);
-assert.strictEqual(ctx.isTistoryExcluded('파킹통장 금리 비교 추천'), true);
+ctx.markTistoryExcluded('자동차세1월연납할인율vs파킹통장금리실제손익과중도매도환급', 'deleted');
+assert.strictEqual(ctx.isTistoryExcluded('자동차세1월연납할인율vs파킹통장금리실제손익과중도매도환급'), true);
+assert.strictEqual(ctx.isTistoryExcluded('자동차세 1월 연납 할인율 비교'), true);
 vm.runInContext("RUNTIME_RADAR_DATA = JSON.parse(JSON.stringify(RUNTIME_RADAR_DATA)); refreshAllQueuesAfterExclusion();", ctx);
-assert(!domNodes.get('sidebar-kw-list').innerHTML.includes('파킹통장금리비교예금자보호'));
-assert(!domNodes.get('radar-grid').innerHTML.includes('파킹통장금리비교예금자보호'));
+assert(!domNodes.get('sidebar-kw-list').innerHTML.includes('자동차세1월연납할인율vs파킹통장금리실제손익과중도매도환급'));
+assert(!domNodes.get('radar-grid').innerHTML.includes('자동차세1월연납할인율vs파킹통장금리실제손익과중도매도환급'));
 
 // 5. Assert internal links box HTML decodes entities even if myPosts held encoded title
 domNodes.get('set-ts-post-title').value = '실손보험 세대별 1&amp;middot;2세대 vs 4&amp;middot;5세대';
 domNodes.get('set-ts-post-url').value = 'https://giraffe-choi.tistory.com/47';
 ctx.addMyTistoryInternalLink();
-const boxHtml = vm.runInContext("buildTistoryInternalLinksBoxHtml({keyword:'건강보험피부양자자격조건탈락', category:'🛡️ 보험·환급'})", ctx);
+const boxHtml = vm.runInContext("buildTistoryInternalLinksBoxHtml({keyword:'건강보험피부양자탈락기준소득2000만원재산54억예외계산', category:'🛡️ 보험·환급'})", ctx);
 assert(boxHtml.includes('1·2세대') && !boxHtml.includes('&amp;middot;') && !boxHtml.includes('1&middot;2'), 'Internal links box HTML leaked entity: ' + boxHtml);
 
 console.log('NODE_TISTORY_RUNTIME_OK initKw=' + initKw);
@@ -401,12 +410,14 @@ console.log('NODE_TISTORY_RUNTIME_OK initKw=' + initKw);
 
         with open(os.path.join(REPO_DIR, ".github/workflows/sync-tistory-radar.yml"), encoding="utf-8") as f:
             wf = f.read()
-        self.assertIn("cron: '0 */3 * * *'", wf)
+        self.assertIn("cron: '0 23,11 * * *'", wf)
+        self.assertNotIn("0 */3 * * *", wf)
         self.assertIn("workflow_dispatch:", wf)
         self.assertIn("https://giraffe-choi.tistory.com/rss", wf)
         with open(os.path.join(REPO_DIR, "tistory_radar_data.json"), encoding="utf-8") as f:
             radar_json = json.load(f)
         self.assertFalse(radar_json.get("externalAiApiUsed", True))
+        self.assertTrue(radar_json.get("longtailMode", False))
 
     def test_photo_zero_duplication_swap_and_persistence(self):
         # 1. Python persistence of usedPhotos across RSS rollover and CLI --add-used-photos
@@ -686,6 +697,162 @@ function bootVm(initialStorage = {}) {
         proc = subprocess.run(["node", "-e", node_test], capture_output=True, text=True)
         self.assertEqual(proc.returncode, 0, msg=f"Photo dedupe Node test failed:\nSTDOUT:\n{proc.stdout}\nSTDERR:\n{proc.stderr}")
         self.assertIn("NODE_PHOTO_DEDUPE_OK", proc.stdout)
+
+    def test_longtail_queue_article_structure_and_copy_exclusion(self):
+        # 1. Python broad-head filter rejects generic head queries and accepts all curated long-tail items
+        for broad_kw in ("실손보험 세대별 차이", "퇴직연금 DB형 DC형 차이", "연말정산 방법"):
+            rejected, _ = cat.check_broad_head_keyword(broad_kw, "", broad_kw)
+            self.assertTrue(rejected, f"Broad head term should be rejected: {broad_kw}")
+        for entry in cat.TISTORY_KEYWORD_CATALOG:
+            rejected, reason = cat.check_broad_head_keyword(entry["keyword"], entry["hook"], entry["readableKeyword"])
+            self.assertFalse(rejected, f"Long-tail catalog entry rejected ({reason}): {entry['keyword']}")
+            self.assertTrue(entry.get("targetAudience"))
+            self.assertTrue(entry.get("searchIntent"))
+
+        # 2. Headless Node VM verification on tistory.html
+        node_test = r"""
+const fs = require('fs');
+const vm = require('vm');
+const assert = require('assert');
+
+const html = fs.readFileSync('REPOSITORY_TISTORY_HTML', 'utf8');
+const scripts = [...html.matchAll(/<script(?![^>]*src=)[^>]*>([\s\S]*?)<\/script>/g)].map(m => m[1]);
+
+const domNodes = new Map();
+function makeNode(id = '') {
+  return {
+    id,
+    innerHTML: '',
+    textContent: '',
+    value: '',
+    checked: false,
+    disabled: false,
+    className: '',
+    style: {},
+    dataset: {},
+    classList: {
+      _set: new Set(),
+      add(c) { this._set.add(c); },
+      remove(c) { this._set.delete(c); },
+      toggle(c, f) { if (f === undefined) { this._set.has(c) ? this._set.delete(c) : this._set.add(c); } else if (f) this._set.add(c); else this._set.delete(c); },
+      contains(c) { return this._set.has(c); }
+    },
+    addEventListener() {},
+    appendChild() {},
+    removeChild() {},
+    scrollIntoView() {},
+    select() {},
+    focus() {},
+    click() {}
+  };
+}
+
+let lastExecWysiwyg = '';
+let lastExecPlain = '';
+const store = {};
+const ctx = {
+  console,
+  setTimeout: () => 0, clearTimeout() {}, setInterval: () => 0, clearInterval() {},
+  localStorage: {
+    getItem: k => (k in store ? store[k] : null),
+    setItem: (k, v) => { store[k] = String(v); },
+    removeItem: k => { delete store[k]; }
+  },
+  navigator: { clipboard: { writeText: async () => {}, write: async () => {} }, userAgent: 'node' },
+  location: { search: '', href: 'https://lukaschoi970315.github.io/giraffe-radar/tistory.html', hostname: 'lukaschoi970315.github.io' },
+  fetch: async () => ({ ok: false, json: async () => ({}), text: async () => '' }),
+  URLSearchParams, Date, Math, JSON, Promise, Blob: function () {}, ClipboardItem: function () {},
+  URL: { createObjectURL: () => 'blob:x' },
+  Image: function () { return makeNode(); }, FileReader: function () {},
+  getSelection: () => ({ removeAllRanges() {}, addRange() {} })
+};
+ctx.window = ctx;
+ctx.document = {
+  readyState: 'complete',
+  hidden: false,
+  getElementById: id => {
+    if (!domNodes.has(id)) domNodes.set(id, makeNode(id));
+    return domNodes.get(id);
+  },
+  querySelector: () => null,
+  querySelectorAll: () => [],
+  createElement: tag => makeNode(tag),
+  createRange: () => ({ selectNodeContents() {} }),
+  addEventListener() {},
+  body: { appendChild() {}, removeChild() {} },
+  head: makeNode('head'),
+  execCommand: () => {
+    if (ctx.window._tsForceWysiwygHtml) lastExecWysiwyg = ctx.window._tsForceWysiwygHtml;
+    if (ctx.window._tsForcePlainCopy) lastExecPlain = ctx.window._tsForcePlainCopy;
+    return true;
+  }
+};
+vm.createContext(ctx);
+for (const s of scripts) vm.runInContext(s, ctx);
+
+// A. Broad-head filtering & targetAudience/searchIntent card badges
+assert.strictEqual(ctx.isBroadHeadKeywordJs('실손보험 세대별 차이'), true);
+assert.strictEqual(ctx.isBroadHeadKeywordJs('퇴직연금 DB형 DC형 차이'), true);
+assert.strictEqual(ctx.isBroadHeadKeywordJs('연말정산 방법'), true);
+
+vm.runInContext(`
+  RUNTIME_RADAR_DATA = [...RUNTIME_RADAR_DATA, { keyword: '실손보험세대별차이', readableKeyword: '실손보험 세대별 차이', category: '🛡️ 보험·환급', cpcUsd: '$2.50' }];
+  refreshAllQueuesAfterExclusion();
+`, ctx);
+const allItems = ctx.getAllTistoryItems();
+assert(!allItems.some(it => it.keyword === '실손보험세대별차이'), 'Broad head item leaked into getAllTistoryItems');
+
+const sbHtml = domNodes.get('sidebar-kw-list').innerHTML;
+assert(sbHtml.includes('👤') && sbHtml.includes('🎯'), 'Sidebar cards missing target/intent pills');
+ctx.renderRadarGrid();
+const radarHtml = domNodes.get('radar-grid').innerHTML;
+assert(radarHtml.includes('공략 타깃') && radarHtml.includes('예상 검색 의도'), 'Radar cards missing target/intent metadata');
+
+// B. Draft structure (calc table >= 2 tables total, disadvantage block, 20% human-edit guides) & strict copy exclusion
+const sampleItems = [
+  allItems[0],
+  allItems[1],
+  ctx.buildDynamicHighCpcItem('임금피크제퇴직연금DC전환손익계산', '🏦 대출·금융')
+];
+
+for (const it of sampleItems) {
+  const prev = ctx.buildTistoryArticleHtml(it, 1, 'preview');
+  const wysi = ctx.buildTistoryArticleHtml(it, 1, 'wysiwyg');
+  const htmlMode = ctx.buildTistoryArticleHtml(it, 1, 'html');
+
+  const prevTables = (prev.match(/<table\b/g) || []).length;
+  const wysiTables = (wysi.match(/<table\b/g) || []).length;
+  assert(prevTables >= 2 && wysiTables >= 2, `Expected >=2 tables for ${it.keyword}, got prev=${prevTables} wysi=${wysiTables}`);
+  assert(prev.includes('이런 사람은 오히려 불리합니다') && wysi.includes('이런 사람은 오히려 불리합니다') && htmlMode.includes('이런 사람은 오히려 불리합니다'), `Missing disadvantage criteria for ${it.keyword}`);
+
+  // Preview must contain BOTH 20% human-touch guide boxes
+  assert(prev.includes('직접 보강 추천 ①') && prev.includes('직접 보강 추천 ②') && prev.includes('ts-human-edit-guide'), `Preview missing human edit guides for ${it.keyword}`);
+
+  // Both WYSIWYG and HTML copy outputs must EXCLUDE preview-only guide boxes and ad banners
+  for (const [label, out] of [['wysiwyg', wysi], ['html', htmlMode]]) {
+    assert(!out.includes('직접 보강 추천'), `${label} leaked human edit guide text for ${it.keyword}`);
+    assert(!out.includes('ts-human-edit-guide'), `${label} leaked ts-human-edit-guide class for ${it.keyword}`);
+    assert(!out.includes('data-preview-only'), `${label} leaked data-preview-only attr for ${it.keyword}`);
+    assert(!out.includes('ts-ad-guide-banner'), `${label} leaked ad slot banner for ${it.keyword}`);
+  }
+}
+
+// C. Actually execute copyTistoryWysiwyg() & copyTistoryHtmlSource() and verify captured clipboard payload
+vm.runInContext('currentItem = getAllTistoryItems()[0]; currentPlan = 1;', ctx);
+ctx.copyTistoryWysiwyg();
+assert(lastExecWysiwyg.includes('<table') && lastExecWysiwyg.includes('이런 사람은 오히려 불리합니다'), 'Copied WYSIWYG missing calc table/disadvantage');
+assert(!lastExecWysiwyg.includes('직접 보강 추천') && !lastExecWysiwyg.includes('ts-human-edit-guide') && !lastExecWysiwyg.includes('data-preview-only'), 'copyTistoryWysiwyg leaked preview guide!');
+
+ctx.copyTistoryHtmlSource();
+assert(lastExecPlain.includes('<table') && lastExecPlain.includes('이런 사람은 오히려 불리합니다') && lastExecPlain.includes('application/ld+json'), 'Copied HTML source missing expected structure');
+assert(!lastExecPlain.includes('직접 보강 추천') && !lastExecPlain.includes('ts-human-edit-guide') && !lastExecPlain.includes('data-preview-only'), 'copyTistoryHtmlSource leaked preview guide!');
+
+console.log('NODE_LONGTAIL_OVERHAUL_OK count=' + allItems.length);
+""".replace("REPOSITORY_TISTORY_HTML", os.path.join(REPO_DIR, "tistory.html"))
+
+        proc = subprocess.run(["node", "-e", node_test], capture_output=True, text=True)
+        self.assertEqual(proc.returncode, 0, msg=f"Long-tail overhaul Node test failed:\nSTDOUT:\n{proc.stdout}\nSTDERR:\n{proc.stderr}")
+        self.assertIn("NODE_LONGTAIL_OVERHAUL_OK", proc.stdout)
 
 
 if __name__ == "__main__":

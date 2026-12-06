@@ -1,8 +1,8 @@
-name: Auto Sync Tistory RSS & SEO Radar
+name: Auto Sync Tistory RSS Exclusion & Long-Tail SEO Radar
 
 on:
   schedule:
-    - cron: '0 */3 * * *'
+    - cron: '0 23,11 * * *' # KST 08:00, 20:00 (하루 2회: 기발행 자동 제외 및 최신 기준 검증)
   workflow_dispatch:
     inputs:
       add_excluded_keyword:

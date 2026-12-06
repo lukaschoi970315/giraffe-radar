@@ -1,5 +1,7 @@
 # -*- coding: utf-8 -*-
-"""Google/Daum SEO keyword catalog, synonym normalization, deduplication & filter rules for Tistory."""
+"""Google/Daum Long-Tail SEO keyword catalog, broad-head rejection filter,
+synonym normalization, deduplication & filter rules for Tistory.
+"""
 
 from __future__ import annotations
 
@@ -71,19 +73,21 @@ COMPOUND_SPLITTER_RE = re.compile(
     r"(주택담보대출|전세보증금반환보증|국민내일배움카드|전세보증보험|자동차보험|"
     r"실손의료보험|신용카드소득공제|본인부담상한제|고향사랑기부제|계약갱신청구권|"
     r"노란우산공제|청년주택드림|청약통장|청년도약계좌|국가건강검진|문화누리카드|"
+    r"임의계속가입|원천징수영수증|특별중도해지|전월세전환율|납입인정회차|"
     r"종합소득세|양도소득세|부가가치세|에너지캐시백|개인사업자|중도상환수수료|"
     r"근로장려금|자녀장려금|내보험찾아줌|숨은보험금|휴면예금찾아줌|어카운트인포|"
+    r"단순경비율|기준경비율|기타소득세|경찰조사|임금피크제|자발적퇴사|현금영수증|"
     r"건강보험료|건강보험|피부양자|대환대출|갈아타기|디딤돌대출|버팀목대출|"
     r"신생아특례|실손보험|실비보험|다이렉트|비교견적|손익분기점|세액공제|소득공제|"
     r"인적공제|부양가족|연말정산|간소화서비스|간소화|퇴직연금|연금저축|국민연금|"
     r"주택연금|미국주식|해외주식|손익통산|중개형isa|기후동행카드|기초생활|"
     r"알뜰폰|번호이동|요금제|자급제|파킹통장|예금자보호|배당기준일|배당주|"
-    r"자동차세|위택스|이택스|경정청구|원클릭|국세청|홈택스|손택스|"
+    r"자동차세|위택스|이택스|경정청구|원클릭|국세청|홈택스|손택스|중도퇴사|프로모션|"
     r"운전자보험|변호사선임비용|실업급여|구직급여|신용점수|의료비|교육비|월세|"
-    r"인터넷|재약정|주담대|차보험|건보료|종소세|양도세|부가세|휴면예금|"
+    r"인터넷|재약정|주담대|차보험|건보료|종소세|양도세|부가세|휴면예금|누진세|"
     r"세대별|1세대|2세대|3세대|4세대|5세대|확정급여형|확정기여형|db형|dc형|irp|isa|hug|kcb|나이스|k패스|"
     r"신생아|특례|디딤돌|버팀목|주행거리|마일리지|보험다모아|중도해지|기여금|추납|조기수령|"
-    r"체크카드|황금비율|연납|전환율|인상|환급금|환급|대출|보험|연금|유심|esim)"
+    r"체크카드|황금비율|연납|전환율|인상|환급금|환급|대출|보험|연금|유심|esim|집주인|철회|후회)"
 )
 
 SYNONYM_MAP: Dict[str, str] = {
@@ -138,6 +142,9 @@ STOPWORDS: Set[str] = {
     "월", "연", "만", "원", "억", "퍼센트", "이상", "이하", "미만", "초과",
     "유지", "유지할까", "어떻게", "언제", "왜", "뭐", "이유", "주의사항", "필수",
     "아끼", "따져보", "인상", "률에",
+    "vs", "손익", "실제", "환급", "손해", "생기는", "예외", "대응", "대처",
+    "후회", "철회", "경우", "안하면", "하면", "불리", "불이익", "주의",
+    "기한", "시점", "여부", "사유", "구간", "기준", "금액", "비율",
 }
 
 
@@ -162,36 +169,63 @@ def extract_core_tokens(text: Any) -> List[str]:
 
 
 def detect_topic_clusters(text: Any) -> Set[str]:
-    """Identify canonical Tistory subtopic clusters so natural-language titles match exact topics."""
+    """Identify canonical Tistory subtopic clusters so published posts exclude duplicates,
+    while allowing distinct long-tail exception/scenario follow-up guides.
+    """
     s = normalize_key(text)
     toks = set(extract_core_tokens(text))
     clusters: Set[str] = set()
 
+    # Already-published RSS clusters (/39 ~ /45)
     if ("주택담보대출" in s or "주담대" in s or "주택담보대출" in toks) and (
         "대환" in s or "갈아타" in s or "대환" in toks
     ):
         clusters.add("mortgage_refinance")
-    if "실손" in s and (
+
+    # Separate silson 6-month withdrawal regret guide from broad /42 comparison
+    if "실손" in s and ("후회" in s or "철회" in s or "원복" in s):
+        clusters.add("silson_switch_regret_revert")
+    elif "실손" in s and (
         "세대" in s or "전환" in s or "4세대" in s or "5세대" in s or "갈아타" in s
-    ):
+    ) and "차감" not in s:
         clusters.add("silson_gen_compare")
+
     if "신생아" in s and ("특례" in s or "디딤돌" in s or "버팀목" in s):
         clusters.add("newborn_special_loan")
+
     if ("자동차보험" in s or "차보험" in s) and ("다이렉트" in s or "비교견적" in s or "보험다모아" in s):
         clusters.add("auto_insurance_direct")
+
     if ("원클릭" in s and ("환급" in s or "국세청" in s or "홈택스" in s)) or (
-        "경정청구" in s and "환급" in s
+        "경정청구" in s and "환급" in s and "월세" not in s and "퇴사" not in s
     ):
         clusters.add("hometax_oneclick_refund")
-    if "퇴직연금" in s and ("db형" in s or "dc형" in s or "확정급여" in s or "확정기여" in s):
+
+    # Separate wage-peak DC timing guide from broad /44 DB vs DC comparison
+    if "임금피크제" in s and ("dc" in s or "퇴직" in s):
+        clusters.add("wage_peak_dc_switch")
+    elif "퇴직연금" in s and ("db형" in s or "dc형" in s or "확정급여" in s or "확정기여" in s):
         clusters.add("retirement_pension_db_dc")
-    if "전세보증" in s and ("hug" in s or "hf" in s or "sgi" in s or "가입" in s or "126" in s):
+
+    # Separate IRP early termination tax refund & ISA 3-year maturity transfer from broad /45
+    if "irp" in s and ("중도해지" in s or "미공제" in s or "165" in s or "기타소득세" in s):
+        clusters.add("irp_early_termination_tax")
+    elif "isa" in s and ("3년만기" in s or "만기" in s or "연금저축전환" in s or "300만원" in s):
+        clusters.add("isa_maturity_pension_transfer")
+    elif ("연금저축" in s or ("irp" in s and ("900" in s or "세액공제" in s))) and "퇴직연금dc" not in s and "db형" not in s:
+        clusters.add("pension_savings_irp_900")
+
+    # Long-tail problem-solving subtopic clusters
+    if "전세보증" in s and ("126" in s or "거절" in s or "부결" in s):
+        clusters.add("jeonse_126_reject_plan")
+    elif "전세보증" in s and ("hug" in s or "hf" in s or "sgi" in s or "가입" in s):
         clusters.add("jeonse_hug_insurance")
-    if "중개형" in s and "isa" in s:
+
+    if "중개형" in s and "isa" in s and "isa_maturity_pension_transfer" not in clusters:
         clusters.add("brokerage_isa")
     if "노란우산" in s:
         clusters.add("yellow_umbrella")
-    if "주택연금" in s and ("수령액" in s or "가입" in s or "공시가" in s):
+    if "주택연금" in s and ("수령액" in s or "가입" in s or "공시가" in s or "12억" in s):
         clusters.add("housing_pension")
     if ("미국주식" in s or "해외주식" in s) and ("양도" in s or "손익통산" in s or "250" in s):
         clusters.add("us_stock_capital_gain_tax")
@@ -201,58 +235,43 @@ def detect_topic_clusters(text: Any) -> Set[str]:
         clusters.add("nhis_refund_cap")
     if "건강보험" in s and "피부양자" in s:
         clusters.add("nhis_dependent")
-    if "연말정산" in s and ("부양가족" in s or "인적공제" in s):
+    if "임의계속가입" in s and ("건강보험" in s or "건보료" in s or "퇴직" in s):
+        clusters.add("nhis_voluntary_continuation")
+    if "연말정산" in s and ("부양가족" in s or "인적공제" in s or ("부모님" in s and "소득" in s)):
         clusters.add("yearend_dependent")
-    if "연말정산" in s and ("간소화" in s or ("환급금" in s and "부양가족" not in s and "인적공제" not in s)):
+    if "중도퇴사" in s or ("이직" in s and "원천징수" in s and "연말정산" in s):
+        clusters.add("midyear_resign_yearend_tax")
+    if "연말정산" in s and ("간소화" in s or ("환급금" in s and "부양가족" not in s and "인적공제" not in s and "퇴사" not in s)):
         clusters.add("yearend_simplify_refund")
-    if "알뜰폰" in s and ("번호이동" in s or "요금제" in s or "유심" in s or "셀프개통" in s):
-        clusters.add("mvno_porting")
-    if "내일배움카드" in s:
-        clusters.add("naeilbaeum_card")
-    if "파킹통장" in s or ("cma" in s and "예금자보호" in s):
-        clusters.add("parking_cma")
+    if "알뜰폰" in s and ("프로모션" in s or "번호이동" in s or "유지기간" in s or "유심" in s):
+        clusters.add("mvno_promo_trap")
     if "고향사랑기부" in s:
         clusters.add("hometown_donation")
     if "계약갱신청구권" in s or ("전월세" in s and "5" in s and "인상" in s):
         clusters.add("lease_renewal_5pct")
-    if "배당주" in s or "배당기준일" in s or "배당락일" in s:
-        clusters.add("dividend_ex_date")
     if "자동차세" in s and ("연납" in s or "위택스" in s):
         clusters.add("car_tax_prepay")
-    if "내보험찾아줌" in s or "숨은보험금" in s:
-        clusters.add("hidden_insurance_zoom")
-    if "휴면예금" in s or "어카운트인포" in s:
-        clusters.add("dormant_deposit")
-    if "부가가치세" in s or ("부가세" in s and ("개인사업자" in s or "매입세액" in s)):
-        clusters.add("business_vat")
-    if "인터넷" in s and ("약정" in s or "재약정" in s or "사은품" in s):
-        clusters.add("internet_renewal")
-    if "신용점수" in s or ("kcb" in s and "나이스" in s):
-        clusters.add("credit_score_kcb_nice")
-    if "근로장려금" in s or "자녀장려금" in s:
-        clusters.add("eitc_ctc")
-    if "에너지캐시백" in s:
-        clusters.add("kepco_cashback")
-    if ("연금저축" in s or ("irp" in s and ("900" in s or "세액공제" in s))) and "퇴직연금dc" not in s and "db형" not in s:
-        clusters.add("pension_savings_irp_900")
-    if "월세" in s and ("세액공제" in s or "소득공제" in s or "월세공제" in s or ("연말정산" in s and ("공제" in s or "환급" in s))):
+    if "인터넷" in s and ("약정" in s or "재약정" in s or "위약금" in s or "사은품" in s):
+        clusters.add("internet_bundle_break_even")
+    if "월세" in s and ("세액공제" in s or "소득공제" in s or "월세공제" in s or "현금영수증" in s):
         clusters.add("monthly_rent_tax_credit")
-    if "국민연금" in s and ("추납" in s or "조기수령" in s or "수령액" in s):
-        clusters.add("national_pension_strategy")
+    if "국민연금" in s and ("조기수령" in s or "추납" in s or "감액" in s):
+        clusters.add("nps_early_breakeven")
     if "청년도약계좌" in s:
-        clusters.add("youth_leap_account")
-    if ("월세" not in s) and (("신용카드" in s or "카드공제" in s or ("연말정산" in s and "현금영수증" in s)) and ("소득공제" in s or "체크카드" in s or "황금비율" in s or "카드공제" in s or "한도" in s or ("연말정산" in s and "공제" in s))):
+        clusters.add("youth_leap_special_cancel")
+    if ("월세" not in s) and (("신용카드" in s or "체크카드" in s or "황금비율" in s) and ("소득공제" in s or "연봉" in s or "25" in s)):
         clusters.add("card_deduction_ratio")
-    if "의료비" in s and ("세액공제" in s or "의료비공제" in s or ("연말정산" in s and "공제" in s)):
+    if "의료비" in s and ("세액공제" in s or "실손" in s or "차감" in s):
         clusters.add("medical_tax_credit")
-    if "운전자보험" in s and ("변호사선임" in s or "형사합의" in s or "비교" in s):
-        clusters.add("driver_insurance")
+    if "운전자보험" in s and ("변호사선임" in s or "경찰조사" in s or "중복가입" in s):
+        clusters.add("driver_police_stage")
     if "실업급여" in s or "구직급여" in s:
         clusters.add("unemployment_benefit")
-    if "국가건강검진" in s or ("건강검진" in s and ("마감" in s or "대상" in s or "짝수" in s or "이월" in s)):
-        clusters.add("national_health_checkup")
-    if "문화누리카드" in s:
-        clusters.add("munhwanuri_card")
+    if "단순경비율" in s and "기준경비율" in s:
+        clusters.add("freelancer_expense_rate_may")
+    if ("에어컨" in s or "전기요금" in s) and ("누진" in s or "450kwh" in s or "여름" in s):
+        clusters.add("ac_tier3_450kwh_summer")
+
     return clusters
 
 
@@ -375,17 +394,46 @@ UNSAFE_ADSENSE_RE = re.compile(
 
 FINANCE_POLICY_DOMAIN_RE = re.compile(
     r"(대출|주담대|금리|보험|실손|자동차세|세금|세액공제|소득공제|연말정산|부양가족|"
-    r"종합소득세|양도소득세|부가가치세|경정청구|환급|연금|퇴직연금|irp|isa|청약|청년|"
+    r"종합소득세|양도소득세|양도세|미국주식|해외주식|부가가치세|경정청구|환급|연금|퇴직연금|퇴직금|irp|isa|청약|청년|"
     r"전세|월세|임대차|보증보험|알뜰폰|요금제|통신비|인터넷|약정|배움카드|장려금|"
     r"기부제|노란우산|파킹통장|예금자보호|신용점수|건강보험|피부양자|상한제|"
-    r"에너지캐시백|전기요금|배당|적금|예금|실업급여|건강검진|문화누리|다자녀|출산|육아|지원금)"
+    r"임의계속가입|에너지캐시백|전기요금|누진세|배당|적금|예금|실업급여|건강검진|문화누리|"
+    r"다자녀|출산|육아|지원금|원천징수|프리랜서|임금피크제)"
 )
 
 HIGH_INTENT_ACTION_RE = re.compile(
     r"(조건|자격|기준|비교|견적|차이|계산|한도|율|금리|방법|절차|신청|조회|"
-    r"환급|감면|절세|공제|면제|할인|주의|실수|탈락|부결|연장|전환|해지|인상|"
-    r"대환|갈아타기|손익통산|손익분기|연납|추납|조기수령|마감|소멸|이월)"
+    r"환급|감면|절세|공제|면제|할인|주의|실수|탈락|부결|거절|연장|전환|해지|인상|"
+    r"대환|갈아타기|손익통산|손익분기|손익|손해|불이익|추징|감액|철회|원복|후회|예외|"
+    r"위약금|대처|대응|폭탄|연납|추납|조기수령|마감|소멸|이월|유지기간|차감|가산세|"
+    r"안\s*하면|안하면|안\s*내면|기한|초과|미만)"
 )
+
+# Concrete long-tail specificity filter (reject broad head queries where new blogs cannot rank Page 1)
+LONGTAIL_SPECIFICITY_RE = re.compile(
+    r"(\d+\s*(?:만\s*원|만|억|%|퍼센트|개월|년|일|세|분위|kwh|cc|원|시간|배)|"
+    r"임금피크제|중도\s*퇴사|이직자|중도\s*해지|특별\s*중도\s*해지|부분\s*인출|"
+    r"후회|철회|원복|탈락|부결|거절|초과|미만|가산세|추징|환수|중복\s*(?:차감|가입)|"
+    r"집주인|동의\s*없이|실거주|자발적\s*퇴사|황금\s*비율|손익\s*분기|손익\s*통산|손익|"
+    r"조기\s*수령|연기\s*수령|미공제|임의\s*계속\s*가입|경찰\s*조사|단순\s*경비율|기준\s*경비율|"
+    r"연봉별|소득\s*구간|구간별|프로모션\s*종료|결합\s*할인|중도\s*매도|중도\s*매각|"
+    r"3년\s*만기|연금저축\s*전환|6개월\s*내|원천징수\s*영수증|합산\s*안|불이익|"
+    r"납입\s*인정\s*회차|손해\s*여부|기존\s*청약\s*전환|손해\s*계산|"
+    r"안\s*하면|안하면|안\s*빼면|차감\s*기준|실손\s*(?:수령액|차감)|유지\s*기간|위약금|피하는|요금\s*폭탄|누진세|대처|대응)"
+)
+
+
+def check_broad_head_keyword(
+    keyword: str, hook: str = "", readable: str = ""
+) -> Tuple[bool, str]:
+    """Reject overly broad head finance queries lacking concrete condition/number/situation cues."""
+    target_text = decode_html_entities(f"{readable} {keyword}".strip())
+    norm = normalize_key(target_text)
+    if not norm:
+        return True, "키워드 누락"
+    if LONGTAIL_SPECIFICITY_RE.search(target_text) or LONGTAIL_SPECIFICITY_RE.search(norm):
+        return False, ""
+    return True, "대형 포괄 키워드 (구글 1페이지 공략 불리 · 구체적 조건/상황 롱테일 필요)"
 
 
 def check_intent_and_safety(keyword: str, hook: str = "") -> Tuple[bool, str]:
@@ -407,38 +455,106 @@ def check_intent_and_safety(keyword: str, hook: str = "") -> Tuple[bool, str]:
 
 
 def get_seasonal_suggest_seeds(now_kst: datetime.datetime) -> List[str]:
-    """Return seasonal + high-CPC query seeds for live Google/Daum Suggest discovery."""
+    """Return concrete long-tail Suggest seeds aligned with the upcoming season."""
     m = now_kst.month
     seasonal_map: Dict[int, List[str]] = {
-        11: ["연말정산", "연금저축 세액공제", "미국주식 양도세", "고향사랑기부제", "국가건강검진"],
-        12: ["연말정산", "연말정산 미리보기", "연말정산 부양가족", "미국주식 양도세", "연금저축 세액공제", "고향사랑기부제", "자동차세 연납", "배당기준일", "건강검진 마감", "문화누리카드"],
-        1: ["자동차세 연납", "연말정산 간소화", "연말정산 월세", "부가가치세 신고", "청년도약계좌"],
-        2: ["연말정산 환급", "월세 세액공제", "청년주택드림", "자동차세 연납"],
-        3: ["배당주 배당기준일", "자동차보험 다이렉트", "건강보험료 환급", "ISA 계좌"],
-        4: ["종합소득세 신고", "근로장려금 신청", "자동차보험 비교견적", "전세보증보험"],
-        5: ["종합소득세 환급", "근로장려금", "경정청구", "노란우산공제"],
-        6: ["자동차세 연납", "하반기 근로장려금", "건강보험 피부양자", "파킹통장 금리"],
-        7: ["부가가치세 신고", "에너지캐시백", "실손보험 전환", "전세보증보험"],
-        8: ["근로장려금 지급", "주택연금 가입조건", "신용점수 올리는법", "알뜰폰 요금제"],
-        9: ["자동차세 연납", "청년도약계좌", "신생아 특례대출", "실업급여 신청"],
-        10: ["연말정산 미리보기", "국세청 원클릭 환급", "국민연금 추납", "인터넷 재약정"],
+        11: [
+            "연말정산 부모님",
+            "신용카드 체크카드 비율",
+            "미국주식 양도세",
+            "고향사랑기부제 20만원",
+            "건강보험 피부양자 탈락",
+        ],
+        12: [
+            "연말정산 부모님 소득",
+            "연말정산 월세 집주인",
+            "중도퇴사자 연말정산",
+            "미국주식 양도세 250만원",
+            "고향사랑기부제 10만원 초과",
+            "의료비 세액공제 실손",
+            "ISA 연금저축 전환",
+            "IRP 중도해지",
+            "임의계속가입",
+            "자동차세 연납 환급",
+        ],
+        1: [
+            "연말정산 월세 현금영수증 집주인",
+            "중도퇴사자 연말정산 합산",
+            "자동차세 1월 연납 할인율",
+            "신용카드 체크카드 황금비율",
+            "임금피크제 퇴직연금 DC 전환",
+        ],
+        2: [
+            "중도퇴사자 연말정산 5월",
+            "월세 세액공제 경정청구",
+            "계약갱신청구권 5% 전환율",
+            "청년주택드림청약통장 전환 회차",
+        ],
+        3: [
+            "퇴직 후 건강보험 임의계속가입 기한",
+            "임금피크제 퇴직연금 DC형",
+            "알뜰폰 프로모션 종료 후",
+            "인터넷 약정 만기 위약금",
+        ],
+        4: [
+            "프리랜서 종합소득세 단순경비율",
+            "실손보험 4세대 전환 철회",
+            "건강보험 피부양자 소득 2000만원",
+            "전세보증보험 126% 거절",
+        ],
+        5: [
+            "프리랜서 종합소득세 기준경비율",
+            "중도퇴사자 5월 종합소득세",
+            "노란우산공제 중도해지 세금",
+            "건강보험 피부양자 탈락 기준",
+        ],
+        6: [
+            "에어컨 누진세 450kWh",
+            "자동차세 6월 연납",
+            "국민연금 조기수령 감액",
+            "운전자보험 경찰조사 단계",
+        ],
+        7: [
+            "여름 에어컨 누진세 요금 계산",
+            "청년도약계좌 특별중도해지",
+            "4세대 실손보험 전환 철회",
+            "전세보증보험 공시가 126%",
+        ],
+        8: [
+            "에어컨 전기요금 누진세",
+            "본인부담상한제 실손보험 차감",
+            "주택연금 공시가 12억 초과",
+            "알뜰폰 프로모션 유지기간",
+        ],
+        9: [
+            "실업급여 자발적 퇴사 예외",
+            "임금피크제 DC형 전환 시점",
+            "계약갱신청구권 집주인 실거주",
+            "청년도약계좌 중도해지 추징",
+        ],
+        10: [
+            "신용카드 체크카드 소득공제 25%",
+            "연말정산 부양가족 소득 100만원",
+            "미국주식 양도세 250만원",
+            "IRP 중도해지 미공제 환급",
+        ],
     }
-    evergreen_core = [
-        "주택담보대출 대환",
-        "실손보험 5세대",
-        "건강보험 피부양자",
-        "중개형 ISA",
-        "파킹통장 금리",
-        "알뜰폰 요금제",
-        "월세 세액공제",
-        "국민연금 추납",
-        "청년도약계좌",
-        "운전자보험",
+    evergreen_longtail = [
+        "IRP 중도해지 세금 16.5%",
+        "임금피크제 퇴직금 DC형",
+        "4세대 실손 전환 후회 철회",
+        "건강보험 피부양자 2000만원",
+        "청년도약계좌 특별중도해지",
+        "국민연금 조기수령 손익분기",
+        "전세보증보험 126% 거절",
+        "실업급여 자발적 퇴사 예외",
+        "알뜰폰 프로모션 종료",
+        "운전자보험 변호사선임 경찰조사",
     ]
     seen: Set[str] = set()
     seeds: List[str] = []
     next_m = (m % 12) + 1
-    for candidate in seasonal_map.get(m, []) + seasonal_map.get(next_m, [])[:3] + evergreen_core:
+    for candidate in seasonal_map.get(m, []) + seasonal_map.get(next_m, [])[:3] + evergreen_longtail:
         k = candidate.strip()
         if k and k not in seen:
             seen.add(k)
@@ -454,1332 +570,955 @@ def _humanize_title_clean(title: str) -> str:
     return re.sub(r"\s{2,}", " ", t).strip()
 
 
-# Seasonal / lifecycle rules for all 28 base topics
-BASE_TOPIC_SEASONAL_META: Dict[str, Dict[str, Any]] = {
-    "주택담보대출대환대출조건": {
-        "readableKeyword": "주택담보대출 갈아타기 조건",
-        "activeMonths": "all",
-        "peakMonths": [1, 2, 3, 9, 10, 11],
-        "evergreen": True,
-        "intentType": "계산·비교형",
-        "suggestSeeds": ["주택담보대출 대환", "주담대 갈아타기"],
-    },
-    "실손보험세대별차이4세대전환": {
-        "readableKeyword": "실손보험 세대별 차이와 전환 기준",
-        "activeMonths": "all",
-        "peakMonths": [1, 5, 6, 11, 12],
-        "evergreen": True,
-        "intentType": "비교형",
-        "suggestSeeds": ["실손보험 5세대", "실손보험 전환"],
-    },
-    "신생아특례디딤돌버팀목대출": {
-        "readableKeyword": "신생아 특례 디딤돌·버팀목 대출",
-        "activeMonths": "all",
-        "peakMonths": [1, 2, 3, 9, 10],
-        "evergreen": True,
-        "intentType": "자격·한도형",
-        "suggestSeeds": ["신생아 특례대출"],
-    },
-    "자동차보험다이렉트비교견적": {
-        "readableKeyword": "다이렉트 자동차보험 비교견적",
-        "activeMonths": "all",
-        "peakMonths": [3, 4, 9, 10, 12],
-        "evergreen": True,
-        "intentType": "비교형",
-        "suggestSeeds": ["자동차보험 다이렉트"],
-    },
-    "국세청원클릭환급경정청구": {
-        "readableKeyword": "국세청 원클릭 환급 및 경정청구",
-        "activeMonths": "all",
-        "peakMonths": [3, 4, 5, 6, 11, 12],
-        "evergreen": True,
-        "intentType": "환급·신청형",
-        "suggestSeeds": ["국세청 원클릭 환급", "경정청구"],
-    },
-    "퇴직연금DC형DB형차이IRP": {
-        "readableKeyword": "퇴직연금 DB형·DC형 차이와 IRP",
-        "activeMonths": "all",
-        "peakMonths": [1, 2, 11, 12],
-        "evergreen": True,
-        "intentType": "비교형",
-        "suggestSeeds": ["퇴직연금 DB DC"],
-    },
-    "전세보증보험가입조건HUG": {
-        "readableKeyword": "전세보증보험(HUG·HF·SGI) 가입 조건",
-        "activeMonths": "all",
-        "peakMonths": [2, 3, 8, 9],
-        "evergreen": True,
-        "intentType": "자격·계산형",
-        "suggestSeeds": ["전세보증보험 가입조건"],
-    },
-    "중개형ISA계좌세제혜택": {
-        "readableKeyword": "중개형 ISA 계좌 절세 혜택",
-        "activeMonths": "all",
-        "peakMonths": [1, 3, 11, 12],
-        "evergreen": True,
-        "intentType": "비교·절세형",
-        "suggestSeeds": ["중개형 ISA"],
-    },
-    "노란우산공제소득공제한도": {
-        "readableKeyword": "노란우산공제 소득공제 한도",
-        "activeMonths": "all",
-        "peakMonths": [1, 4, 5, 11, 12],
-        "evergreen": True,
-        "intentType": "계산·절세형",
-        "suggestSeeds": ["노란우산공제"],
-    },
-    "주택연금수령액계산가입조건": {
-        "readableKeyword": "주택연금 수령액 계산과 가입 조건",
-        "activeMonths": "all",
-        "peakMonths": [3, 6, 9],
-        "evergreen": True,
-        "intentType": "자격·계산형",
-        "suggestSeeds": ["주택연금 수령액"],
-    },
-    "미국주식양도소득세손익통산": {
-        "readableKeyword": "미국주식 양도소득세 손익통산",
-        "activeMonths": "all",
-        "peakMonths": [5, 11, 12],
-        "expiryMonthDay": (12, 31),
-        "evergreen": True,
-        "intentType": "계산·절세형",
-        "suggestSeeds": ["미국주식 양도세", "미국주식 손익통산"],
-    },
-    "청년주택드림청약통장전환": {
-        "readableKeyword": "청년주택드림청약통장 전환 조건",
-        "activeMonths": "all",
-        "peakMonths": [1, 2, 3, 9, 10],
-        "evergreen": True,
-        "intentType": "자격·신청형",
-        "suggestSeeds": ["청년주택드림청약통장"],
-    },
-    "건강보험료환급금본인부담상한제": {
-        "readableKeyword": "건강보험료 환급금과 본인부담상한제",
-        "activeMonths": "all",
-        "peakMonths": [8, 9],
-        "evergreen": True,
-        "intentType": "환급·조회형",
-        "suggestSeeds": ["건강보험료 환급금", "본인부담상한제"],
-    },
-    "연말정산부양가족인적공제기준": {
-        "readableKeyword": "연말정산 부양가족 인적공제 기준",
+# 28 Concrete Long-Tail Problem-Solving Topics (26 active in winter + 2 off-season seasonal checks)
+LONGTAIL_28_TOPICS: List[Dict[str, Any]] = [
+    # ---------- 📑 세무·절세 (10) ----------
+    {
+        "rank": 1,
+        "keyword": "연말정산부모님인적공제소득100만원연금계산",
+        "readableKeyword": "연말정산 부모님 인적공제(소득 100만 원·국민연금 계산)",
+        "slug": "yearend-parent-income-100m-pension-calc",
+        "category": "📑 세무·절세",
+        "cpcUsd": "$2.25",
+        "cpcTier": "초고단가 S급",
+        "ctrScore": 98,
+        "searchVol": "8,400",
+        "badge": "만 60세·연소득금액 100만 원 경계선",
+        "targetAudience": "부모님 부양 직장인·맞벌이 부부",
+        "searchIntent": "예외·탈락방지",
+        "longtailAngle": "국민연금 월 수령액·비과세/사적연금 합산으로 부당공제 가산세를 막는 계산 기준",
+        "hook": "따로 사는 부모님 국민연금·퇴직연금·일용근로 알바 중 어디까지 '연간 소득금액 100만 원 이하'에 들어가는지 실제 금액별 탈락 경계선 계산",
+        "heroPhotoKey": "ts_yearend_family_docs_1",
+        "titles": [
+            "부모님 국민연금 월 얼마부터 연말정산 부양가족 인적공제 탈락할까?",
+            "연간 소득금액 100만 원 vs 총수입 혼동 주의! 따로 사는 부모님 공제 예외 기준",
+            "부모님 주택연금·기초연금·사적연금 수령 시 부양가족 공제 가능 여부 계산",
+            "형제·자매가 부모님 인적공제 중복 등록했다가 추징당하는 실수 피하는 법",
+            "별거 부모님 손택스 간소화 자료제공 동의 3분 완료와 경로우대 100만 원 추가공제",
+        ],
+        "commaTags": "연말정산부모님인적공제, 부양가족소득100만원, 국민연금과세기준, 경로우대추가공제, 부모님부양가족탈락, 손택스자료제공동의",
+        "metaDesc": "연말정산 부모님 인적공제(1인당 150만 원+경로우대 100만 원) 적용 시 국민연금 과세분·기초연금·총급여 500만 원 기준과 부당공제 가산세 예방법을 계산 예시로 정리했습니다.",
+        "adTriggers": ["부양가족 소득금액 계산", "경로우대 추가공제", "연말정산 가산세 예방", "손택스 자료제공"],
         "activeMonths": [10, 11, 12, 1, 2, 5],
         "peakMonths": [11, 12, 1],
         "evergreen": True,
-        "intentType": "자격·문제해결형",
-        "suggestSeeds": ["연말정산 부양가족", "연말정산 인적공제"],
+        "suggestSeeds": ["연말정산 부모님 소득", "부양가족 소득 100만원"],
     },
-    "알뜰폰번호이동요금제비교": {
-        "readableKeyword": "알뜰폰 번호이동 요금제 비교",
-        "activeMonths": "all",
-        "peakMonths": [3, 9],
-        "evergreen": True,
-        "intentType": "비교형",
-        "suggestSeeds": ["알뜰폰 요금제", "알뜰폰 번호이동"],
-    },
-    "국민내일배움카드국비지원신청": {
-        "readableKeyword": "국민내일배움카드 국비지원 신청",
-        "activeMonths": "all",
-        "peakMonths": [2, 3, 9],
-        "evergreen": True,
-        "intentType": "자격·신청형",
-        "suggestSeeds": ["국민내일배움카드"],
-    },
-    "파킹통장금리비교예금자보호": {
-        "readableKeyword": "파킹통장 금리 비교와 예금자보호",
-        "activeMonths": "all",
-        "peakMonths": [1, 6],
-        "evergreen": True,
-        "intentType": "비교형",
-        "suggestSeeds": ["파킹통장 금리"],
-    },
-    "고향사랑기부제10만원세액공제": {
-        "readableKeyword": "고향사랑기부제 세액공제와 답례품",
-        "activeMonths": [10, 11, 12, 1],
-        "peakMonths": [11, 12],
-        "expiryMonthDay": (12, 31),
-        "evergreen": True,
-        "intentType": "계산·절세형",
-        "suggestSeeds": ["고향사랑기부제"],
-    },
-    "계약갱신청구권5%인상계산법": {
-        "readableKeyword": "계약갱신청구권 5% 인상 계산법",
-        "activeMonths": "all",
-        "peakMonths": [2, 3, 8, 9, 10],
-        "evergreen": True,
-        "intentType": "계산·문제해결형",
-        "suggestSeeds": ["계약갱신청구권"],
-    },
-    "배당주연말배당기준일확인법": {
-        "readableKeyword": "배당주 배당기준일 확인 방법",
-        "activeMonths": [11, 12, 1, 2, 3],
-        "peakMonths": [12, 2, 3],
-        "evergreen": True,
-        "intentType": "조회·문제해결형",
-        "suggestSeeds": ["배당주 배당기준일", "배당기준일"],
-    },
-    "자동차세연납신청할인율위택스": {
-        "readableKeyword": "자동차세 연납 신청과 할인율",
-        "activeMonths": [12, 1, 3, 6, 9],
-        "peakMonths": [1],
-        "evergreen": True,
-        "intentType": "신청·계산형",
-        "suggestSeeds": ["자동차세 연납"],
-    },
-    "숨은보험금찾기내보험찾아줌": {
-        "readableKeyword": "내보험찾아줌 숨은보험금 찾기",
-        "activeMonths": "all",
-        "peakMonths": [4, 8],
-        "evergreen": True,
-        "intentType": "환급·조회형",
-        "suggestSeeds": ["숨은보험금 찾기"],
-    },
-    "휴면예금찾아줌어카운트인포": {
-        "readableKeyword": "어카운트인포 휴면예금 조회",
-        "activeMonths": "all",
-        "peakMonths": [5, 10],
-        "evergreen": True,
-        "intentType": "환급·조회형",
-        "suggestSeeds": ["휴면예금 찾아줌"],
-    },
-    "개인사업자부가가치세절세체크": {
-        "readableKeyword": "개인사업자 부가가치세 절세 기준",
-        "activeMonths": [12, 1, 6, 7],
-        "peakMonths": [1, 7],
-        "evergreen": True,
-        "intentType": "절세·문제해결형",
-        "suggestSeeds": ["부가가치세 신고"],
-    },
-    "인터넷약정만기재약정이동비교": {
-        "readableKeyword": "인터넷 약정 만기 재약정·이동 비교",
-        "activeMonths": "all",
-        "peakMonths": [2, 3, 8, 9],
-        "evergreen": True,
-        "intentType": "비교형",
-        "suggestSeeds": ["인터넷 약정 만기"],
-    },
-    "신용점수올리는법KCB나이스차이": {
-        "readableKeyword": "신용점수 올리는 법(KCB·나이스 차이)",
-        "activeMonths": "all",
-        "peakMonths": [3, 9],
-        "evergreen": True,
-        "intentType": "문제해결형",
-        "suggestSeeds": ["신용점수 올리는법"],
-    },
-    "근로장려금반기정기신청자격": {
-        "readableKeyword": "근로장려금 반기·정기 신청 자격",
-        "activeMonths": [3, 4, 5, 8, 9, 12],
-        "peakMonths": [5, 9],
-        "evergreen": True,
-        "intentType": "자격·신청형",
-        "suggestSeeds": ["근로장려금"],
-    },
-    "전기요금한전에너지캐시백신청": {
-        "readableKeyword": "한전 에너지캐시백 전기요금 할인 신청",
-        "activeMonths": "all",
-        "peakMonths": [6, 7, 8, 1],
-        "intentType": "신청·절약형",
-        "suggestSeeds": ["에너지캐시백"],
-    },
-}
-
-
-# 14 High-CPC Seasonal & Evergreen Google/Daum SEO Additions (zero Naver overlap / Tistory tailored)
-SEASONAL_EXPANSION_ITEMS: List[Dict[str, Any]] = [
     {
-        "keyword": "연말정산간소화서비스환급금조회",
-        "readableKeyword": "연말정산 간소화 서비스와 환급금 조회",
-        "slug": "yearend-tax-simplify-refund-lookup",
+        "rank": 2,
+        "keyword": "연말정산월세세액공제집주인동의없이현금영수증신청",
+        "readableKeyword": "월세 세액공제 집주인 동의 없이 현금영수증 신청",
+        "slug": "yearend-rent-tax-credit-no-landlord-consent",
         "category": "📑 세무·절세",
-        "cpcUsd": "$2.10",
+        "cpcUsd": "$2.05",
         "cpcTier": "초고단가 S급",
         "ctrScore": 98,
-        "searchVol": "195,000",
-        "badge": "1월 간소화 오픈 · 빠진 영수증 체크",
-        "hook": "홈택스 연말정산 간소화 서비스에서 자동 조회되지 않는 안경비·월세·기부금 누락 항목을 챙겨 환급금을 키우는 순서",
-        "heroPhotoKey": "ts_tax_refund_hometax",
+        "searchVol": "9,200",
+        "badge": "총급여 8천만 이하 · 집주인 동의 불필요",
+        "targetAudience": "총급여 8천만 이하 무주택 월세 직장인",
+        "searchIntent": "예외·신청절차",
+        "longtailAngle": "특약 거부하는 집주인 눈치 안 보고 홈택스 현금영수증으로 공제·이사 후 경정청구하는 법",
+        "hook": "총급여 8,000만 원 이하 무주택자가 임대인 동의 없이 홈택스 주택임차료 현금영수증으로 15~17% 세액공제받는 순서와 소득 8천 초과 시 대안 비교",
+        "heroPhotoKey": "monthly_rent_tax_credit_kr",
         "titles": [
-            "연말정산 간소화 서비스 열리기 전 미리 확인할 누락 영수증 5가지",
-            "연말정산 환급금 조회하는 법, 마이너스(-) vs 플러스(+) 차이 쉽게 보기",
-            "홈택스 간소화에 안 뜨는 안경구입비·월세·취학전 학원비 직접 챙기기",
-            "연말정산 미리보기로 12월 말까지 카드 사용 비율 맞추는 계산법",
-            "간소화 일괄제공 서비스 동의할 때 놓치기 쉬운 주의사항 3가지",
+            "집주인 동의 없어도 되는 월세 세액공제, 홈택스 현금영수증 신청 후 불이익 없을까?",
+            "총급여 5,500만·8,000만 원 구간별 월세 세액공제 실제 환급액 비교(17% vs 15%)",
+            "월세 세액공제 vs 현금영수증 소득공제, 연봉 8천만 원 초과자는 어떻게 해야 유리할까?",
+            "임대인이 '월세 공제 금지' 특약 넣었어도 효력 있을까? 이사 후 5년 내 경정청구",
+            "고시원·주거용 오피스텔·부모님 집 월세는 공제될까? 전입신고일 예외 기준",
         ],
-        "commaTags": "연말정산간소화, 연말정산환급금조회, 홈택스간소화, 연말정산누락영수증, 월세세액공제, 연말정산미리보기",
-        "metaDesc": "연말정산 간소화 서비스 오픈 전후로 직접 챙겨야 할 누락 영수증과 환급금 조회·미리보기 활용 순서를 정리했습니다.",
-        "adTriggers": ["연말정산 환급금 조회", "홈택스 간소화", "세금 환급 계산기", "소득공제 체크"],
-        "activeMonths": [11, 12, 1, 2],
-        "peakMonths": [12, 1],
-        "evergreen": True,
-        "intentType": "환급·조회형",
-        "suggestSeeds": ["연말정산 간소화", "연말정산 환급금"],
-    },
-    {
-        "keyword": "연금저축펀드IRP세액공제900만원",
-        "readableKeyword": "연금저축펀드와 IRP 900만 원 세액공제",
-        "slug": "pension-savings-irp-900-tax-credit",
-        "category": "📑 세무·절세",
-        "cpcUsd": "$2.35",
-        "cpcTier": "초고단가 S급",
-        "ctrScore": 97,
-        "searchVol": "126,000",
-        "badge": "12월 31일 납입 마감 · 최대 148.5만 환급",
-        "hook": "총급여 5,500만 원 기준 16.5%·13.2% 환급액 차이와 연금저축 600만 + IRP 300만 원 황금 배분·중도해지 손실 기준",
-        "heroPhotoKey": "ts_retirement_pension_irp",
-        "titles": [
-            "연금저축펀드·IRP 세액공제 900만 원 채우면 실제로 얼마 돌려받을까?",
-            "12월 31일 전 납입 마감! 연금저축 600만 + IRP 300만 배분이 유리한 이유",
-            "연봉 5,500만 원 기준으로 갈리는 16.5% vs 13.2% 세액공제 환급액 비교",
-            "세액공제 받은 연금저축·IRP 중도해지하면 기타소득세 16.5% 주의할 점",
-            "세액공제 한도 넘게 넣은 추가 납입금은 나중에 세금 없이 뺄 수 있을까?",
-        ],
-        "commaTags": "연금저축펀드, IRP세액공제, 연금계좌900만원, 148만5천원환급, 연말정산연금공제, 연금계좌중도해지",
-        "metaDesc": "12월 말 마감 전 챙겨야 할 연금저축펀드·IRP 합산 900만 원 세액공제 한도와 소득 구간별 실제 환급액을 정리했습니다.",
-        "adTriggers": ["연금저축펀드 계좌개설", "개인형 IRP 수수료", "세액공제 계산", "연금ETF 투자"],
+        "commaTags": "월세세액공제집주인동의, 주택임차료현금영수증, 총급여8천만원월세, 월세경정청구5년, 무주택월세공제, 오피스텔월세세액공제",
+        "metaDesc": "임대인 동의 없이 신청하는 홈택스 월세 현금영수증 절차와 총급여 5,500만·8,000만 원 구간별 환급액(17%·15%), 이사 후 5년 내 경정청구 전략을 정리했습니다.",
+        "adTriggers": ["월세 현금영수증 신고", "무주택 월세 환급", "월세 경정청구", "총급여 8천만 공제"],
         "activeMonths": "all",
-        "peakMonths": [11, 12, 1],
-        "expiryMonthDay": (12, 31),
+        "peakMonths": [12, 1, 2, 5],
         "evergreen": True,
-        "intentType": "계산·절세형",
-        "suggestSeeds": ["연금저축 세액공제", "IRP 900만원"],
+        "suggestSeeds": ["월세 세액공제 집주인 동의", "월세 현금영수증 신청"],
     },
     {
-        "keyword": "월세세액공제조건현금영수증신청",
-        "readableKeyword": "월세 세액공제 조건과 현금영수증 신청",
-        "slug": "monthly-rent-tax-credit-conditions-2026",
+        "rank": 3,
+        "keyword": "신용카드체크카드소득공제연봉별황금비율계산",
+        "readableKeyword": "신용·체크카드 소득공제 연봉별 황금비율(25% 초과)",
+        "slug": "credit-debit-card-deduction-salary-ratio",
+        "category": "📑 세무·절세",
+        "cpcUsd": "$1.85",
+        "cpcTier": "고단가 A+급",
+        "ctrScore": 97,
+        "searchVol": "7,600",
+        "badge": "총급여 25% 문턱 · 15% vs 30% 배분",
+        "targetAudience": "연말정산 앞둔 직장인·맞벌이 가구",
+        "searchIntent": "계산·환급",
+        "longtailAngle": "총급여 4천·6천·8천만 원별 카드 공제 손익분기 금액과 맞벌이 몰아주기 계산",
+        "hook": "총급여의 25%까지는 혜택 큰 신용카드로, 초과분부터 공제율 30% 체크·현금영수증으로 전환하는 연봉 구간별 실제 절세 계산표",
+        "heroPhotoKey": "yearend_card_deduction_kr",
+        "titles": [
+            "연봉 4천·6천·8천만 원별 신용카드·체크카드 25% 황금비율 실제 금액 계산표",
+            "12월에 체크카드만 쓴다고 세금 더 돌려받을까? 공제 한도 300만 원 초과 시 주의할 점",
+            "맞벌이 부부 카드 사용액, 연봉 높은 쪽 vs 낮은 쪽 누가 긁어야 환급액이 클까?",
+            "의료비·자동차 구입비·통신비를 카드로 내면 소득공제 제외되는 항목 구분법",
+            "대중교통·전통시장·도서공연·체육시설 추가 한도 300만 원까지 알뜰히 채우는 순서",
+        ],
+        "commaTags": "신용카드소득공제황금비율, 연봉25퍼센트계산, 체크카드30퍼센트, 맞벌이카드몰아주기, 카드공제한도초과, 연말정산카드전략",
+        "metaDesc": "연봉 4,000만~8,000만 원대별 25% 사용 문턱 계산부터 신용카드(15%)·체크카드(30%) 공제 한도 초과 판단, 맞벌이 몰아주기 손익을 구체적 수치로 정리했습니다.",
+        "adTriggers": ["체크카드 소득공제", "연말정산 카드 황금비율", "맞벌이 절세 전략", "카드 한도 계산"],
+        "activeMonths": [10, 11, 12, 1, 2],
+        "peakMonths": [11, 12, 1],
+        "evergreen": True,
+        "suggestSeeds": ["신용카드 체크카드 비율", "연봉 25% 카드공제"],
+    },
+    {
+        "rank": 4,
+        "keyword": "의료비세액공제실손보험수령액차감누락가산세기준",
+        "readableKeyword": "의료비 세액공제 실손보험 수령액 차감 누락 가산세 기준",
+        "slug": "medical-credit-silson-deduction-penalty-rule",
         "category": "📑 세무·절세",
         "cpcUsd": "$1.95",
         "cpcTier": "고단가 A+급",
         "ctrScore": 96,
-        "searchVol": "118,000",
-        "badge": "총급여 8천만·연 1천만 한도 · 최대 17% 공제",
-        "hook": "무주택 세대주·전입신고 요건부터 집주인 동의 없이 홈택스 월세 현금영수증으로 공제받는 절차와 경정청구 방법",
-        "heroPhotoKey": "ts_jeonse_hug_guarantee",
+        "searchVol": "6,800",
+        "badge": "총급여 3% 초과 · 실손 차감 누락 시 추징",
+        "targetAudience": "실손보험금 수령한 직장인·맞벌이 가족",
+        "searchIntent": "예외·탈락방지",
+        "longtailAngle": "실손보험금 받은 병원비를 공제에서 빼지 않았을 때 과소신고 가산세·해 지급 시 귀속연도 처리",
+        "hook": "총급여 3% 초과분 15% 의료비 세액공제 시 실손보험 수령액을 안 빼면 붙는 가산세(10%+납부지연)와 작년에 내고 올해 받은 실손보험금 정정 기준",
+        "heroPhotoKey": "yearend_card_deduction_kr",
         "titles": [
-            "월세 세액공제 조건 정리, 총급여 8천만 원 이하라면 연 최대 170만 원 환급",
-            "집주인 눈치 안 보고 홈택스에서 월세 현금영수증 3분 만에 신청하는 법",
-            "월세 세액공제 vs 신용카드(현금영수증) 소득공제, 내 연봉엔 뭐가 더 클까?",
-            "고시원·주거용 오피스텔도 월세 세액공제 될까? 전입신고와 계약서 기준",
-            "이사 나와서 뒤늦게 알게 된 지난 5년 치 월세 경정청구로 돌려받는 방법",
+            "의료비 세액공제에서 실손보험 수령액 안 빼면 붙는 가산세와 홈택스 자동 조회법",
+            "작년 병원비를 올해 실손보험으로 돌려받았을 때, 연말정산 수정신고는 언제 해야 할까?",
+            "총급여 3% 미달로 공제 0원인 사람과 맞벌이 의료비 몰아주기 최적 기준",
+            "소득 있는 부모님·배우자 병원비도 내가 결제했다면 공제되는 예외 규정 3가지",
+            "시력교정 안경(50만 원)·산후조리원·난임시술·임플란트 영수증 누락 챙기기",
         ],
-        "commaTags": "월세세액공제, 월세현금영수증, 홈택스주택임차료, 무주택세대주공제, 월세경정청구, 연말정산월세",
-        "metaDesc": "총급여 8,000만 원·연 1,000만 원 한도 월세 세액공제 요건과 집주인 동의 없이 신청하는 홈택스 현금영수증 절차를 정리했습니다.",
-        "adTriggers": ["월세 세액공제", "주택임차료 현금영수증", "전월세 보증금", "연말정산 환급"],
+        "commaTags": "의료비세액공제실손차감, 실손보험수령액누락가산세, 총급여3퍼센트의료비, 맞벌이의료비몰아주기, 연말정산수정신고, 안경구입비공제",
+        "metaDesc": "의료비 세액공제 시 실손보험금 차감 누락으로 인한 부당공제 가산세 방지법과 연도 불일치 수령 처리, 맞벌이 몰아주기 계산 기준을 정리했습니다.",
+        "adTriggers": ["의료비 실손 차감", "연말정산 가산세", "맞벌이 의료비", "안경비 세액공제"],
+        "activeMonths": [11, 12, 1, 2, 5],
+        "peakMonths": [12, 1],
+        "evergreen": True,
+        "suggestSeeds": ["의료비 세액공제 실손보험", "실손보험 수령액 차감"],
+    },
+    {
+        "rank": 5,
+        "keyword": "미국주식양도소득세250만원손익통산연말매도마감일",
+        "readableKeyword": "미국주식 양도세 250만 원 손익통산 연말 매도 마감일(T+1)",
+        "slug": "us-stock-tax-250m-loss-harvest-deadline",
+        "category": "📑 세무·절세",
+        "cpcUsd": "$2.20",
+        "cpcTier": "초고단가 S급",
+        "ctrScore": 98,
+        "searchVol": "9,500",
+        "badge": "12/31 결제 마감 · 미국 T+1일 결제 적용",
+        "targetAudience": "해외주식 수익 250만 원 초과 투자자",
+        "searchIntent": "계산·절세전략",
+        "longtailAngle": "한국 시간 기준 12월 마지막 매도 체결 시한과 손실 종목 매도-재매수 22% 절세액 계산",
+        "hook": "미국주식 T+1일 결제 주기 적용 시 12월 31일 안에 체결되어야 하는 정확한 매도 마감일과 250만 원 기본공제·손실 상계 22% 절세 금액 계산",
+        "heroPhotoKey": "ts_us_stock_capital_gain_tax",
+        "titles": [
+            "미국주식 양도세 250만 원 공제 맞추는 12월 마지막 매도일(한국시간·T+1 결제)",
+            "수익 1,000만 원 + 손실 종목 -400만 원 손익통산하면 5월 세금 얼마 줄어들까?",
+            "양도세 아끼려다 배보다 배꼽? 손절 후 재매수 시 환전·거래수수료 손익분기 계산",
+            "증권사 두 곳에 계좌 나눠 쓸 때 양도소득세 250만 원 공제 한 번만 받는 주의사항",
+            "연간 250만 원 미만 수익인데도 5월 홈택스 양도세 확정신고를 해야 유리한 경우",
+        ],
+        "commaTags": "미국주식양도세마감일, 해외주식250만원공제, 미국주식손익통산, 해외주식T1결제, 양도세22퍼센트절세, 해외주식5월신고",
+        "metaDesc": "미국주식 T+1 결제일 기준 12월 연내 결제 마감 시한과 손익통산 매도·재매수 절세 금액(22%) 및 수수료 손익분기 계산을 구체적 금액 예시로 정리했습니다.",
+        "adTriggers": ["해외주식 양도세 계산", "미국주식 손익통산", "증권사 수수료 비교", "해외주식 절세"],
+        "activeMonths": "all",
+        "peakMonths": [5, 11, 12],
+        "expiryMonthDay": (12, 31),
+        "evergreen": True,
+        "suggestSeeds": ["미국주식 양도세 250만원", "해외주식 연말 매도일"],
+    },
+    {
+        "rank": 6,
+        "keyword": "중도퇴사자이직자연말정산원천징수영수증합산안하면불이익",
+        "readableKeyword": "중도퇴사자·이직자 연말정산 원천징수영수증 합산 안 하면 생기는 불이익",
+        "slug": "midyear-resign-jobchange-yearend-tax-penalty",
+        "category": "📑 세무·절세",
+        "cpcUsd": "$1.95",
+        "cpcTier": "고단가 A+급",
+        "ctrScore": 97,
+        "searchVol": "7,900",
+        "badge": "퇴사 후 미취업 vs 이직 합산 누락 주의",
+        "targetAudience": "연도 중 이직·퇴사한 직장인",
+        "searchIntent": "상황별 대처",
+        "longtailAngle": "전 직장 원천징수영수증 제출 거부/누락 시 이중 기본공제 가산세와 5월 종합소득세 대처",
+        "hook": "올해 퇴사 후 쉬고 있거나 다른 회사로 옮긴 직장인이 전 직장 근로소득원천징수영수증을 합산하지 않아 세금 추징·무신고 가산세를 맞는 유형과 해결법",
+        "heroPhotoKey": "ts_yearend_income_calc_2",
+        "titles": [
+            "올해 이직했는데 전 직장 원천징수영수증 안 내면 어떻게 될까? 5월 가산세 주의",
+            "중도퇴사 후 재취업 안 한 백수 상태라면 연말정산 환급금은 언제 어떻게 받을까?",
+            "이직한 새 회사에 전 직장 연봉·퇴사 사유 알리기 싫을 때 5월 종소세 합산 신고 요령",
+            "전 직장이 폐업하거나 연락 두절일 때 홈택스에서 원천징수영수증 직접 뽑는 순서",
+            "퇴사 기간 중 낸 월세·보험료·카드값은 연말정산 공제에서 왜 빠질까? 근로기간 제한 기준",
+        ],
+        "commaTags": "중도퇴사자연말정산, 이직자원천징수영수증, 전직장합산신고, 5월종합소득세이직, 퇴사기간카드공제, 근로소득원천징수영수증조회",
+        "metaDesc": "중도퇴사자·이직자가 전 직장 원천징수영수증 합산을 누락했을 때 발생하는 기본공제 중복 추징 문제와 5월 홈택스 합산·미취업자 환급 방법을 정리했습니다.",
+        "adTriggers": ["이직자 연말정산", "중도퇴사자 세금환급", "원천징수영수증 발급", "5월 합산신고"],
         "activeMonths": "all",
         "peakMonths": [12, 1, 2, 5],
         "evergreen": True,
-        "intentType": "자격·신청형",
-        "suggestSeeds": ["월세 세액공제", "연말정산 월세"],
+        "suggestSeeds": ["중도퇴사자 연말정산", "이직자 원천징수영수증"],
     },
     {
-        "keyword": "건강보험피부양자자격조건탈락",
-        "readableKeyword": "건강보험 피부양자 자격 조건과 탈락 예방",
-        "slug": "nhis-dependent-qualification-income-limit",
-        "category": "🛡️ 보험·환급",
-        "cpcUsd": "$1.80",
-        "cpcTier": "고단가 A+급",
-        "ctrScore": 96,
-        "searchVol": "134,000",
-        "badge": "연소득 2천만·재산과표 5.4억 · 사업자 주의",
-        "hook": "직장인 부모님·배우자 피부양자 등록 시 연 소득 2,000만 원·금융소득 1,000만 원(원)·사업자등록 기준과 지역가입자 전환 예방법",
-        "heroPhotoKey": "ts_silson_4th_gen_medical",
-        "titles": [
-            "건강보험 피부양자 자격 조건, 연소득 2,000만 원 넘으면 언제 탈락할까?",
-            "금융소득 1,000만 원과 사업소득 1원만 있어도 피부양자 박탈되는 이유",
-            "부모님 집(재산세 과세표준 5.4억~9억) 때문에 피부양자에서 떨어지는 기준",
-            "해외주식 양도차익·퇴직소득·국민연금 중 건보료 피부양자에 들어가는 소득 구분",
-            "피부양자 자격 상실 통지서 받았을 때 이의신청·임의계속가입으로 건보료 줄이기",
-        ],
-        "commaTags": "건강보험피부양자, 피부양자자격조건, 피부양자탈락기준, 지역가입자전환, 금융소득건보료, 임의계속가입",
-        "metaDesc": "건강보험 피부양자 소득 2,000만 원·재산과표 5.4억 원 기준과 사업소득·이자배당 때문에 탈락하기 쉬운 예외 기준을 정리했습니다.",
-        "adTriggers": ["건강보험료 계산", "임의계속가입", "피부양자 등록", "노후 의료비"],
-        "activeMonths": "all",
-        "peakMonths": [5, 11],
-        "evergreen": True,
-        "intentType": "자격·문제해결형",
-        "suggestSeeds": ["건강보험 피부양자"],
-    },
-    {
-        "keyword": "국민연금추납예상수령액조기수령",
-        "readableKeyword": "국민연금 추납과 조기수령·연기수령 손익",
-        "slug": "national-pension-additional-payment-vs-early",
-        "category": "🏦 대출·금융",
-        "cpcUsd": "$1.90",
-        "cpcTier": "고단가 A+급",
-        "ctrScore": 95,
-        "searchVol": "104,000",
-        "badge": "연 6% 감액 vs 연 7.2% 증액 · 건보료 주의",
-        "hook": "국민연금 내 곁에 국민연금 예상수령액 조회부터 경력단절 기간 추후납부 이득 구간, 조기수령 vs 정상·연기수령 손익분기 나이 계산",
-        "heroPhotoKey": "ts_retirement_pension_irp",
-        "titles": [
-            "국민연금 추납(추후납부), 지금 목돈 내고 나중에 두 배로 받는 손익 계산",
-            "국민연금 조기수령(연 6% 감액) vs 연기수령(연 7.2% 증액) 몇 살부터 유리할까?",
-            "내 곁에 국민연금 앱으로 1분 만에 예상수령액·납부 기간 조회하는 순서",
-            "국민연금 많이 받으면 건강보험 피부양자 탈락할 수 있을까? 수령액 기준 확인",
-            "소득 활동 있으면 연금이 깎이는 재직자 노령연금 감액 구간 미리 체크하기",
-        ],
-        "commaTags": "국민연금추납, 국민연금예상수령액, 국민연금조기수령, 국민연금연기수령, 내곁에국민연금, 노령연금",
-        "metaDesc": "국민연금 예상수령액 조회 방법과 추후납부·조기수령(연 6% 감액)·연기수령(연 7.2% 증액) 중 내 상황에 유리한 선택 기준을 정리했습니다.",
-        "adTriggers": ["국민연금 수령액 계산", "은퇴 노후연금", "주택연금 비교", "퇴직연금 IRP"],
-        "activeMonths": "all",
-        "peakMonths": [3, 6, 9],
-        "evergreen": True,
-        "intentType": "계산·비교형",
-        "suggestSeeds": ["국민연금 추납", "국민연금 조기수령"],
-    },
-    {
-        "keyword": "청년도약계좌기여금중도해지조건",
-        "readableKeyword": "청년도약계좌 정부기여금과 특별중도해지",
-        "slug": "youth-leap-account-government-grant-cancel",
-        "category": "🏦 대출·금융",
-        "cpcUsd": "$1.80",
-        "cpcTier": "고단가 A+급",
-        "ctrScore": 94,
-        "searchVol": "96,400",
-        "badge": "3년 유지 비과세 · 특별중도해지 사유",
-        "hook": "만 19~34세 청년도약계좌 소득별 정부기여금 매칭 비율, 3년 이상 유지 시 비과세 혜택, 결혼·생애최초 주택구입 특별중도해지 기준",
-        "heroPhotoKey": "ts_refinance_mortgage_home",
-        "titles": [
-            "청년도약계좌 3년만 채워도 비과세·기여금 60% 인정! 중도해지 전 볼 기준",
-            "결혼·출산·첫 집 살 때 손해 없이 깨는 청년도약계좌 특별중도해지 서류",
-            "청년도약계좌 급한 돈 필요할 때 해지 대신 적금담보대출·일부인출 활용법",
-            "개인소득별 정부기여금 월 최대 매칭액과 5년 만기 수령액 비교",
-            "청년도약계좌 가구원 소득 기준(중위소득 250%) 심사에서 탈락하는 흔한 이유",
-        ],
-        "commaTags": "청년도약계좌, 청년도약계좌중도해지, 특별중도해지, 청년도약계좌기여금, 청년자산형성, 비과세적금",
-        "metaDesc": "청년도약계좌 정부기여금 매칭 한도와 3년 이상 유지 비과세 규정, 손해 없이 해지하는 특별중도해지 사유 및 부분인출 기준을 정리했습니다.",
-        "adTriggers": ["청년 비과세 적금", "예금자보호 고금리", "생애최초 주택대출", "ISA 계좌 비교"],
-        "activeMonths": "all",
-        "peakMonths": [1, 7],
-        "evergreen": True,
-        "intentType": "자격·문제해결형",
-        "suggestSeeds": ["청년도약계좌"],
-    },
-    {
-        "keyword": "신용카드소득공제황금비율체크카드",
-        "readableKeyword": "신용카드·체크카드 소득공제 황금비율",
-        "slug": "credit-debit-card-tax-deduction-ratio",
+        "rank": 7,
+        "keyword": "고향사랑기부제10만원초과기부시연봉별환급손익계산",
+        "readableKeyword": "고향사랑기부제 10만 원 vs 20만 원 연봉별 실제 손익 계산",
+        "slug": "hometown-donation-100k-200k-salary-calc",
         "category": "📑 세무·절세",
-        "cpcUsd": "$1.75",
-        "cpcTier": "고단가 A+급",
-        "ctrScore": 96,
-        "searchVol": "112,000",
-        "badge": "총급여 25% 문턱 · 15% vs 30% 전략",
-        "hook": "총급여 25% 초과분부터 적용되는 카드 공제 구조와 신용(15%)·체크/현금영수증(30%)·대중교통/전통시장 추가 공제 활용법",
-        "heroPhotoKey": "ts_yearend_income_calc_2",
-        "titles": [
-            "신용카드 vs 체크카드 소득공제 황금비율, 연봉의 25%가 중요한 진짜 이유",
-            "12월에 체크카드만 쓴다고 무조건 세금이 줄어들까? 공제 한도 초과 점검법",
-            "대중교통·전통시장·도서공연비·체육시설 카드 결제 추가 한도 챙기는 기준",
-            "의료비나 학원비를 카드로 결제하면 카드 공제와 중복으로 받을 수 있을까?",
-            "맞벌이 부부 카드 사용액, 연봉 높은 쪽 vs 낮은 쪽 어디서 쓰는 게 유리할까?",
-        ],
-        "commaTags": "신용카드소득공제, 체크카드소득공제, 연봉25퍼센트기준, 연말정산카드황금비율, 현금영수증공제, 맞벌이카드전략",
-        "metaDesc": "연봉 25% 문턱 기준에 따른 신용카드(15%)와 체크카드·현금영수증(30%) 소득공제 배분 공식 및 맞벌이 유리 전략을 정리했습니다.",
-        "adTriggers": ["신용카드 추천", "체크카드 캐시백", "연말정산 소득공제", "절세 카드"],
-        "activeMonths": [10, 11, 12, 1, 2],
-        "peakMonths": [11, 12, 1],
-        "evergreen": True,
-        "intentType": "계산·비교형",
-        "suggestSeeds": ["신용카드 소득공제", "체크카드 연말정산"],
-    },
-    {
-        "keyword": "의료비세액공제실손보험차감기준",
-        "readableKeyword": "의료비 세액공제와 실손보험 수령액 차감",
-        "slug": "medical-expense-tax-credit-silson-deduct",
-        "category": "📑 세무·절세",
-        "cpcUsd": "$1.85",
-        "cpcTier": "고단가 A+급",
-        "ctrScore": 95,
-        "searchVol": "94,000",
-        "badge": "총급여 3% 초과 · 실손 수령분 제외 필수",
-        "hook": "총급여 3% 초과 의료비 15% 공제 계산법과 실손보험금 수령액 반드시 빼야 가산세를 피하는 기준, 맞벌이 몰아주기 팁",
-        "heroPhotoKey": "ts_silson_4th_gen_medical",
-        "titles": [
-            "의료비 세액공제 받을 때 실손보험 받은 돈 안 빼면 가산세 나오는 이유",
-            "연봉의 3% 넘어야 시작되는 의료비 세액공제, 맞벌이는 누구에게 몰아줄까?",
-            "시력교정 안경·콘택트렌즈(50만 원)·산후조리원·치과 임플란트 공제 가능 범위",
-            "연말정산 때 작년에 받은 실손보험금 조회하고 자동으로 제외하는 순서",
-            "소득 있는 부모님이나 성인 자녀 병원비도 내가 냈으면 공제될까? 예외 확인",
-        ],
-        "commaTags": "의료비세액공제, 실손보험금차감, 연말정산의료비, 총급여3퍼센트, 안경구입비공제, 산후조리원세액공제",
-        "metaDesc": "총급여 3% 초과분 15% 의료비 세액공제 계산 시 실손의료보험 수령액 차감 의무와 안경·치과·산후조리원 공제 범위를 정리했습니다.",
-        "adTriggers": ["실손보험 청구", "치과 보철 비용", "연말정산 환급", "의료비 공제"],
-        "activeMonths": [11, 12, 1, 2],
-        "peakMonths": [12, 1],
-        "evergreen": True,
-        "intentType": "계산·문제해결형",
-        "suggestSeeds": ["의료비 세액공제"],
-    },
-    {
-        "keyword": "운전자보험변호사선임비용비교",
-        "readableKeyword": "운전자보험 변호사선임비용·특약 비교",
-        "slug": "driver-insurance-lawyer-fee-coverage-compare",
-        "category": "🛡️ 보험·환급",
-        "cpcUsd": "$2.25",
-        "cpcTier": "초고단가 S급",
-        "ctrScore": 94,
-        "searchVol": "82,500",
-        "badge": "자동차보험 vs 별도 · 경찰조사 단계 보장",
-        "hook": "자동차보험과 역할이 다른 형사책임(교통사고처리지원금·변호사선임비용·벌금) 특약 적정 한도와 중복가입 주의사항",
-        "heroPhotoKey": "ts_auto_insurance_direct",
-        "titles": [
-            "운전자보험 꼭 따로 들어야 할까? 자동차보험 법률비용 특약과 실제 차이 비교",
-            "운전자보험 변호사선임비용 특약 볼 때 '경찰조사 단계' 포함 여부가 중요한 이유",
-            "월 1만 원대 vs 3만 원대 운전자보험, 적립보험료·불필요한 상해 특약 빼는 법",
-            "교통사고처리지원금(형사합의금)과 벌금 한도, 너무 오래된 구증권 점검 기준",
-            "부부 운전이나 영업용 차량일 때 운전자보험 중복 가입 주의사항 3가지",
-        ],
-        "commaTags": "운전자보험, 변호사선임비용, 교통사고처리지원금, 자동차보험특약차이, 형사합의금특약, 운전자보험비교",
-        "metaDesc": "자동차보험과 다른 운전자보험 형사책임(변호사선임비용·형사합의금·벌금) 핵심 3대 특약과 불필요한 보험료를 줄이는 비교 기준을 정리했습니다.",
-        "adTriggers": ["운전자보험 비교", "다이렉트 운전자보험", "자동차보험 특약", "교통사고 합의금"],
-        "activeMonths": "all",
-        "peakMonths": [3, 4, 9, 10],
-        "evergreen": True,
-        "intentType": "비교형",
-        "suggestSeeds": ["운전자보험"],
-    },
-    {
-        "keyword": "실업급여구직급여신청조건모의계산",
-        "readableKeyword": "실업급여(구직급여) 신청 조건과 모의계산",
-        "slug": "unemployment-benefit-eligibility-calculator",
-        "category": "📱 통신·생활비",
-        "cpcUsd": "$1.65",
-        "cpcTier": "고단가 A급",
-        "ctrScore": 95,
-        "searchVol": "168,000",
-        "badge": "피보험단위기간 180일 · 상하한액 확인",
-        "hook": "퇴직 전 18개월 내 피보험단위기간 180일 계산 착오(주휴일 포함 7~8개월)와 자발적 퇴사 예외 사유, 고용24 신청 순서",
-        "heroPhotoKey": "ts_tax_refund_hometax",
-        "titles": [
-            "실업급여 180일은 6개월 근무가 아닙니다! 피보험단위기간 계산할 때 흔한 착오",
-            "자발적 퇴사(이직)여도 실업급여(구직급여) 인정되는 예외 사유 5가지",
-            "내 월급과 근속기간으로 계산하는 실업급여 1일 상한액·하한액 및 지급 일수",
-            "퇴사 후 고용24 수급자격 신청부터 1차 실업인정 교육까지 4단계 순서",
-            "실업급여 받는 중 단기 알바·소득 발생 시 미신고 불이익 막는 기준",
-        ],
-        "commaTags": "실업급여조건, 구직급여모의계산, 피보험단위기간180일, 자발적퇴사실업급여, 고용24신청, 실업인정",
-        "metaDesc": "실업급여 피보험단위기간 180일 정확한 계산법과 자발적 퇴사 인정 예외 사유, 1일 수급액 및 고용24 온라인 신청 순서를 정리했습니다.",
-        "adTriggers": ["실업급여 계산기", "내일배움카드 국비지원", "퇴직금 세금", "고용24 구직등록"],
-        "activeMonths": "all",
-        "peakMonths": [2, 3, 7],
-        "evergreen": True,
-        "intentType": "자격·계산형",
-        "suggestSeeds": ["실업급여 신청"],
-    },
-    {
-        "keyword": "국가건강검진연말마감짝수년생조회",
-        "readableKeyword": "국가건강검진 연말 마감 짝수년생 조회",
-        "slug": "national-health-checkup-yearend-lookup",
-        "category": "🛡️ 보험·환급",
         "cpcUsd": "$1.60",
         "cpcTier": "고단가 A급",
-        "ctrScore": 94,
-        "searchVol": "116,000",
-        "badge": "12월 31일 마감 · 내년 이월신청 가능",
-        "hook": "짝수년도·홀수년도 출생 대상자 공단 조회 방법과 12월 예약이 다 찼을 때 다음 해로 이월 연장 신청하는 공식 절차",
-        "heroPhotoKey": "ts_silson_4th_gen_medical",
+        "ctrScore": 96,
+        "searchVol": "6,400",
+        "badge": "12/31 마감 · 결정세액 0원 시 0원 환급 주의",
+        "targetAudience": "연말 세액공제 찾는 직장인(결정세액 확인)",
+        "searchIntent": "계산·환급",
+        "longtailAngle": "10만 원(100%) vs 20만 원(44% 적용 구간) 실제 순수 이득 및 결정세액 부족자 주의 기준",
+        "hook": "연말정산 마감 전 고향사랑기부제 10만 원(100% 공제+3만 답례품)과 10만 초과~20만 원(44% 공제) 구간별 실제 환급 손익 및 결정세액 0원자 불리 조건",
+        "heroPhotoKey": "ts_yearend_parent_consent_3",
         "titles": [
-            "국가건강검진 12월 말까지 못 받으면 과태료 나올까? 직장인·지역가입자 차이",
-            "올해 국가건강검진 대상자 조회와 내 근처 검진 지정병원 1분 만에 찾기",
-            "12월 병원 예약이 꽉 찼을 때 건강보험공단 전산에서 내년도 이월 신청하는 법",
-            "무료 기본검진 항목 외에 나잇대별(20·30·40·50대) 추가되는 암·만성질환 항목",
-            "비수면 vs 수면 내시경 선택할 때 본인부담 비용과 실손보험 청구 여부",
+            "고향사랑기부제 10만 원 vs 20만 원, 실제 내 통장 순이익 얼마 차이 날까?",
+            "고향사랑기부금 냈는데 환급금 0원인 사람 특징! 결정세액 10만 원 미만 확인법",
+            "주민등록상 거주지에는 기부 금지! 직장·고향 헷갈려 취소되는 실수 피하기",
+            "12월 31일 몇 시까지 결제해야 올해분 인정될까? 포인트·답례품 유효기간 기준",
+            "결정세액 이미 다 채운 신입사원·저연봉자가 고향사랑기부 대신 챙길 항목",
         ],
-        "commaTags": "국가건강검진대상자조회, 건강검진연말마감, 건강검진이월신청, 짝수년생건강검진, 공단건강검진예약",
-        "metaDesc": "국가건강검진 대상자 무료 조회 방법과 연말 예약 마감 시 다음 해로 연장하는 공단 이월 신청 절차를 정리했습니다.",
-        "adTriggers": ["건강검진 병원 예약", "종합건강검진 비용", "실손보험 보장", "건보공단 조회"],
-        "activeMonths": [10, 11, 12],
+        "commaTags": "고향사랑기부제20만원, 고향사랑기부제44퍼센트, 결정세액부족주의, 10만원세액공제, 고향사랑e음마감, 연말정산결정세액",
+        "metaDesc": "고향사랑기부제 10만 원 전액 공제와 20만 원(초과분 44% 특례) 구간의 실제 손익 계산 및 결정세액이 적어 오히려 손해 보는 경우를 수치로 정리했습니다.",
+        "adTriggers": ["고향사랑기부제 세액공제", "결정세액 조회", "연말정산 추가 환급", "고향사랑e음 신청"],
+        "activeMonths": [10, 11, 12, 1],
         "peakMonths": [11, 12],
         "expiryMonthDay": (12, 31),
-        "evergreen": False,
-        "intentType": "조회·신청형",
-        "suggestSeeds": ["건강검진 마감", "국가건강검진"],
+        "evergreen": True,
+        "suggestSeeds": ["고향사랑기부제 20만원", "고향사랑기부제 손익"],
     },
     {
-        "keyword": "문화누리카드잔액조회연말소멸",
-        "readableKeyword": "문화누리카드 잔액 조회와 연말 소멸 전 사용처",
-        "slug": "munhwanuri-card-balance-year-end-use",
-        "category": "📱 통신·생활비",
-        "cpcUsd": "$1.40",
-        "cpcTier": "고단가 A급",
-        "ctrScore": 93,
-        "searchVol": "98,000",
-        "badge": "12월 31일 전액 소멸 · 온라인·교통 사용",
-        "hook": "12월 31일 밤 12시가 지나면 남은 지원금이 자동 소멸되는 문화누리카드 잔액 조회와 영화·도서·교통·온라인 실속 사용처",
-        "heroPhotoKey": "ts_mvno_usim_smartphone",
+        "rank": 8,
+        "keyword": "중개형ISA3년만기연금저축전환300만원추가세액공제조건",
+        "readableKeyword": "중개형 ISA 3년 만기 연금저축 전환(300만 원 추가 세액공제)",
+        "slug": "isa-3year-maturity-pension-transfer-300m",
+        "category": "📑 세무·절세",
+        "cpcUsd": "$2.10",
+        "cpcTier": "초고단가 S급",
+        "ctrScore": 97,
+        "searchVol": "7,100",
+        "badge": "만기 60일 이내 · 기존 900만 한도 + 300만 추가",
+        "targetAudience": "ISA 3년 만기 도래자·연금 추가 공제 희망자",
+        "searchIntent": "계산·절세전략",
+        "longtailAngle": "만기 해지일로부터 60일 시한과 전환액 10%(최대 300만) 추가 16.5% 환급 vs 손실 종목 처리",
+        "hook": "중개형 ISA 의무가입 3년 만기 후 60일 이내 연금저축·IRP로 이체 시 전환금의 10%(최대 300만 원) 추가 세액공제로 49.5만 원 더 돌려받는 조건",
+        "heroPhotoKey": "dividend_stock_calendar_kr",
         "titles": [
-            "문화누리카드 잔액 12월 31일 지나면 0원! 남은 금액 알차게 쓰는 온라인 사용처",
-            "문화누리카드 잔액조회 1분 방법과 본인 부담금 1원 이상 충전 합산 결제 팁",
-            "KTX·고속버스·시외버스·도서·OTT까지 몰라서 못 쓰는 문화누리카드 가맹점",
-            "가족 여러 장의 문화누리카드 잔액을 한 장에 합산해 큰 결제 한 번에 하기",
-            "문화누리카드 내년 자동 재충전 대상자 조건과 탈락했을 때 재신청 기준",
+            "ISA 3년 만기 후 60일 내 연금저축 전환하면 최대 49.5만 원 더 환급받는 계산법",
+            "ISA 만기 해지 vs 연장(풍차돌리기), 연금 900만 원 이미 채운 사람에게 유리한 선택",
+            "ISA 전환 시 주의할 점: 원금 2,000만 원 vs 3,000만 원 중 얼마를 옮겨야 딱 맞을까?",
+            "ISA 계좌 안에 손실 난 ETF·배당주가 섞여 있을 때 만기 정산 손익통산 체크포인트",
+            "만기 해지 60일 넘기면 추가 공제 0원! 증권사 앱에서 비대면 전환 신청하는 순서",
         ],
-        "commaTags": "문화누리카드잔액조회, 문화누리카드사용처, 문화누리카드소멸, 문화누리카드합산, 자동재충전",
-        "metaDesc": "12월 31일 자동 소멸 전 확인해야 할 문화누리카드 잔액 조회와 온라인·교통·도서 알뜰 사용처 및 가족 합산 결제 방법을 정리했습니다.",
-        "adTriggers": ["문화누리카드 가맹점", "정부 바우처 지원금", "통신 생활비 절약"],
-        "activeMonths": [10, 11, 12],
-        "peakMonths": [11, 12],
+        "commaTags": "ISA만기연금전환, ISA300만원추가세액공제, ISA3년만기60일, ISA연금저축이체, 49만5천원환급, 중개형ISA풍차돌리기",
+        "metaDesc": "중개형 ISA 3년 만기 해지 후 60일 이내 연금계좌 전환 시 추가 세액공제(전환액 10%, 최대 300만 원) 계산과 만기 연장 vs 전환 유불리를 정리했습니다.",
+        "adTriggers": ["ISA 만기 전환", "연금저축 300만 추가공제", "중개형 ISA 비과세", "연금계좌 이체"],
+        "activeMonths": "all",
+        "peakMonths": [11, 12, 1, 3],
         "expiryMonthDay": (12, 31),
-        "evergreen": False,
-        "intentType": "조회·문제해결형",
-        "suggestSeeds": ["문화누리카드"],
+        "evergreen": True,
+        "suggestSeeds": ["ISA 연금저축 전환 300만원", "ISA 3년 만기"],
     },
     {
-        "keyword": "종합소득세정기신고5월환급방법",
-        "readableKeyword": "5월 종합소득세 정기신고와 프리랜서 환급",
-        "slug": "comprehensive-income-tax-may-refund",
+        "rank": 9,
+        "keyword": "노란우산공제폐업외중도해지기타소득세165%손해계산",
+        "readableKeyword": "노란우산공제 폐업 외 중도해지 기타소득세 16.5% 손해 계산",
+        "slug": "yellow-umbrella-early-cancel-165-tax-calc",
         "category": "📑 세무·절세",
         "cpcUsd": "$2.15",
         "cpcTier": "초고단가 S급",
-        "ctrScore": 96,
-        "searchVol": "172,000",
-        "badge": "5월 정기신고 시즌 · 모두채움 환급",
-        "hook": "프리랜서 3.3% 원천징수 환급 대상자가 홈택스 모두채움 신고서로 수수료 없이 단순경비율 정산·환급받는 순서",
-        "heroPhotoKey": "ts_tax_refund_hometax",
+        "ctrScore": 95,
+        "searchVol": "4,300",
+        "badge": "일반해지 시 16.5% 원천징수 · 공제대출 대안",
+        "targetAudience": "소상공인·자영업자·프리랜서 사업자",
+        "searchIntent": "중도해지·손해방지",
+        "longtailAngle": "소득공제율 15~24% 구간별 해지 손익 비교 및 폐업·사망 외 해지 시 세금 폭탄 피하기",
+        "hook": "노란우산공제를 폐업·노령 사유가 아닌 일반 임의해지로 깰 때 기존 소득공제분 전체에 붙는 기타소득세 16.5%와 해지 대신 무이자·저리 공제대출 활용 기준",
+        "heroPhotoKey": "yellow_umbrella_tax",
         "titles": [
-            "5월 종합소득세 정기신고 모두채움 안내문 받았을 때 1분 만에 환급받는 법",
-            "3.3% 프리랜서·투잡 직장인 종합소득세 단순경비율 vs 기준경비율 차이 비교",
-            "종합소득세 신고 안 하면 가산세(무신고 20%) 폭탄 피하는 기한 내 절차",
+            "노란우산공제 폐업 아닌데 중도해지하면 원금까지 세금 16.5% 떼이는 이유 계산",
+            "과세표준 1,400만~8,800만 원 자영업자별 노란우산 소득공제 vs 해지세금 손익표",
+            "급전 필요할 때 노란우산공제 깨지 말고 해약환급금 내 공제대출로 버티는 게 이득인 경우",
+            "과거에 소득공제 안 받고 납입한 금액이 있다면 해지할 때 세금 면제받는 절차",
+            "간이과세자·프리랜서(3.3%)가 노란우산공제 가입 전 꼭 확인할 실효세율 기준",
         ],
-        "commaTags": "종합소득세정기신고, 5월종소세환급, 모두채움신고서, 프리랜서3.3환급, 단순경비율",
-        "metaDesc": "매년 5월 종합소득세 정기신고 기간에 확인해야 할 모두채움 환급 절차와 단순경비율 적용 기준을 정리했습니다.",
-        "adTriggers": ["종합소득세 신고 대행", "프리랜서 환급 조회", "세무 기장 비교"],
+        "commaTags": "노란우산공제중도해지, 노란우산기타소득세16.5, 소기업소상공인해지세금, 노란우산공제대출, 사업자소득공제손익, 폐업외해지불이익",
+        "metaDesc": "노란우산공제 임의해지 시 부과되는 기타소득세 16.5% 실제 손익 계산과 해지 대신 활용하는 계약대출·공제사유 인정 조건을 정리했습니다.",
+        "adTriggers": ["노란우산공제 해지 세금", "개인사업자 소득공제", "노란우산 약관대출", "소상공인 절세"],
+        "activeMonths": "all",
+        "peakMonths": [12, 1, 5],
+        "evergreen": True,
+        "suggestSeeds": ["노란우산공제 중도해지", "노란우산 기타소득세"],
+    },
+    {
+        "rank": 10,
+        "keyword": "프리랜서종합소득세5월단순경비율기준경비율세금차이",
+        "readableKeyword": "프리랜서 5월 종합소득세 단순경비율 vs 기준경비율 세금 차이",
+        "slug": "freelancer-may-income-tax-expense-rate-diff",
+        "category": "📑 세무·절세",
+        "cpcUsd": "$2.20",
+        "cpcTier": "초고단가 S급",
+        "ctrScore": 96,
+        "searchVol": "8,100",
+        "badge": "5월 종소세 시즌 · 직전년 수입 2,400~3,600만 기준",
+        "targetAudience": "3.3% 프리랜서·유튜버·투잡 사업자",
+        "searchIntent": "비교·손익분기",
+        "longtailAngle": "신규/직전년 수입 기준선 초과로 기준경비율 전환 시 세부담 급증 계산과 간편장부 전환점",
+        "hook": "5월 종합소득세 신고 시 직전 연도 수입 2,400만 원(또는 당해 7,500만 원) 기준에 따라 단순경비율에서 기준경비율로 바뀔 때 세금 차이와 간편장부 선택 손익",
+        "heroPhotoKey": "ts_yearend_tax_family_2026",
+        "titles": [
+            "프리랜서 수입 2,400만·3,600만 원 넘으면 단순경비율에서 기준경비율로 바뀌는 세금 차이",
+            "모두채움 안내문대로만 신고했다가 오히려 손해 보는 경우 vs 간편장부 쓰면 환급받는 경우",
+            "원천징수 3.3% 떼인 프리랜서가 5월에 환급 대신 추가 납부(토해내는) 기준선 계산",
+            "직장인 투잡·배달 알바 소득 300만 원 이하 vs 초과 시 종합소득세 합산 기준",
+            "5월 종합소득세 무신고 가산세 20% 막고 수수료 없이 홈택스에서 직접 신고하는 순서",
+        ],
+        "commaTags": "프리랜서단순경비율기준경비율, 5월종합소득세차이, 3.3프리랜서환급계산, 모두채움간편장부, 투잡종합소득세합산",
+        "metaDesc": "5월 종합소득세 신고 시 단순경비율과 기준경비율 적용 수입 한도, 3.3% 원천징수 실제 환급·추납 금액 차이 및 간편장부 유리 구간을 정리했습니다.",
+        "adTriggers": ["프리랜서 종합소득세", "단순경비율 기준경비율", "3.3% 세금 환급", "간편장부 신고"],
         "activeMonths": [4, 5],
         "peakMonths": [5],
         "expiryMonthDay": (5, 31),
         "evergreen": False,
-        "intentType": "환급·신청형",
-        "suggestSeeds": ["종합소득세 신고", "종합소득세 환급"],
+        "suggestSeeds": ["프리랜서 단순경비율", "기준경비율 세금"],
+    },
+    # ---------- 🏦 대출·금융 (8) ----------
+    {
+        "rank": 11,
+        "keyword": "IRP중도해지기타소득세165%미공제납입금환급",
+        "readableKeyword": "IRP 중도해지 기타소득세 16.5%와 미공제 납입금 환급법",
+        "slug": "irp-early-cancel-165-tax-nondeducted-refund",
+        "category": "🏦 대출·금융",
+        "cpcUsd": "$2.45",
+        "cpcTier": "초고단가 S급",
+        "ctrScore": 98,
+        "searchVol": "7,800",
+        "badge": "세액공제 안 받은 금액 16.5% 비과세 환급",
+        "targetAudience": "급전 필요·IRP 해지 고민 가입자",
+        "searchIntent": "중도해지·손해방지",
+        "longtailAngle": "해지 시 원금·수익 전액에 16.5% 부과되는 함정과 미공제 원금 세금 돌려받는 방법",
+        "hook": "개인형 IRP 중도해지 시 세액공제 받은 납입액+운용수익에 붙는 16.5% 기타소득세 손실 계산과 공제 한도 초과·미공제분 과세제외확인서 제출 환급법",
+        "heroPhotoKey": "nps_retro_pay_pension_kr",
+        "titles": [
+            "IRP 중도해지하면 원금까지 16.5% 세금 떼인다? 공제 안 받은 돈 지키는 방법",
+            "연봉 5,500만 이하 16.5% 공제받았다 해지할 때와 초과자(13.2%) 손해액 실제 비교",
+            "퇴직금 들어있는 IRP 계좌 깨지 않고 부득이한 사유(무주택 전세·요양) 인출 쓰는 법",
+            "이미 해지했는데 미공제 납입금까지 16.5% 떼였다면 홈택스 과세제외확인서 신청",
+            "IRP 일부 인출 불가 vs 연금저축펀드 미공제금 무세금 인출 구조 차이 비교",
+        ],
+        "commaTags": "IRP중도해지세금, IRP기타소득세16.5, 미공제납입금확인서, 퇴직금IRP일부인출, 연금계좌해지불이익, IRP무주택전세인출",
+        "metaDesc": "IRP 계좌 중도해지 시 부과되는 16.5% 기타소득세의 실제 손실 계산과 세액공제 받지 않은 납입금 세금 면제(과세제외확인서) 절차, 부득이한 인출 조건을 정리했습니다.",
+        "adTriggers": ["IRP 중도해지 세금", "과세제외확인서 발급", "연금저축 일부인출", "퇴직금 IRP 운용"],
+        "activeMonths": "all",
+        "peakMonths": [11, 12, 1, 2],
+        "evergreen": True,
+        "suggestSeeds": ["IRP 중도해지 세금", "IRP 미공제 납입금"],
     },
     {
-        "keyword": "여름철에어컨전기요금누진세절약",
-        "readableKeyword": "여름철 에어컨 전기요금 누진세 할인·계산법",
-        "slug": "summer-aircon-electricity-progressive-rate-calc",
+        "rank": 12,
+        "keyword": "임금피크제직전DC형전환시점퇴직금손해계산기준",
+        "readableKeyword": "임금피크제 직전 DC형 전환 시점과 퇴직금 손해 계산 기준",
+        "slug": "wage-peak-dc-conversion-timing-calc",
+        "category": "🏦 대출·금융",
+        "cpcUsd": "$2.35",
+        "cpcTier": "초고단가 S급",
+        "ctrScore": 97,
+        "searchVol": "5,900",
+        "badge": "피크 진입 전 12월 전환 필수 · 억 단위 차이",
+        "targetAudience": "임금피크제 1~2년 앞둔 50대 직장인",
+        "searchIntent": "상황별 대처",
+        "longtailAngle": "DB형(퇴직 직전 3개월 평균임금×근속연수) 유지 시 급여 삭감에 따른 퇴직금 감소액 계산",
+        "hook": "임금피크제로 연봉이 10~30% 깎이기 시작하면 DB형 퇴직금이 통째로 줄어드는 구조 계산과 급여 삭감 전 DC형으로 전환해야 하는 정확한 시점 기준",
+        "heroPhotoKey": "housing_pension_home_kr",
+        "titles": [
+            "임금피크제 들어가는데 DB형 그대로 두면 퇴직금 수천만 원 줄어드는 계산 이유",
+            "임금피크제 직전 DC형 전환, 언제 신청해야 마지막 최고 급여 3개월 평균이 반영될까?",
+            "회사 규정에 임금피크 DC 전환 시 12개월이 아닌 1년 전 기준 적용되는 예외 체크법",
+            "근속 20년·연봉 8천만 원 기준, 임금피크 20% 삭감 시 DB 유지 vs DC 전환 수령액 표",
+            "DC형으로 옮긴 뒤 퇴직금 원금 까먹지 않는 만기매칭채권·TDF 안정 배분 기준",
+        ],
+        "commaTags": "임금피크제DC형전환, 임금피크제퇴직금손해, DB형DC형전환시점, 퇴직금3개월평균임금, 50대퇴직연금전략, 임금피크제퇴직연금",
+        "metaDesc": "임금피크제 적용 직전 DB형에서 DC형으로 전환하지 않았을 때 발생하는 퇴직금 손실 계산표와 전환 최적 시점, 전환 후 퇴직금 안전 운용 기준을 정리했습니다.",
+        "adTriggers": ["임금피크제 퇴직금 계산", "DC형 퇴직연금 전환", "50대 은퇴자산 관리", "IRP 퇴직소득세"],
+        "activeMonths": "all",
+        "peakMonths": [11, 12, 1, 3],
+        "evergreen": True,
+        "suggestSeeds": ["임금피크제 DC형 전환", "임금피크제 퇴직금"],
+    },
+    {
+        "rank": 13,
+        "keyword": "청년도약계좌특별중도해지사유vs일반해지비과세추징손익",
+        "readableKeyword": "청년도약계좌 특별중도해지 사유 vs 일반해지(3년 유지 비과세)",
+        "slug": "youth-leap-special-cancel-vs-general-loss",
+        "category": "🏦 대출·금융",
+        "cpcUsd": "$1.95",
+        "cpcTier": "고단가 A+급",
+        "ctrScore": 96,
+        "searchVol": "7,400",
+        "badge": "3년 채우면 비과세·기여금 60% · 3년 미만 주의",
+        "targetAudience": "결혼·이직·주택 매수 앞둔 청년도약 가입자",
+        "searchIntent": "중도해지·손해방지",
+        "longtailAngle": "가입 3년 전후 해지 시 정부기여금 환수·이자소득세 15.4% 추징액 비교와 특별중도해지 서류",
+        "hook": "청년도약계좌를 3년 미만 일반 해지할 때 돌려줘야 하는 정부기여금·15.4% 세금과 결혼·출산·생애최초 주택구입 특별중도해지 인정 서류·적금담보대출 대안 비교",
+        "heroPhotoKey": "parental_benefit_nursery_kr",
+        "titles": [
+            "청년도약계좌 3년 미만 vs 3년 이상 일반해지, 정부기여금·이자 얼마 차이 날까?",
+            "결혼·출산·생애최초 내 집 마련으로 손해 없이 깨는 특별중도해지 사유와 서류",
+            "이직이나 자발적 퇴사도 청년도약계좌 특별중도해지 대상이 될까? 인정 범위 확인",
+            "급전 500만~1,000만 원 필요할 때 해지 대신 적금담보대출·일부인출이 유리한 이유",
+            "가입 중간에 연봉 오르거나 가구 분리되면 월 정부기여금 액수는 어떻게 바뀔까?",
+        ],
+        "commaTags": "청년도약계좌특별중도해지, 청년도약계좌3년해지, 청년도약계좌추징, 적금담보대출비교, 생애최초중도해지, 비과세해지사유",
+        "metaDesc": "청년도약계좌 3년 미만·이상 해지 시 정부기여금과 비과세 유지 기준, 결혼·생애최초 등 특별중도해지 인정 사유와 적금담보대출 손익을 비교했습니다.",
+        "adTriggers": ["청년도약계좌 중도해지", "예금적금 담보대출", "청년 비과세 적금", "생애최초 주택자금"],
+        "activeMonths": "all",
+        "peakMonths": [1, 6, 7],
+        "evergreen": True,
+        "suggestSeeds": ["청년도약계좌 특별중도해지", "청년도약계좌 3년 해지"],
+    },
+    {
+        "rank": 14,
+        "keyword": "국민연금조기수령30%감액vs정상수령손익분기나이계산",
+        "readableKeyword": "국민연금 조기수령(30% 감액) vs 정상수령 손익분기 나이 계산",
+        "slug": "nps-early-pension-30pct-cut-breakeven-age",
+        "category": "🏦 대출·금융",
+        "cpcUsd": "$2.00",
+        "cpcTier": "초고단가 S급",
+        "ctrScore": 96,
+        "searchVol": "6,900",
+        "badge": "5년 당기면 30% 평생 감액 · 건보 피부양자 변수",
+        "targetAudience": "만 58~63세 조기노령연금 고민 은퇴자",
+        "searchIntent": "비교·손익분기",
+        "longtailAngle": "월 100만 원 기준 5년 조기(70만 원) vs 정상(100만 원) 누적액 역전 나이(약 76~77세)와 건보료 변수",
+        "hook": "국민연금을 1년 일찍 받을 때마다 6%(최대 5년 30%) 영구 감액될 때 정상수령과 누적 총액이 같아지는 손익분기 나이 및 건강보험 피부양자 기준 계산",
+        "heroPhotoKey": "nps_retro_pay_pension_kr",
+        "titles": [
+            "국민연금 5년 조기수령(30% 감액) vs 정상수령, 몇 살 넘게 살아야 본전 역전될까?",
+            "건보료 피부양자 유지 때문에 일부러 국민연금 조기수령하는 사람이 유리한 실제 기준",
+            "조기수령 신청 후 다시 일자리 구해 월 소득 생기면 연금 지급이 정지되는 금액선",
+            "내 곁에 국민연금 앱에서 조기·정상·연기(연 7.2% 증액) 수령액 1분 비교하기",
+            "국민연금 조기수령 후 취소(반납·가입 연장)가 가능한 예외 조건과 1회 제한 기준",
+        ],
+        "commaTags": "국민연금조기수령손익분기, 조기노령연금30감액, 국민연금정상수령나이, 국민연금피부양자탈락, 재직자연금정지, 국민연금연기수령",
+        "metaDesc": "국민연금 최대 5년 조기수령 시(30% 감액) 누적 수령액이 정상수령에 추월당하는 손익분기 나이 계산표와 건보료 피부양자·취업 정지 기준을 정리했습니다.",
+        "adTriggers": ["국민연금 조기수령 계산", "은퇴 노후연금 비교", "국민연금 피부양자", "연기수령 장단점"],
+        "activeMonths": "all",
+        "peakMonths": [3, 6, 9],
+        "evergreen": True,
+        "suggestSeeds": ["국민연금 조기수령 손익", "국민연금 30% 감액"],
+    },
+    {
+        "rank": 15,
+        "keyword": "전세보증보험HUG공시가126%초과거절시보증금반환대처",
+        "readableKeyword": "전세보증보험(HUG) 공시가 126% 초과 거절 시 대처·특약",
+        "slug": "hug-jeonse-126pct-rejection-protection-guide",
+        "category": "🏦 대출·금융",
+        "cpcUsd": "$2.55",
+        "cpcTier": "초고단가 S급",
+        "ctrScore": 98,
+        "searchVol": "7,300",
+        "badge": "빌라·신축 126% 부결 속출 · 감정평가 예외",
+        "targetAudience": "빌라·오피스텔·신축 전세 세입자",
+        "searchIntent": "예외·부결대처",
+        "longtailAngle": "공시가격 126% 계산에서 탈락할 때 HUG 이의신청·보증금 일부 월세 전환(반전세)·특약 보호법",
+        "hook": "전세보증보험 HUG 가입 심사에서 공시가격×126% 초과로 가입 거절(부결) 나왔을 때 감정평가 인정 예외, 보증금 조정(반전세 전환), 계약금 반환 특약 실전 대처",
+        "heroPhotoKey": "ts_jeonse_hug_guarantee",
+        "titles": [
+            "전세보증보험 공시가 126% 초과로 거절됐을 때, 계약 파기 없이 해결하는 현실 방법 3가지",
+            "빌라 전세 HUG 부결 막으려면? 공시가 부족할 때 감정평가 신청 예외 조건과 비용",
+            "기존 전세 재계약인데 집값 떨어져 126% 넘었을 때 보증금 감액·반전세 전환 계산",
+            "전세보증보험 가입 안 될 때 계약금 전액 돌려받는 임대차계약서 필수 특약 문구",
+            "HUG(126%) 거절됐다면 HF(한국주택금융공사)·SGI(서울보증) 조건으로 통과 가능할까?",
+        ],
+        "commaTags": "전세보증보험126초과거절, HUG가입부결대처, 공시가격126감정평가, 전세반전세전환계산, 전세보증보험특약문구, 전세갱신보증거절",
+        "metaDesc": "전세보증보험 공시가격 126% 기준 초과로 HUG 가입 거절이 날 때의 보증금 감액 계산, 감정평가 이의신청, 계약금 반환 특약 및 HF·SGI 대안 비교를 정리했습니다.",
+        "adTriggers": ["전세보증보험 126% 계산", "HUG 보증 거절 대처", "전세자금대출 연장", "전세사기 예방 특약"],
+        "activeMonths": "all",
+        "peakMonths": [2, 3, 8, 9, 12],
+        "evergreen": True,
+        "suggestSeeds": ["전세보증보험 126% 거절", "전세보증보험 공시가 126"],
+    },
+    {
+        "rank": 16,
+        "keyword": "계약갱신청구권전월세5%인상전환율계산과집주인실거주거절대응",
+        "readableKeyword": "계약갱신청구권 5% 인상·전환율 계산 & 집주인 실거주 거절 대응",
+        "slug": "lease-renewal-5pct-conversion-landlord-livein",
+        "category": "🏦 대출·금융",
+        "cpcUsd": "$1.80",
+        "cpcTier": "고단가 A+급",
+        "ctrScore": 96,
+        "searchVol": "6,600",
+        "badge": "만기 6~2개월 전 통보 · 실거주 위반 손해배상",
+        "targetAudience": "전월세 만기 6개월 앞둔 임차인",
+        "searchIntent": "계산·예외대처",
+        "longtailAngle": "전세→반전세 5% 상한 계산식과 집주인 실거주 이유로 쫓겨난 뒤 허위 입주 확인 시 배상청구",
+        "hook": "계약갱신청구권 행사 시 보증금을 월세로 바꿀 때 적용되는 5% 상한 + 법정 전월세전환율 계산법과 집주인 '실거주' 갱신 거절 시 세입자 확인·손해배상 청구 기준",
+        "heroPhotoKey": "monthly_rent_tax_credit_kr",
+        "titles": [
+            "전세 만기 때 보증금 5% 인상 대신 월세로 올릴 때 법정 전월세전환율 실제 계산표",
+            "집주인이 '직접 들어와 살겠다'며 갱신청구 거절했을 때, 나중에 허위 실거주 잡는 법",
+            "만기 6개월~2개월 전 문자·카톡으로 계약갱신청구권 보낼 때 꼭 넣어야 할 문장",
+            "갱신청구권 써서 2년 연장한 세입자가 중간에 이사 가고 싶을 때 3개월 해지 효력",
+            "임대인이 세입자에게 보증금 5% 인상 외에 장기수선충당금·관리비를 떠넘길 때 대처",
+        ],
+        "commaTags": "계약갱신청구권실거주거절, 전월세전환율5퍼센트계산, 갱신청구중도해지3개월, 허위실거주손해배상, 전세만기통보기간",
+        "metaDesc": "계약갱신청구권 보증금·월세 5% 상한 전환율 계산 예시와 임대인 실거주 거절 후 허위 입주 여부 확정일자 열람 및 손해배상 청구 절차를 정리했습니다.",
+        "adTriggers": ["전월세 전환율 계산기", "계약갱신청구권 거절", "임대차 분쟁조정", "전세대출 연장"],
+        "activeMonths": "all",
+        "peakMonths": [2, 3, 8, 9, 10],
+        "evergreen": True,
+        "suggestSeeds": ["계약갱신청구권 실거주", "전월세전환율 5% 계산"],
+    },
+    {
+        "rank": 17,
+        "keyword": "주택연금공시가12억초과가입예외와집값상승시상속손익계산",
+        "readableKeyword": "주택연금 공시가 12억 초과 가입·집값 상승 시 상속 손익 계산",
+        "slug": "housing-pension-over-12b-inheritance-calc",
+        "category": "🏦 대출·금융",
+        "cpcUsd": "$2.25",
+        "cpcTier": "초고단가 S급",
+        "ctrScore": 94,
+        "searchVol": "4,500",
+        "badge": "부부 1인 만 55세 · 사후 차액 자녀 상속",
+        "targetAudience": "노후 월 생활비·집 상속 고민 55~75세 부모 세대",
+        "searchIntent": "비교·손익분기",
+        "longtailAngle": "공시가 12억 초과 시 우대형 vs 일반형 제외 기준 및 집값 상승·하락 시 자녀 정산 손익",
+        "hook": "주택연금 가입 시 공시가격 12억 원 기준(다주택 합산 12억·실거주 예외)과 가입 후 집값이 오르거나 떨어졌을 때 자녀에게 상속되는 정산 금액 계산",
+        "heroPhotoKey": "housing_pension_home_kr",
+        "titles": [
+            "주택연금 가입하면 집 뺏기는 걸까? 집값 상승·하락 시 자녀 상속 정산금 실제 계산",
+            "공시가 12억 초과 주택·다주택자(합산 12억 이내)가 주택연금 가입하는 예외 조건",
+            "만 60세·65세·70세 나이별 집값 5억·9억 기준 주택연금 월 수령액 비교표",
+            "주택연금 가입 후 재건축·이사·요양원 입소하면 지급이 중단될까? 실거주 예외 규정",
+            "일반 주택연금 vs 2.5억 미만 기초연금 수급자 우대형(월 20% 더 받는 조건) 차이",
+        ],
+        "commaTags": "주택연금공시가12억, 주택연금상속손익, 다주택자주택연금, 주택연금수령액나이별, 주택연금실거주예외",
+        "metaDesc": "주택연금 가입 후 집값 변동 시 자녀 상속 차액 정산 구조와 공시가 12억 초과·다주택 예외 요건, 나이·주택가격별 월 수령액 계산을 정리했습니다.",
+        "adTriggers": ["주택연금 수령액 계산기", "은퇴 노후 월세연금", "상속 증여 절세", "역모기지 비교"],
+        "activeMonths": "all",
+        "peakMonths": [3, 6, 9],
+        "evergreen": True,
+        "suggestSeeds": ["주택연금 상속 손해", "주택연금 공시가 12억"],
+    },
+    {
+        "rank": 18,
+        "keyword": "청년주택드림청약통장기존청약전환시납입인정회차손해여부",
+        "readableKeyword": "청년주택드림청약통장 기존 통장 전환 시 납입 인정회차 손해 여부",
+        "slug": "youth-dream-subscription-transfer-history-check",
+        "category": "🏦 대출·금융",
+        "cpcUsd": "$1.90",
+        "cpcTier": "고단가 A+급",
+        "ctrScore": 95,
+        "searchVol": "5,200",
+        "badge": "기존 기간·금액·회차 그대로 승계 vs 순위 주의",
+        "targetAudience": "기존 청약저축 보유 만 19~34세 무주택 청년",
+        "searchIntent": "예외·후회방지",
+        "longtailAngle": "기존 통장 해지 vs 전환 가입 시 청약가점·국민주택 납입횟수(25만 상향) 유불리 계산",
+        "hook": "기존 주택청약종합저축을 청년주택드림청약통장으로 전환할 때 납입기간·회차 승계 범위와 해지 후 재가입하면 손해 보는 청약 가점·소득공제 추징 기준",
+        "heroPhotoKey": "parental_benefit_nursery_kr",
+        "titles": [
+            "기존 청약통장을 청년주택드림으로 전환하면 납입 회차·가입기간 사라질까? 승계 기준",
+            "절대 해지 후 재가입하면 안 되는 이유! 직전 연도 청약 소득공제 300만 원 추징 주의",
+            "연봉 5,000만 원 이하·무주택 청년이 청년주택드림 4.5% 이자+비과세 받는 조건 계산",
+            "청년주택드림청약통장 전환 후 1년 이상 유지해야 가능한 최저 2.2% 분양 대출 요건",
+            "월 납입 인정한도 25만 원 상향 이후, 기존 10만 원 납입자 증액 타이밍 손익",
+        ],
+        "commaTags": "청년주택드림전환납입회차, 청약통장전환손해, 청약소득공제추징, 월25만원납입인정, 청년주택드림비과세조건",
+        "metaDesc": "기존 청약통장을 청년주택드림청약통장으로 전환할 때 가입기간·납입횟수 승계 원칙과 해지 재가입 시 소득공제 추징 불이익, 월 25만 원 인정 기준을 정리했습니다.",
+        "adTriggers": ["청년주택드림 전환 조건", "청약통장 월 25만원", "청약 소득공제 추징", "무주택 청약대출"],
+        "activeMonths": "all",
+        "peakMonths": [1, 2, 3, 9, 10],
+        "evergreen": True,
+        "suggestSeeds": ["청년주택드림 전환 회차", "청약통장 전환 손해"],
+    },
+    # ---------- 🛡️ 보험·환급 (5) ----------
+    {
+        "rank": 19,
+        "keyword": "4세대실손전환후후회하는경우와6개월내철회조건",
+        "readableKeyword": "4·5세대 실손 전환 후 후회하는 경우와 6개월 내 철회(원복) 조건",
+        "slug": "silson-switch-regret-and-6month-cancel-rule",
+        "category": "🛡️ 보험·환급",
+        "cpcUsd": "$2.65",
+        "cpcTier": "초고단가 S급",
+        "ctrScore": 98,
+        "searchVol": "7,700",
+        "badge": "무사고 시 전환 후 6개월 내 구실손 원복 가능",
+        "targetAudience": "1~3세대 실손 전환 고민·전환 직후 가입자",
+        "searchIntent": "예외·후회방지",
+        "longtailAngle": "전환 후 비급여 할증 폭탄을 맞는 병원비 구간과 계약전환 청약철회(원상회복) 조건",
+        "hook": "1·2세대 실손보험을 4·5세대로 갈아탄 뒤 후회하기 쉬운 비급여 300만 원 할증 구간 계산과 전환일로부터 6개월 이내 보험금 미청구 시 원래 세대로 되돌리는 계약전환 철회 조건",
+        "heroPhotoKey": "ts_yearend_tax_family_2026",
+        "titles": [
+            "4세대·5세대 실손으로 갈아탄 뒤 후회하는 대표 3유형과 6개월 내 원래 세대 원복 조건",
+            "3년간 50% 할인받아도 오히려 손해? 연간 비급여 도수치료·MRI별 보험료 할증 계산표",
+            "실손 계약전환 철회(원복) 신청할 때 중간에 보험금 1만 원이라도 청구했으면 막히는 이유",
+            "타 보험사로 갈아탄 신규 가입 vs 같은 회사 내 계약전환, 철회 가능 기간 차이",
+            "40·50대 기왕력·만성질환 있을 때 실손 전환 전 꼭 확인할 자기부담금 체감 비교",
+        ],
+        "commaTags": "4세대실손전환후회, 실손전환6개월철회, 구실손원복조건, 실손비급여할증300만원, 실손계약전환철회, 1세대실손유지불리",
+        "metaDesc": "1~3세대 실손보험을 4·5세대로 전환한 뒤 후회하기 쉬운 비급여 할증 구간 계산과 6개월 내 계약전환 철회(원복) 인정 요건을 구체적 사례로 정리했습니다.",
+        "adTriggers": ["실손보험 계약전환 철회", "비급여 3배 할증 계산", "구실손 원상복구", "실손24 청구"],
+        "activeMonths": "all",
+        "peakMonths": [1, 5, 6, 11, 12],
+        "evergreen": True,
+        "suggestSeeds": ["실손 전환 철회 6개월", "4세대 실손 후회"],
+    },
+    {
+        "rank": 20,
+        "keyword": "건강보험피부양자탈락기준소득2000만원재산54억예외계산",
+        "readableKeyword": "건보 피부양자 탈락 기준(소득 2,000만·재산 5.4억 예외 계산)",
+        "slug": "nhis-dependent-drop-income-20m-asset-540m",
+        "category": "🛡️ 보험·환급",
+        "cpcUsd": "$2.10",
+        "cpcTier": "초고단가 S급",
+        "ctrScore": 98,
+        "searchVol": "9,800",
+        "badge": "사업자등록 1원·금융소득 1,000만 초과 주의",
+        "targetAudience": "직장인 부모·은퇴자·배우자 피부양자",
+        "searchIntent": "예외·탈락방지",
+        "longtailAngle": "이자배당 1,001만 원일 때 전액 합산되는 절벽 기준과 사업자등록 시 1원 소득 박탈 예외",
+        "hook": "건강보험 피부양자 유지 조건 중 가장 많이 걸리는 연 소득 2,000만 원, 금융소득(이자·배당) 1,000만 원 초과 시 전액 합산 함정, 재산세 과표 5.4~9억 소득 1,000만 기준 계산",
+        "heroPhotoKey": "res_naeil_card_app",
+        "titles": [
+            "이자·배당 1,000만 원 vs 1,001만 원, 1만 원 차이로 피부양자 바로 탈락하는 건보료 함정",
+            "재산세 과세표준 5.4억~9억 원 집 가진 부모님이 피부양자 유지하려면 연 소득 얼마 이하?",
+            "사업자등록증만 내고 매출 0원 vs 1원 차이, 프리랜서·임대사업자 피부양자 박탈 조건",
+            "국민연금·사적연금·퇴직금·해외주식 양도소득 중 건보료 소득 합산되는 항목 콕 집기",
+            "갑자기 피부양자 자격 상실 통지서 날아왔을 때 해촉증명서·폐업신고로 조정받는 법",
+        ],
+        "commaTags": "건강보험피부양자탈락, 피부양자소득2000만원, 이자배당1000만원합산, 재산과표5.4억기준, 건보료해촉증명서, 지역가입자보험료계산",
+        "metaDesc": "건강보험 피부양자 자격 박탈의 핵심인 연 소득 2,000만·금융소득 1,000만 원 초과 전액합산 규정, 재산과표 5.4억~9억 조건, 해촉증명서 조정 방법을 정리했습니다.",
+        "adTriggers": ["피부양자 자격 탈락", "금융소득 건보료 계산", "해촉증명서 제출", "지역가입자 전환"],
+        "activeMonths": "all",
+        "peakMonths": [5, 11, 12],
+        "evergreen": True,
+        "suggestSeeds": ["피부양자 소득 2000만원", "피부양자 재산 5.4억"],
+    },
+    {
+        "rank": 21,
+        "keyword": "퇴직후건강보험임의계속가입신청기한과지역가입자보험료비교",
+        "readableKeyword": "퇴직 후 건강보험 임의계속가입 신청 기한과 지역가입자 비교",
+        "slug": "post-retirement-nhis-voluntary-deadline-compare",
+        "category": "🛡️ 보험·환급",
+        "cpcUsd": "$2.05",
+        "cpcTier": "초고단가 S급",
+        "ctrScore": 97,
+        "searchVol": "7,400",
+        "badge": "최초 지역건보료 납부기한 +2개월 내 신청 · 36개월 유지",
+        "targetAudience": "퇴사 예정·최근 퇴직한 유주택·자동차 보유자",
+        "searchIntent": "비교·손익분기",
+        "longtailAngle": "고지일이 아닌 '최초 고지 납부기한+2개월' 신청 마감과 집·차 재산 점수별 절감액 비교",
+        "hook": "퇴직 후 지역가입자 건보료가 집·자동차 때문에 폭등할 때 최대 36개월간 직전 직장 건보료 수준만 내는 임의계속가입 제도 신청 마감 기한과 유리/불리 계산표",
+        "heroPhotoKey": "res_naeil_card_form",
+        "titles": [
+            "퇴직 후 건강보험 임의계속가입, 신청 기한은 고지일이 아닙니다(최초 납부기한+2개월)",
+            "무주택·월세 퇴직자는 오히려 임의계속가입하면 손해? 재산별 지역건보료 실제 비교표",
+            "퇴직 전 18개월 동안 한 회사 아니어도 합산 1년(365일) 이상이면 신청 가능한 예외 조건",
+            "가족을 건강보험 피부양자로 올릴 수 없는 상황에서 임의계속가입 36개월 활용법",
+            "임의계속가입 중에 다시 취업하거나 소득이 줄었을 때 중도 해지·지역 전환 요령",
+        ],
+        "commaTags": "건강보험임의계속가입, 퇴직후임의계속가입기한, 임의계속가입지역가입자비교, 퇴사건보료폭탄방지, 36개월임의계속가입",
+        "metaDesc": "퇴직 후 건강보험 임의계속가입의 정확한 신청 마감 기한(최초 지역고지서 납부기한+2개월), 재산 유무별 지역건보료 유불리 계산표, 중도 해지 방법을 정리했습니다.",
+        "adTriggers": ["임의계속가입 신청 기한", "퇴직 후 건강보험료", "지역가입자 계산기", "피부양자 조건"],
+        "activeMonths": "all",
+        "peakMonths": [12, 1, 2, 3],
+        "evergreen": True,
+        "suggestSeeds": ["임의계속가입 신청기한", "퇴직 후 임의계속가입"],
+    },
+    {
+        "rank": 22,
+        "keyword": "건강보험본인부담상한제소득분위별환급액과실손보험중복차감주의",
+        "readableKeyword": "본인부담상한제 소득분위별 환급액과 실손보험 중복 차감 주의",
+        "slug": "nhis-copay-cap-income-bracket-silson-overlap",
+        "category": "🛡️ 보험·환급",
+        "cpcUsd": "$2.00",
+        "cpcTier": "초고단가 S급",
+        "ctrScore": 96,
+        "searchVol": "5,800",
+        "badge": "소득 1분위 87만~10분위 808만 · 실손 부지급 주의",
+        "targetAudience": "입원·고액 수술로 병원비 많이 쓴 가정",
+        "searchIntent": "예외·중복주의",
+        "longtailAngle": "소득 1~10분위별 연간 본인부담 상한액과 3세대·4·5세대 실손보험사의 환급금 차감 분쟁 기준",
+        "hook": "국민건강보험 본인부담상한제 소득 1~10분위별 상한금액 초과 시 환급 구조와 실손보험 가입자가 공단 환급금을 보험사에 먼저 공제·환수당하는 약관 차이 계산",
+        "heroPhotoKey": "costco_membership_card_kr",
+        "titles": [
+            "본인부담상한제 환급금, 내 소득분위별 상한선(87만~808만 원)과 실제 받는 금액 계산",
+            "건강보험에서 병원비 돌려받았는데 실손보험사가 그만큼 깎고 지급하는 이유(약관 차이)",
+            "요양병원 120일 초과 입원 시 상한액이 따로 오르는 예외 기준과 사전급여 vs 사후환급",
+            "비급여(도수·로봇수술·특실 차액)는 본인부담상한제에서 전액 제외되는 계산 함정",
+            "The건강보험 앱·보조금24에서 3년 소멸시효 지나기 전에 미신청 환급금 계좌 등록하기",
+        ],
+        "commaTags": "본인부담상한제소득분위, 본인부담상한제실손보험, 건보료환급금계산, 비급여상한제제외, 3세대실손상한제차감",
+        "metaDesc": "건강보험 본인부담상한제의 소득 1~10분위별 상한 금액과 실손보험 약관(1세대 vs 2~5세대)에 따른 환급금 차감 여부, 3년 소멸시효 신청법을 정리했습니다.",
+        "adTriggers": ["본인부담상한제 환급", "실손보험 부지급 분쟁", "고액 병원비 지원", "The건강보험 조회"],
+        "activeMonths": "all",
+        "peakMonths": [8, 9],
+        "evergreen": True,
+        "suggestSeeds": ["본인부담상한제 실손보험", "본인부담상한제 소득분위"],
+    },
+    {
+        "rank": 23,
+        "keyword": "운전자보험변호사선임비용경찰조사단계특약중복가입불리조건",
+        "readableKeyword": "운전자보험 변호사선임비용 경찰조사 단계 특약·중복가입 불리 조건",
+        "slug": "driver-insurance-police-stage-overlap-trap",
+        "category": "🛡️ 보험·환급",
+        "cpcUsd": "$2.30",
+        "cpcTier": "초고단가 S급",
+        "ctrScore": 95,
+        "searchVol": "4,900",
+        "badge": "경찰조사 포함 여부 · 실손비례보상 중복 주의",
+        "targetAudience": "자동차보험 외 운전자보험 고민·보유 운전자",
+        "searchIntent": "예외·중복주의",
+        "longtailAngle": "구속/약식기소만 보장하는 구증권 vs 경찰조사 불송치 단계 보장 신증권 및 2개 가입 시 비례보상 손해",
+        "hook": "운전자보험 변호사선임비용 특약에서 '경찰조사(불송치·불기소)' 단계 포함 여부가 중요한 이유와 자동차보험 법률특약+운전자보험 2개 들었을 때 중복 지급 안 되는 비례보상 계산",
+        "heroPhotoKey": "onnuri_market_pay",
+        "titles": [
+            "운전자보험 변호사선임비용 특약, '경찰조사 단계' 빠져 있으면 정작 합의할 때 0원 나오는 이유",
+            "자동차보험 법률비용 특약 있는데 운전자보험 또 들면? 2배 못 받는 실손비례보상 계산",
+            "운전자보험 자기부담금 50% vs 0% 및 선지급 50%·사후정산 약관 차이 확인법",
+            "월 1만 원대 순수보장형 vs 3만 원대 적립보험료 끼워팔기 뺄 때 아끼는 연간 보험료",
+            "스쿨존·12대 중과실 사고 시 형사합의금(교통사고처리지원금) 공탁금 활용 주의사항",
+        ],
+        "commaTags": "운전자보험경찰조사단계, 변호사선임비용비례보상, 운전자보험중복가입, 자차법률특약차이, 형사합의금선지급",
+        "metaDesc": "운전자보험 변호사선임비용 특약의 경찰조사 단계 포함 기준, 중복 가입 시 비례보상으로 보험료만 낭비되는 손해 구조, 선지급 약관 비교를 정리했습니다.",
+        "adTriggers": ["운전자보험 변호사비용", "경찰조사 특약 비교", "운전자보험 리모델링", "형사합의금 한도"],
+        "activeMonths": "all",
+        "peakMonths": [3, 4, 9, 10],
+        "evergreen": True,
+        "suggestSeeds": ["운전자보험 경찰조사", "변호사선임비용 중복"],
+    },
+    # ---------- 📱 통신·생활비 (5) ----------
+    {
+        "rank": 24,
+        "keyword": "실업급여자발적퇴사예외인정사유와주40시간기준일액모의계산",
+        "readableKeyword": "실업급여 자발적 퇴사 예외 인정 사유 & 주 40시간 기준 일액 계산",
+        "slug": "unemployment-voluntary-quit-exception-calc",
+        "category": "📱 통신·생활비",
+        "cpcUsd": "$1.80",
+        "cpcTier": "고단가 A+급",
+        "ctrScore": 96,
+        "searchVol": "9,100",
+        "badge": "왕복 3시간 출퇴근·임금체불·180일 주휴일 함정",
+        "targetAudience": "이직·퇴사 고민 중이거나 최근 퇴직한 직장인",
+        "searchIntent": "계산·예외인정",
+        "longtailAngle": "자발적 퇴사 예외 5대 조건(증빙 서류 포함)과 월급 250~500만 원 주 40시간 1일 수급액 상하한 계산",
+        "hook": "개인 사정으로 먼저 그만둔 자발적 퇴사자도 출퇴근 왕복 3시간 이상·임금체불 2개월 이상 등 예외 사유로 실업급여 인정받는 증빙 서류와 1일 구직급여 상·하한액 계산",
+        "heroPhotoKey": "res_naeil_card_app",
+        "titles": [
+            "스스로 사표 냈어도 실업급여 받는 자발적 퇴사 예외 사유 5가지와 필수 증빙 서류",
+            "6개월 다녔는데 탈락? 피보험단위기간 180일(주휴일 포함 7~8개월) 실제 일수 계산법",
+            "월급 250만·350만·500만 원 직장인의 실업급여 1일 수급액과 총 지급 일수 계산표",
+            "질병·간병 퇴사 시 '소속 회사 병가·휴직 불가 확인서'가 빠지면 수급 거절되는 이유",
+            "실업급여 받는 도중 알바·일용직·강사 수입 1원이라도 생겼을 때 부정수급 막는 신고 기준",
+        ],
+        "commaTags": "실업급여자발적퇴사예외, 피보험단위기간180일계산, 출퇴근왕복3시간실업급여, 질병퇴사확인서, 실업급여1일상한액",
+        "metaDesc": "자발적 퇴사 실업급여 예외 인정 조건(출퇴근 3시간, 임금체불, 질병·휴직불가)과 필수 증빙, 주 40시간 기준 1일 구직급여 모의계산 및 부정수급 예방법을 정리했습니다.",
+        "adTriggers": ["실업급여 자발적퇴사", "구직급여 일액 계산", "내일배움카드 직업훈련", "고용24 수급자격"],
+        "activeMonths": "all",
+        "peakMonths": [2, 3, 7],
+        "evergreen": True,
+        "suggestSeeds": ["실업급여 자발적 퇴사", "실업급여 180일 계산"],
+    },
+    {
+        "rank": 25,
+        "keyword": "알뜰폰번호이동프로모션종료후요금폭탄피하는유지기간계산",
+        "readableKeyword": "알뜰폰 번호이동 프로모션 종료 후 요금 폭탄 피하는 유지기간 계산",
+        "slug": "mvno-promo-end-bill-shock-retention-calc",
+        "category": "📱 통신·생활비",
+        "cpcUsd": "$1.65",
+        "cpcTier": "고단가 A급",
+        "ctrScore": 95,
+        "searchVol": "6,200",
+        "badge": "7개월 0원→4만원 전환 함정 · 90일 재이동 제한",
+        "targetAudience": "알뜰폰 갈아타기·프로모션 만료 앞둔 가입자",
+        "searchIntent": "비교·손익분기",
+        "longtailAngle": "7개월 특가 vs 평생할인 총 24개월 납부액 비교 및 중립기관 번이 제한(90일) 계산",
+        "hook": "알뜰폰 월 0~5천 원 프로모션 기간(6~7개월) 종료 후 정상가 3~4만 원대로 자동 전환되는 요금 폭탄을 막는 총 납부액 계산표와 번호이동 90일 제한 예외 해제 신청법",
+        "heroPhotoKey": "ts_mvno_usim_smartphone",
+        "titles": [
+            "알뜰폰 '7개월 월 1천 원' vs '평생 월 1.5만 원', 2년 총요금 계산하면 어느 쪽이 더 쌀까?",
+            "프로모션 끝난 날 번호이동 하려다 '90일 개통 제한' 걸렸을 때 중립기관 예외 해제 3분법",
+            "기존 3사 약정 남았는데 위약금 내고 알뜰폰 넘어가도 이득인 손익분기 계산 기준",
+            "가족 결합 할인·인터넷 묶음 빠져 오히려 손해 보는 4인 가족 알뜰폰 이동 주의 유형",
+            "유심비·개통비 아끼며 편의점 NFC 유심·eSIM으로 셀프개통 5분 만에 끝내는 순서",
+        ],
+        "commaTags": "알뜰폰프로모션종료, 알뜰폰90일번호이동제한, 중립기관신청방법, 평생할인vs프로모션계산, 알뜰폰위약금손익, 가족결합알뜰폰손해",
+        "metaDesc": "알뜰폰 프로모션 기간 종료 후 정상가 전환 손해 방지 계산과 번호이동 90일 제한(중립기관) 해제 방법, 기존 가족결합 할인과의 실제 손익 비교를 정리했습니다.",
+        "adTriggers": ["알뜰폰 프로모션 요금제", "번호이동 중립기관", "자급제 eSIM 비교", "통신비 고정지출 절약"],
+        "activeMonths": "all",
+        "peakMonths": [3, 9],
+        "evergreen": True,
+        "suggestSeeds": ["알뜰폰 프로모션 종료", "알뜰폰 번호이동 90일"],
+    },
+    {
+        "rank": 26,
+        "keyword": "인터넷3년약정만기재약정vs통신사이동위약금현금사은품손익",
+        "readableKeyword": "인터넷 3년 약정 만기 재약정 vs 통신사 이동(위약금·사은품 손익)",
+        "slug": "internet-3year-renewal-vs-switch-cashback-calc",
+        "category": "📱 통신·생활비",
+        "cpcUsd": "$2.55",
+        "cpcTier": "초고단가 S급",
+        "ctrScore": 97,
+        "searchVol": "7,100",
+        "badge": "만기 방치 0원 손해 · 휴대폰 결합 위약금 주의",
+        "targetAudience": "인터넷·IPTV 약정 3년 만료 예정 가구",
+        "searchIntent": "비교·손익분기",
+        "longtailAngle": "재약정 해지방어 요금할인 vs 타사 이동 현금 40~47만 원 실제 36개월 체감 월요금 계산",
+        "hook": "초고속 인터넷 3년 약정이 끝났을 때 기존 통신사 재약정(해지방어)과 타사 이동(경품고시제 사은품)의 3년 총액 손익 비교 및 휴대폰 가족결합 깨졌을 때 불리 조건",
+        "heroPhotoKey": "mvno_esim_saving_kr",
+        "titles": [
+            "인터넷 3년 약정 만기 때 재약정(해지방어) vs 통신사 이동, 36개월 실제 총요금 계산표",
+            "현금 사은품 45만 원 받으려다 오히려 손해! 휴대폰 결합 할인 깨지는 가구 체크 기준",
+            "약정 2년 남았는데 중도 해지 위약금(할인반환금) 얼마 이상이면 만기까지 버텨야 이득?",
+            "기존 통신사 고객센터 해지 부서(해지방어팀)에서 상품권·요금할인 최대로 끌어내는 타이밍",
+            "경품고시제 상한 초과 사은품·1년 뒤 지원금 지급 약속하는 불법 스미싱 업체 거르기",
+        ],
+        "commaTags": "인터넷3년약정만기, 인터넷재약정해지방어, 인터넷이동사은품손익, 가족결합위약금계산, 경품고시제상한, 인터넷할인반환금",
+        "metaDesc": "인터넷·TV 3년 약정 만료 후 기존 재약정과 통신사 이동의 36개월 실제 월 체감 비용 비교, 휴대폰 결합 할인 손실 계산, 해지방어 최적 타이밍을 정리했습니다.",
+        "adTriggers": ["인터넷 가입 사은품 비교", "인터넷 약정 재약정", "결합할인 비교", "위약금 대납 주의"],
+        "activeMonths": "all",
+        "peakMonths": [2, 3, 8, 9],
+        "evergreen": True,
+        "suggestSeeds": ["인터넷 3년 약정 재약정", "인터넷 해지방어 사은품"],
+    },
+    {
+        "rank": 27,
+        "keyword": "자동차세1월연납할인율vs파킹통장금리실제손익과중도매도환급",
+        "readableKeyword": "자동차세 1월 연납 공제율 vs 파킹통장 금리 손익·중도매도 환급",
+        "slug": "car-tax-january-prepay-vs-parking-rate-refund",
+        "category": "📱 통신·생활비",
+        "cpcUsd": "$1.65",
+        "cpcTier": "고단가 A급",
+        "ctrScore": 96,
+        "searchVol": "8,300",
+        "badge": "1월 연납 실효 4.58% 공제 · 카드사 할부·환급",
+        "targetAudience": "자차 보유 직장인·연도 중 차량 매도 계획자",
+        "searchIntent": "계산·환급",
+        "longtailAngle": "세액공제율 5%(2~12월분 4.58%) vs 파킹통장 세후 금리 손익 비교와 차 매도 시 자동 환급",
+        "hook": "자동차세 1월 연납 시 2~12월분에 5% 공제(연간 기준 약 4.58%)를 받을 때 세후 파킹통장 이자와 실제 금액 차이 계산 및 차를 중간에 팔아도 일할 환급받는 방법",
+        "heroPhotoKey": "onnuri_market_pay",
+        "titles": [
+            "자동차세 1월 연납 할인 4.58%, 세후 파킹통장에 넣어두는 것보다 얼마나 이득일까?",
+            "1,600cc·2,000cc·2,500cc·전기차 배기량별 1월 연납 실제 절감 금액 비교표",
+            "연납으로 1년 치 다 냈는데 6월에 차 팔거나 폐차하면 남은 세금 어떻게 돌려받을까?",
+            "1월 연납 놓쳤다면 3월·6월·9월 신청 시 줄어드는 공제율과 카드사 무이자·캐시백 비교",
+            "작년에 연납했는데 올해 고지서 안 날아왔거나 차량 변경 시 자동 승계 안 되는 예외",
+        ],
+        "commaTags": "자동차세1월연납할인율, 자동차세연납파킹통장, 자동차세중도매도환급, 위택스자동차세연납, 배기량별자동차세, 전기차자동차세",
+        "metaDesc": "자동차세 1월 연납 실효 공제율(약 4.58%)과 파킹통장 세후 금리 간 실제 수익 비교, 배기량별 절감액, 차량 중도 매도·폐차 시 일할 환급 신청법을 정리했습니다.",
+        "adTriggers": ["자동차세 연납 계산", "위택스 자동차세 카드", "파킹통장 세후 금리", "차량 유지비 절감"],
+        "activeMonths": [12, 1, 3, 6, 9],
+        "peakMonths": [12, 1],
+        "evergreen": True,
+        "suggestSeeds": ["자동차세 1월 연납 할인율", "자동차세 연납 중도매도 환급"],
+    },
+    {
+        "rank": 28,
+        "keyword": "여름철에어컨전기요금누진세450kWh구간돌파시요금폭탄계산",
+        "readableKeyword": "여름철 에어컨 전기요금 누진세 450kWh 돌파 시 요금 계산",
+        "slug": "summer-ac-450kwh-tier3-electricity-calc",
         "category": "📱 통신·생활비",
         "cpcUsd": "$1.45",
         "cpcTier": "고단가 A급",
         "ctrScore": 94,
-        "searchVol": "144,000",
-        "badge": "7~8월 하계 누진제 완화 · 한전 요금 계산",
-        "hook": "7~8월 하계 주택용 전기요금 누진 구간 완화 기준과 인버터 에어컨 연속 가동 vs 껐다 켜기 실제 전력량 계산 비교",
-        "heroPhotoKey": "ts_mvno_usim_smartphone",
+        "searchVol": "6,900",
+        "badge": "7~8월 하계 300/450kWh 완화 · 3단계 307원 급등",
+        "targetAudience": "여름철 에어컨 전기요금 걱정 3~4인 가구",
+        "searchIntent": "계산·절약전략",
+        "longtailAngle": "하계 누진 완화(1구간 ~300kWh, 2구간 ~450kWh) 초과 시 요금 급등 계산 및 에너지캐시백 절감",
+        "hook": "7~8월 하계 누진제 완화 구간(300kWh·450kWh)을 넘어 3단계(kWh당 약 307원대)에 진입할 때 전기세 급등 폭 계산과 한전 에너지캐시백·대가족 할인 병행 방법",
+        "heroPhotoKey": "costco_membership_card_kr",
         "titles": [
-            "여름철 에어컨 전기요금 누진세 1·2·3단계 요금표와 실제 요금 계산법",
-            "인버터 에어컨 껐다 켜기 vs 제습·강풍 유지, 누진 구간 넘기지 않는 기준",
-            "여름철 한전 복지할인·대가족 할인과 에너지캐시백 중복 절감 신청 방법",
+            "여름철 전기요금 450kWh 넘기면 요금 폭탄? 하계 누진 1·2·3단계 실제 요금표",
+            "인버터 에어컨 26도 연속 가동 vs 정속형 껐다 켜기, 하루 8시간 전기세 차이 계산",
+            "월 사용량 440kWh vs 550kWh 가구별 예상 청구 금액과 누진 구간 조절 요령",
+            "제습 모드 vs 냉방 모드, 오히려 전기요금이 더 많이 나오는 습한 날 예외 상황",
+            "한전 에너지캐시백+출산·다자녀 복지할인 중복 신청으로 여름 전기세 줄이는 순서",
         ],
-        "commaTags": "에어컨전기요금계산, 여름철전기세누진제, 인버터에어컨절전, 하계누진제완화, 한전전기요금할인",
-        "metaDesc": "7~8월 하계 전기요금 누진 구간 완화 기준과 에어컨 가동 방식에 따른 요금 차이, 한전 할인 제도를 정리했습니다.",
-        "adTriggers": ["에어컨 절전 모드", "전기요금 계산기", "에너지캐시백 신청"],
+        "commaTags": "여름철누진세450kwh, 에어컨전기요금3단계계산, 하계누진제완화, 인버터에어컨전기세, 한전에너지캐시백",
+        "metaDesc": "7~8월 하계 전기요금 누진 1·2·3단계(300kWh·450kWh) 구간별 실제 요금표와 인버터·정속형 운전 비용 비교, 한전 할인 중복 적용 방법을 정리했습니다.",
+        "adTriggers": ["전기요금 누진세 계산", "한전 에너지캐시백", "에어컨 절전 기준", "여름 생활비 절약"],
         "activeMonths": [6, 7, 8],
         "peakMonths": [7, 8],
         "expiryMonthDay": (8, 31),
         "evergreen": False,
-        "intentType": "계산·절약형",
-        "suggestSeeds": ["에어컨 전기요금", "전기요금 누진세"],
+        "suggestSeeds": ["에어컨 누진세 450kwh", "여름철 전기요금 3단계"],
     },
 ]
 
+# Backward-compatibility references kept cleanly on top of the long-tail catalog
+BASE_TOPIC_SEASONAL_META: Dict[str, Dict[str, Any]] = {
+    item["keyword"]: {
+        "readableKeyword": item["readableKeyword"],
+        "activeMonths": item.get("activeMonths", "all"),
+        "peakMonths": item.get("peakMonths", []),
+        "expiryMonthDay": item.get("expiryMonthDay"),
+        "evergreen": item.get("evergreen", True),
+        "intentType": item.get("searchIntent", "계산·절세"),
+        "targetAudience": item.get("targetAudience", ""),
+        "searchIntent": item.get("searchIntent", "계산·절세"),
+        "longtailAngle": item.get("longtailAngle", ""),
+        "suggestSeeds": item.get("suggestSeeds", []),
+    }
+    for item in LONGTAIL_28_TOPICS
+}
 
-def build_tistory_keyword_catalog(base_items: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
-    """Combine the 28 curated base KB topics with seasonal expansion topics cleanly."""
+SEASONAL_EXPANSION_ITEMS: List[Dict[str, Any]] = []
+
+
+def build_tistory_keyword_catalog(base_items: Optional[List[Dict[str, Any]]] = None) -> List[Dict[str, Any]]:
+    """Build the validated Google Page-1 long-tail financial keyword catalog."""
+    items_src = base_items if base_items is not None else LONGTAIL_28_TOPICS
     catalog: List[Dict[str, Any]] = []
     seen_norms: Set[str] = set()
 
-    for raw in base_items:
+    for raw in items_src:
         kw = str(raw.get("keyword") or "").strip()
         norm = normalize_key(kw)
         if not norm or norm in seen_norms:
             continue
         seen_norms.add(norm)
-        smeta = BASE_TOPIC_SEASONAL_META.get(kw, {})
+        readable = decode_html_entities(raw.get("readableKeyword") or kw)
         titles = [_humanize_title_clean(t) for t in (raw.get("titles") or [])]
-        readable = smeta.get("readableKeyword") or raw.get("readableKeyword") or kw
-        if not titles:
-            titles = [
-                f"{readable}, 나도 대상일까? 조건부터 신청까지 쉽게 정리",
-                f"{readable} 진행 전 꼭 확인할 3가지 (모르면 손해)",
-                f"{readable} 온라인 신청 방법과 준비 서류 순서대로 따라하기",
-                f"{readable} 조건별로 유리한 경우와 불리한 경우 비교",
-                f"{readable} 자주 묻는 질문 3가지, 헷갈리는 부분만 골라서",
-            ]
         entry = {
             "keyword": kw,
             "readableKeyword": readable,
             "slug": raw.get("slug") or "",
-            "category": raw.get("category") or "🏦 대출·금융",
-            "cpcUsd": raw.get("cpcUsd") or "$1.70",
-            "cpcTier": raw.get("cpcTier") or "고단가 A급",
-            "ctrScore": raw.get("ctrScore") or 93,
-            "searchVol": raw.get("searchVol") or "75,000",
-            "competition": raw.get("competition") or "낮음 (구글·다음 SEO 공략)",
-            "compLevel": raw.get("compLevel") or "low",
-            "badge": raw.get("badge") or "",
+            "category": raw.get("category") or "📑 세무·절세",
+            "cpcUsd": raw.get("cpcUsd") or "$1.85",
+            "cpcTier": raw.get("cpcTier") or "고단가 A+급",
+            "ctrScore": raw.get("ctrScore") or 95,
+            "searchVol": raw.get("searchVol") or "5,500",
+            "competition": "낮음 (구글 1페이지 롱테일 공략)",
+            "compLevel": "low",
+            "badge": decode_html_entities(raw.get("badge") or ""),
+            "targetAudience": decode_html_entities(raw.get("targetAudience") or "금융·절세 실사용자"),
+            "searchIntent": decode_html_entities(raw.get("searchIntent") or "계산·예외"),
+            "longtailAngle": decode_html_entities(raw.get("longtailAngle") or ""),
+            "intentType": decode_html_entities(raw.get("searchIntent") or "계산·예외"),
+            "isLongtail": True,
             "hook": decode_html_entities(raw.get("hook") or ""),
             "heroPhotoKey": raw.get("heroPhotoKey") or "",
             "titles": titles,
-            "commaTags": raw.get("commaTags") or f"{kw}, {kw}조건, {kw}신청방법, {kw}비교",
+            "commaTags": raw.get("commaTags") or f"{kw}, {kw}조건, {kw}계산, {kw}예외",
             "metaDesc": decode_html_entities(raw.get("metaDesc") or raw.get("hook") or ""),
-            "adTriggers": raw.get("adTriggers") or [f"{readable} 비교", f"{readable} 조건", "비대면 신청"],
-            "activeMonths": smeta.get("activeMonths", "all"),
-            "peakMonths": smeta.get("peakMonths", [1, 3, 6, 9, 12]),
-            "expiryMonthDay": smeta.get("expiryMonthDay"),
-            "evergreen": smeta.get("evergreen", True),
-            "intentType": smeta.get("intentType", "비교·자격형"),
-            "suggestSeeds": smeta.get("suggestSeeds", [readable[:10]]),
-            "source": "curated_catalog",
+            "adTriggers": raw.get("adTriggers") or [f"{readable} 계산", f"{readable} 예외", "비대면 조회"],
+            "activeMonths": raw.get("activeMonths", "all"),
+            "peakMonths": raw.get("peakMonths", [11, 12, 1]),
+            "expiryMonthDay": raw.get("expiryMonthDay"),
+            "evergreen": raw.get("evergreen", True),
+            "suggestSeeds": raw.get("suggestSeeds", [readable[:14]]),
+            "source": "curated_seasonal" if not raw.get("evergreen", True) else "curated_catalog",
         }
-        catalog.append(entry)
-
-    for exp in SEASONAL_EXPANSION_ITEMS:
-        kw = str(exp.get("keyword") or "").strip()
-        norm = normalize_key(kw)
-        if not norm or norm in seen_norms:
-            continue
-        seen_norms.add(norm)
-        entry = dict(exp)
-        entry.setdefault("competition", "낮음 (시즌·고단가 SEO)")
-        entry.setdefault("compLevel", "low")
-        entry.setdefault("source", "curated_seasonal")
         catalog.append(entry)
 
     return catalog
 
 
-BASE_28_TOPICS = [
-  {
-    "rank": 1,
-    "keyword": "주택담보대출대환대출조건",
-    "slug": "mortgage-refinance-fee-comparison",
-    "category": "🏦 대출·금융",
-    "cpcUsd": "$2.85",
-    "cpcScore": 99,
-    "cpcTier": "초고단가 S급",
-    "ctrScore": 98,
-    "badge": "중도상환수수료 0.6%대 인하",
-    "searchVol": "94,200",
-    "competition": "낮음 (구글 스니펫 공략)",
-    "compLevel": "low",
-    "adTriggers": [
-      "주택담보대출 금리비교",
-      "비대면 대환대출 한도조회",
-      "중도상환수수료 계산기",
-      "고정금리 갈아타기",
-      "DSR 한도 산정"
-    ],
-    "hook": "은행권 주담대 중도상환수수료율 평균 1.4%→0.56~0.65% 인하 반영! 비대면 대환대출 인프라 1분 금리 비교 및 손익분기점 금리차 계산 공식",
-    "heroPhotoKey": "ts_refinance_mortgage_home",
-    "titles": [
-      "주택담보대출 갈아타기 조건, 중도상환수수료 인하 후 손익분기점 따져보는 법",
-      "아파트 주담대 대환 전 꼭 볼 숫자, 금리 0.5%p 낮출 때 실제 아끼는 이자 계산",
-      "비대면 주택담보대출 갈아타기 4단계 순서와 스트레스 DSR 한도 주의할 점",
-      "고정금리·변동금리 대환 타이밍, 3년 경과 수수료 면제일과 부대비용 비교",
-      "주택담보대출 대환 심사가 막히는 흔한 이유 3가지와 조회 전 체크 포인트"
-    ],
-    "commaTags": "주택담보대출대환대출조건, 주담대갈아타기, 중도상환수수료계산, 비대면대환대출, 아파트담보대출금리비교, 고정금리변동금리, 스트레스DSR, 대출이자절감, 금융위원회대환대출, 부동산금융가이드",
-    "metaDesc": "주택담보대출 대환대출 조건과 은행권 중도상환수수료율(0.56~0.65%) 인하 기준을 바탕으로 갈아타기 전 손익분기점 금리차 계산법과 비대면 신청 순서를 정리했습니다."
-  },
-  {
-    "rank": 2,
-    "keyword": "실손보험세대별차이4세대전환",
-    "slug": "silson-insurance-generation-comparison",
-    "category": "🛡️ 보험·환급",
-    "cpcUsd": "$2.60",
-    "cpcScore": 98,
-    "cpcTier": "초고단가 S급",
-    "ctrScore": 97,
-    "badge": "1~5세대 비교 · 전환 50% 할인",
-    "searchVol": "88,600",
-    "competition": "낮음 (세대 비교표 강세)",
-    "compLevel": "low",
-    "adTriggers": [
-      "실손의료보험 비교견적",
-      "5세대 실손 전환 50% 할인",
-      "비급여 도수치료 한도",
-      "실손24 간편청구",
-      "보험료 갱신 부담 줄이기"
-    ],
-    "hook": "1·2·3·4세대부터 2026년 출시 5세대 실손보험까지 자기부담금·비급여 한도 비교! 1·2세대 전환 시 3년간 보험료 50% 할인 혜택과 병원 이용량별 유불리 계산",
-    "heroPhotoKey": "ts_silson_4th_gen_medical",
-    "titles": [
-      "실손보험 세대별 차이 쉽게 비교, 1·2세대 유지할까 4·5세대로 갈아탈까?",
-      "2026년 5세대 실손보험 출시 후 달라진 점과 3년간 보험료 50% 전환 할인 조건",
-      "실손의료보험 갱신 보험료가 부담될 때, 병원 이용 횟수로 따져보는 전환 손익분기점",
-      "4·5세대 실손 전환 전 꼭 확인할 비급여 자기부담금·할증 기준과 6개월 내 철회 방법",
-      "실손24 앱 무서류 간편 청구부터 세대별 보장 범위 차이까지 가입자 체크 포인트"
-    ],
-    "commaTags": "실손보험세대별차이, 5세대실손보험, 4세대실손보험전환, 실손전환50퍼센트할인, 실손보험갱신보험료, 1세대실손유지, 비급여자기부담금, 실손24청구, 의료실비비교, 손해보험협회공시",
-    "metaDesc": "1·2·3·4세대와 2026년 출시된 5세대 실손보험의 급여·비급여 자기부담금 비율, 1·2세대 전환 시 3년간 50% 할인 제도, 병원비 지출액별 전환 유불리를 비교합니다."
-  },
-  {
-    "rank": 3,
-    "keyword": "신생아특례디딤돌버팀목대출",
-    "slug": "newborn-special-housing-loan-guide",
-    "category": "🏦 대출·금융",
-    "cpcUsd": "$2.45",
-    "cpcScore": 97,
-    "cpcTier": "초고단가 S급",
-    "ctrScore": 97,
-    "badge": "맞벌이 2억 완화 · 저금리 대환",
-    "searchVol": "79,400",
-    "competition": "낮음 (정책금융 니치)",
-    "compLevel": "low",
-    "adTriggers": [
-      "신생아 특례 구입자금대출",
-      "버팀목 전세대출 한도",
-      "기금e든든 자격조회",
-      "기존 주담대 특례 대환",
-      "순자산 가액 심사기준"
-    ],
-    "hook": "출산·입양 2년 내 가구 대상 구입자금 최대 4억 원·전세자금 최대 2.4~3억 원 저금리 지원! 맞벌이 연소득 2억 완화 기준과 기존 주담대 대환 순서",
-    "heroPhotoKey": "newborn_housing_loan_kr",
-    "titles": [
-      "신생아 특례 디딤돌·버팀목 대출 자격 조건, 맞벌이 소득 기준과 한도 쉽게 정리",
-      "출산 가구 저금리 내 집 마련! 신생아 특례대출 구입 한도(4억)와 기존 주담대 대환 방법",
-      "기금e든든 신생아 특례대출 사후 자산심사에서 가산금리 피하는 순자산 계산법",
-      "신생아 특례 매매(디딤돌)와 전세(버팀목) 한도·금리·추가 출산 연장 혜택 비교",
-      "주택도시기금 신생아 특례대출 서류 준비부터 수탁은행 실행까지 4단계 진행 순서"
-    ],
-    "commaTags": "신생아특례대출조건, 신생아특례디딤돌대출, 신생아특례버팀목전세, 기금e든든신청, 출산가구주담대대환, 맞벌이소득2억기준, 순자산심사기준, 내집마련정책대출, 신혼출산금융지원, 저금리주택대출",
-    "metaDesc": "출산 후 2년 이내 가구를 위한 신생아 특례 디딤돌(최대 4억) 및 버팀목 전세대출의 소득 요건(1.3억·맞벌이 2억), 순자산 기준, 기금e든든 신청 순서를 정리했습니다."
-  },
-  {
-    "rank": 4,
-    "keyword": "자동차보험다이렉트비교견적",
-    "slug": "direct-auto-insurance-discount-riders",
-    "category": "🛡️ 보험·환급",
-    "cpcUsd": "$2.40",
-    "cpcScore": 98,
-    "cpcTier": "초고단가 S급",
-    "ctrScore": 99,
-    "badge": "오프라인 대비 평균 15~18% 절감",
-    "searchVol": "142,000",
-    "competition": "보통 (세부 특약 키워드 우위)",
-    "compLevel": "mid",
-    "adTriggers": [
-      "다이렉트 자동차보험료 계산",
-      "마일리지 주행거리 환급",
-      "티맵 안전운전 할인특약",
-      "자녀할인 블랙박스 특약",
-      "보험다모아 비교조회"
-    ],
-    "hook": "설계사 수수료 없는 다이렉트 기본 할인(15~18%) + 주행거리 마일리지 환급 + 안전운전 점수(UBI)·첨단안전장치·자녀 특약 중복 세팅 요령",
-    "heroPhotoKey": "ts_auto_insurance_direct",
-    "titles": [
-      "다이렉트 자동차보험 비교견적 내는 법, 전화 없이 보험다모아로 아끼는 현실 팁",
-      "자동차보험 갱신 전 꼭 챙길 할인 특약, 주행거리 환급과 티맵 안전운전 점수 비교",
-      "자동차보험료 아끼면서 보장은 든든하게! 자동차상해·대물 10억·물적할증 200만 원 세팅",
-      "배우자·자녀 운전 경력 인정 등록부터 첨단안전장치 할인까지 놓치기 쉬운 항목들",
-      "자동차보험 여러 곳 비교견적 조회하면 신용점수에 영향 있을까? 갱신 전 궁금증 정리"
-    ],
-    "commaTags": "자동차보험다이렉트비교견적, 다이렉트자동차보험갱신, 마일리지특약환급, 안전운전점수할인, 보험다모아자동차보험, 물적사고할증기준, 자동차보험경력인정, 자녀할인특약, 첨단안전장치할인, 차량유지비절약",
-    "metaDesc": "다이렉트 자동차보험 비교견적 시 설계사 채널 대비 보험료를 줄이는 원리와 주행거리 마일리지, 안전운전 점수, 자동차상해·대물 10억 실전 담보 세팅법을 안내합니다."
-  },
-  {
-    "rank": 5,
-    "keyword": "국세청원클릭환급경정청구",
-    "slug": "hometax-oneclick-5year-tax-refund",
-    "category": "📑 세무·절세",
-    "cpcUsd": "$2.35",
-    "cpcScore": 97,
-    "cpcTier": "초고단가 S급",
-    "ctrScore": 98,
-    "badge": "최근 5년 치 수수료 0원 환급",
-    "searchVol": "118,400",
-    "competition": "낮음 (공식 무료환급 블루오션)",
-    "compLevel": "low",
-    "adTriggers": [
-      "종합소득세 5년 환급금 조회",
-      "홈택스 원클릭 세금환급",
-      "프리랜서 3.3% 기한후신고",
-      "경정청구 수수료 무료",
-      "부당공제 가산세 예방"
-    ],
-    "hook": "민간 세무앱 수수료(10~20%) 없이 국세청 홈택스 '원클릭 환급 신고'로 최근 5년 치 누락된 종합소득세·원천징수 환급금을 무료로 돌려받는 방법",
-    "heroPhotoKey": "ts_tax_refund_hometax",
-    "titles": [
-      "국세청 원클릭 환급 신고 방법: 최근 5년 치 종합소득세 수수료 0원 조회 및 신청 절차",
-      "민간 환급 플랫폼 수수료(10~20%) vs 홈택스 원클릭 무료 환급 비교 및 경정청구 기준",
-      "3.3% 프리랜서·N잡러·퇴사자 놓친 세금 찾기: 기한후신고와 경정청구 차이점 분석",
-      "세금 환급 신청 시 과다·중복 공제로 인한 가산세 폭탄 막는 사전 검증 3원칙",
-      "홈택스·손택스 원클릭 세금환급 입금 소요 기간 및 지방소득세 자동 환급 확인법"
-    ],
-    "commaTags": "국세청원클릭환급, 종합소득세경정청구, 5년치세금환급조회, 홈택스원클릭신고, 프리랜서3.3환급, 기한후신고방법, 세금환급수수료무료, 지방소득세환급, 부양가족중복공제주의, 절세환급가이드",
-    "metaDesc": "국세청 홈택스 원클릭 환급 신고 서비스를 이용해 수수료 0원으로 최대 5년 치 종합소득세 미수령 환급금을 조회·신청하는 4단계 절차와 과다공제 가산세 주의사항을 정리했습니다."
-  },
-  {
-    "rank": 6,
-    "keyword": "퇴직연금DC형DB형차이IRP",
-    "slug": "retirement-pension-db-dc-irp-tax",
-    "category": "🏦 대출·금융",
-    "cpcUsd": "$2.25",
-    "cpcScore": 96,
-    "cpcTier": "초고단가 S급",
-    "ctrScore": 96,
-    "badge": "임금상승률 vs 운용수익률 공식",
-    "searchVol": "82,300",
-    "competition": "낮음 (금융 장문 SEO 강세)",
-    "compLevel": "low",
-    "adTriggers": [
-      "개인형 IRP 수수료 무료 증권사",
-      "퇴직연금 실물이전 비교",
-      "연금저축 IRP 세액공제 900만",
-      "퇴직소득세 30% 감면",
-      "TDF ETF 포트폴리오"
-    ],
-    "hook": "DB형(확정급여) vs DC형(확정기여) 임금상승률 손익분기점 비교표와 퇴직연금 실물이전 제도·개인형 IRP 연 900만 원(최대 148.5만 원) 세액공제 전략",
-    "heroPhotoKey": "ts_retirement_pension_irp",
-    "titles": [
-      "퇴직연금 DB형 DC형 차이 완벽 정리: 내 연봉 인상률에 따른 유불리 전환 기준표",
-      "개인형 IRP 세액공제 연 900만 원 한도 계산법 및 퇴직금 연금 수령 시 절세율(30~40%)",
-      "퇴직연금 실물이전(갈아타기) 제도 활용법: 은행·증권사 운용관리수수료 및 ETF 비교",
-      "DB형에서 DC형 전환 전 반드시 확인해야 할 비가역성 원칙과 임금피크제 대비 전략",
-      "연금저축펀드 600만 원 + IRP 300만 원 황금 배분 공식 및 중도인출 예외 사유 정리"
-    ],
-    "commaTags": "퇴직연금DB형DC형차이, 개인형IRP세액공제, 퇴직연금실물이전, 연금저축펀드비교, 임금피크제퇴직연금, 퇴직소득세절세, IRP운용수수료면제, 연말정산연금계좌, 노후자산관리, 금융감독원통합연금포털",
-    "metaDesc": "퇴직연금 DB형(확정급여형)과 DC형(확정기여형)의 수익 구조를 임금상승률 기준으로 비교하고, 개인형 IRP 세액공제 한도(900만원)와 실물이전 활용 전략을 상세히 안내합니다."
-  },
-  {
-    "rank": 7,
-    "keyword": "전세보증보험가입조건HUG",
-    "slug": "hug-hf-sgi-jeonse-deposit-insurance",
-    "category": "🏦 대출·금융",
-    "cpcUsd": "$2.15",
-    "cpcScore": 95,
-    "cpcTier": "초고단가 S급",
-    "ctrScore": 96,
-    "badge": "공시가격 126% 룰 · 3대 기관 비교",
-    "searchVol": "96,500",
-    "competition": "낮음 (법정 산식 스니펫)",
-    "compLevel": "low",
-    "adTriggers": [
-      "전세보증금반환보증 보험료 계산",
-      "HUG HF SGI 가입조건 비교",
-      "보증료 지자체 최대 30만 지원",
-      "안심전세앱 시세조회",
-      "임대차 확정일자 대항력"
-    ],
-    "hook": "HUG(주택도시보증공사)·HF(한국주택금융공사)·SGI(서울보증) 3대 보증기관 가입 요건 비교! 공시가격 140%×전세가율 90%(=126%) 산식 및 지자체 보증료 환급",
-    "heroPhotoKey": "ts_jeonse_hug_guarantee",
-    "titles": [
-      "전세보증보험 가입조건 총정리: HUG·HF·SGI 3대 보증기관 한도·보증료율 비교표",
-      "빌라·아파트 전세보증보험 126% 기준 계산법: 공시가격과 선순위 채권 확인 공식",
-      "전세보증금반환보증 신청 기한(계약기간 1/2 경과 전) 및 거절 사유 4가지 사전 점검",
-      "전세보증보험 보증료 최대 30만 원 지원사업(청년·신혼·전연령) 정부24 환급 신청법",
-      "계약서 작성 시 '보증보험 가입 불가 시 계약 무효·반환' 필수 특약 문구 작성 가이드"
-    ],
-    "commaTags": "전세보증보험가입조건, HUG전세보증금반환보증, HF전세지킴보증, SGI전세금보장신용보험, 공시가격126퍼센트계산, 전세보증료지원사업, 전세사기예방특약, 대항력확정일자, 안심전세앱, 임대차보증금보호",
-    "metaDesc": "HUG·HF·SGI 3대 전세보증보험 가입 조건과 보증 한도, 공시가격 126%(140%×90%) 계산 산식, 신청 기한, 지자체 보증료 최대 30만원 지원금 신청 방법을 비교 정리했습니다."
-  },
-  {
-    "rank": 8,
-    "keyword": "중개형ISA계좌세제혜택",
-    "slug": "brokerage-isa-account-tax-exemption",
-    "category": "📑 세무·절세",
-    "cpcUsd": "$1.95",
-    "cpcScore": 94,
-    "cpcTier": "고단가 A+급",
-    "ctrScore": 95,
-    "badge": "손익통산 비과세 + 9.9% 분리과세",
-    "searchVol": "91,000",
-    "competition": "낮음 (절세 시뮬레이션)",
-    "compLevel": "low",
-    "adTriggers": [
-      "중개형 ISA 수수료 우대 증권사",
-      "서민형 ISA 비과세 한도",
-      "국내상장 해외ETF 절세",
-      "ISA 만기 연금저축 전환",
-      "배당소득세 15.4% 면제"
-    ],
-    "hook": "일반 계좌 15.4% 배당·매매차익 과세 vs 중개형 ISA 손익통산 순이익 비과세 및 초과분 9.9% 분리과세! 3년 의무가입 후 연금계좌 이전 추가 세액공제(최대 300만 원)",
-    "heroPhotoKey": "us_stock_tax_saving_kr",
-    "titles": [
-      "중개형 ISA 계좌 세제혜택 완벽 분석: 손익통산 비과세 한도와 9.9% 분리과세 계산법",
-      "국내 상장 미국 S&P500·나스닥 ETF 투자 시 일반 계좌 vs 중개형 ISA 세금 비교표",
-      "서민형·일반형 ISA 가입 자격 기준 및 금융소득종합과세 대상자 개설 제한 주의사항",
-      "ISA 3년 만기 자금 연금저축·IRP 전환 시 최대 300만 원 추가 세액공제 활용 전략",
-      "중개형 ISA 계좌 개설 전 증권사 수수료 비교 및 원금 납입 한도 내 중도인출 규정"
-    ],
-    "commaTags": "중개형ISA계좌세제혜택, 서민형ISA가입조건, ISA손익통산계산, 9.9분리과세, 국내상장해외ETF절세, ISA만기연금전환, 배당주절세계좌, 증권사ISA비교, 금융소득절세, 재테크필수통장",
-    "metaDesc": "중개형 ISA 계좌의 손익통산 비과세 구조와 초과 수익 9.9% 저율 분리과세 혜택을 일반 주식계좌(15.4%)와 비교하고, 3년 만기 후 연금계좌 전환 세액공제 전략을 설명합니다."
-  },
-  {
-    "rank": 9,
-    "keyword": "노란우산공제소득공제한도",
-    "slug": "yellow-umbrella-deduction-6million",
-    "category": "📑 세무·절세",
-    "cpcUsd": "$1.90",
-    "cpcScore": 93,
-    "cpcTier": "고단가 A+급",
-    "ctrScore": 94,
-    "badge": "사업소득 구간별 최대 600만 공제",
-    "searchVol": "68,400",
-    "competition": "낮음 (자영업·프리랜서 타겟)",
-    "compLevel": "low",
-    "adTriggers": [
-      "노란우산공제 절세 계산기",
-      "소상공인 희망장려금 지원",
-      "개인사업자 종합소득세 절세",
-      "압류방지 공제금 복리이자",
-      "프리랜서 노란우산 가입조건"
-    ],
-    "hook": "개인사업자·프리랜서 과세표준 구간별 연 최대 600만 원 소득공제(최대 절세 효과 수백만 원) + 지자체 월 1~3만 원 희망장려금 + 법정 압류방지 및 연복리 적립",
-    "heroPhotoKey": "yellow_umbrella_tax",
-    "titles": [
-      "노란우산공제 소득공제 한도 계산표: 사업소득 구간별 연 최대 600만 원 절세 효과",
-      "개인사업자·3.3% 프리랜서 노란우산공제 가입 조건 및 지자체 희망장려금 신청 방법",
-      "노란우산공제 임의해약 시 기타소득세(16.5%) 원금 손실 주의! 폐업 공제금 수령 기준",
-      "소상공인 노란우산공제 월 부금액 설정 전략과 무담보 공제계약 대출·압류방지 혜택",
-      "종합소득세 신고 전 노란우산공제 일시납·선납 활용법 및 4단계 비대면 가입 절차"
-    ],
-    "commaTags": "노란우산공제소득공제한도, 소상공인노란우산혜택, 지자체희망장려금, 개인사업자종소세절세, 프리랜서노란우산가입, 노란우산중도해지세금, 폐업퇴직금마련, 중소기업중앙회공제, 압류방지통장, 사업자세금줄이기",
-    "metaDesc": "개인사업자와 소상공인을 위한 노란우산공제의 과세표준 구간별 소득공제 한도(최대 600만원)와 절세 금액, 지자체 희망장려금 신청, 임의해지 시 세금 주의사항을 정리했습니다."
-  },
-  {
-    "rank": 10,
-    "keyword": "주택연금수령액계산가입조건",
-    "slug": "hf-reverse-mortgage-monthly-payout",
-    "category": "🏦 대출·금융",
-    "cpcUsd": "$1.85",
-    "cpcScore": 93,
-    "cpcTier": "고단가 A+급",
-    "ctrScore": 94,
-    "badge": "부부 중 1명 만 55세 · 공시가 12억",
-    "searchVol": "64,900",
-    "competition": "낮음 (은퇴금융 고체류)",
-    "compLevel": "low",
-    "adTriggers": [
-      "한국주택금융공사 예상연금 조회",
-      "우대형 주택연금 20% 증액",
-      "공시가격 12억 주택연금",
-      "종신지급방식 정액형 비교",
-      "부모님 노후연금 설계"
-    ],
-    "hook": "부부 중 1인 만 55세 이상·공시가격 합산 12억 원 이하 가입 가능! 연령·주택가격별 월 예상 수령액 구조와 우대형 주택연금(최대 20% 증액)·사후 정산 원칙",
-    "heroPhotoKey": "housing_pension_home_kr",
-    "titles": [
-      "주택연금 수령액 계산 및 가입 조건: 공시가격 12억 기준 연령별 월 지급금 비교표",
-      "한국주택금융공사(HF) 일반 주택연금 vs 우대형 주택연금(최대 20% 증액) 자격 분석",
-      "주택연금 가입 후 집값이 오르거나 떨어지면 어떻게 될까? 사후 정산 및 상속 규정",
-      "다주택자·주거용 오피스텔 주택연금 가입 가능 여부와 선순위 주담대 상환형 활용법",
-      "HF 홈페이지 예상연금 조회부터 보증서 발급까지 주택연금 신청 4단계 가이드"
-    ],
-    "commaTags": "주택연금수령액계산, 주택연금가입조건, 한국주택금융공사주택연금, 공시가격12억기준, 우대형주택연금자격, 주택연금단점상속, 노후은퇴자금설계, 주담대상환용주택연금, 만55세연금신청, 부동산연금화가이드",
-    "metaDesc": "한국주택금융공사(HF) 주택연금의 가입 연령(만 55세 이상), 공시가격 12억원 기준, 주택 가격 및 나이별 월 수령액 산정 구조와 우대형 증액·상속 정산 원칙을 안내합니다."
-  },
-  {
-    "rank": 11,
-    "keyword": "미국주식양도소득세손익통산",
-    "slug": "us-stock-capital-gains-tax-250m",
-    "category": "📑 세무·절세",
-    "cpcUsd": "$1.80",
-    "cpcScore": 92,
-    "cpcTier": "고단가 A+급",
-    "ctrScore": 95,
-    "badge": "연 250만 기본공제 · 결제일 T+1 주의",
-    "searchVol": "103,500",
-    "competition": "낮음 (연말·5월 시즌 폭발)",
-    "compLevel": "low",
-    "adTriggers": [
-      "해외주식 양도세 무료 대행 증권사",
-      "미국주식 손익통산 절세매도",
-      "배우자 증여 이월과세 기준",
-      "선입선출 이동평균법 차이",
-      "양도소득금액 피부양자 탈락"
-    ],
-    "hook": "해외주식 연간 순수익 250만 원 기본공제 초과분 22% 과세! 12월 말 결제일(미국 T+1 기준) 마감일 확인법, 평가손실 종목 손익통산 매도, 증권사 무료 신고대행 활용",
-    "heroPhotoKey": "ts_us_stock_capital_gain_tax",
-    "titles": [
-      "미국주식 양도소득세 250만 원 절세 공식: 연말 손익통산 매도 및 결제일(T+1) 기준표",
-      "해외주식 양도소득세 22% 계산법: 증권사별 선입선출법 vs 이동평균법 세액 차이 비교",
-      "미국주식 수익 실현 시 건강보험 피부양자 및 연말정산 부양가족 공제 탈락 기준 주의",
-      "5월 해외주식 양도소득세 확정신고 방법: 증권사 무료 신고대행 vs 홈택스 직접 합산",
-      "배우자 증여 공제(6억 원) 활용한 해외주식 절세 시 1년 보유 의무(이월과세) 체크리스트"
-    ],
-    "commaTags": "미국주식양도소득세, 해외주식손익통산, 양도세250만원공제, 미국주식결제일기준, 선입선출이동평균법, 해외주식양도세신고대행, 부양가족인적공제양도소득, 배우자주식증여절세, 서학개미세금가이드, 홈택스양도세신고",
-    "metaDesc": "미국주식 등 해외주식 양도소득세 연간 250만원 기본공제와 초과분 22% 세율 계산법, 12월 말 T+1 결제일 기준 손익통산 매도 전략, 부양가족 공제 탈락 주의점을 정리했습니다."
-  },
-  {
-    "rank": 12,
-    "keyword": "청년주택드림청약통장전환",
-    "slug": "youth-housing-dream-subscription-45",
-    "category": "🏦 대출·금융",
-    "cpcUsd": "$1.70",
-    "cpcScore": 91,
-    "cpcTier": "고단가 A급",
-    "ctrScore": 94,
-    "badge": "최고 연 4.5% · 비과세 + 소득공제",
-    "searchVol": "76,200",
-    "competition": "낮음 (청년 금융 고전환)",
-    "compLevel": "low",
-    "adTriggers": [
-      "청년주택드림청약통장 전환 서류",
-      "주택청약 연말정산 소득공제 300만",
-      "청년주택드림대출 2.2% 연계",
-      "무주택 세대주 비과세 신청",
-      "수탁은행 모바일 전환"
-    ],
-    "hook": "만 19~34세(연소득 5천만 원 이하 무주택자) 최고 연 4.5% 금리 + 이자소득 500만 원 비과세 + 연 300만 원 한도 40% 소득공제! 기존 일반 청약통장 납입횟수 승계 전환법",
-    "heroPhotoKey": "deposit_protection_bankbook",
-    "titles": [
-      "청년주택드림청약통장 전환 조건 및 혜택: 최고 연 4.5% 금리·비과세·소득공제 총정리",
-      "기존 일반 주택청약 vs 청년주택드림청약통장 비교: 가입 기간·납입 인정회차 승계 기준",
-      "청약 당첨 후 최저 연 2.2% 청년주택드림대출 연계 조건(1년 가입·1천만원 납입) 분석",
-      "청년주택드림청약통장 전환 시 직전연도 소득확인증명서 발급 및 비과세 신청 주의사항",
-      "수탁은행 모바일 앱 비대면 전환 신청부터 월 최대 100만 원 납입 활용 4단계 가이드"
-    ],
-    "commaTags": "청년주택드림청약통장전환, 청년청약통장금리4.5, 주택청약소득공제300만, 청년주택드림대출조건, 소득확인증명서발급, 청약통장납입횟수승계, 이자소득비과세500만, 무주택청년통장, 내집마련청약전략, 주택도시기금청약",
-    "metaDesc": "만 19~34세 무주택 청년을 위한 청년주택드림청약통장의 전환 자격(소득 5천만원 이하), 최고 연 4.5% 금리, 비과세·소득공제 혜택, 기존 통장 회차 승계 절차를 정리했습니다."
-  },
-  {
-    "rank": 13,
-    "keyword": "건강보험료환급금본인부담상한제",
-    "slug": "nhis-health-insurance-refund-cap",
-    "category": "🛡️ 보험·환급",
-    "cpcUsd": "$1.65",
-    "cpcScore": 91,
-    "cpcTier": "고단가 A급",
-    "ctrScore": 96,
-    "badge": "3년 소멸시효 · 공단 공식 무료조회",
-    "searchVol": "109,200",
-    "competition": "낮음 (환급 행동의도 최상)",
-    "compLevel": "low",
-    "adTriggers": [
-      "국민건강보험공단 환급금 조회",
-      "본인부담상한액 초과금 지급신청",
-      "The건강보험 모바일 환급",
-      "실손보험 본인부담상한제 공제",
-      "과오납 보험료 계좌입금"
-    ],
-    "hook": "과오납 건강보험료 환급금과 연간 급여 의료비 상한 초과액을 돌려주는 본인부담상한제 환급금! 3년 소멸시효 전 The건강보험 앱 1분 조회 및 실손보험 중복 청구 주의점",
-    "heroPhotoKey": "nhis_refund_mobile_kr",
-    "titles": [
-      "건강보험료 환급금 및 본인부담상한제 조회 방법: 3년 소멸 전 계좌 입금 신청 절차",
-      "본인부담상한제 소득분위별 상한액 기준표와 비급여 제외 급여 항목 산정 방식 분석",
-      "본인부담상한제 환급금 수령 시 실손의료보험 보험금 감액·환수 기준 필수 주의사항",
-      "공단 사칭 스미싱 문자 구별법 및 정부24·The건강보험 공식 비대면 신청 4단계",
-      "퇴사·이직·피부양자 자격 변동 후 발생하는 건강보험료 정산 과오납 환급 체크리스트"
-    ],
-    "commaTags": "건강보험료환급금조회, 본인부담상한제기준, 국민건강보험공단환급금, The건강보험앱신청, 의료비본인부담상한액, 실손보험본인부담상한제, 건보료과오납환급, 건강보험소멸시효3년, 병원비환급제도, 정부24미환급금찾기",
-    "metaDesc": "국민건강보험공단의 건강보험료 과오납 환급금과 본인부담상한제 초과금의 대상 기준, 3년 소멸시효, The건강보험 비대면 입금 신청 절차 및 실손보험 중복 주의사항을 안내합니다."
-  },
-  {
-    "rank": 14,
-    "keyword": "연말정산부양가족인적공제기준",
-    "slug": "2026-yearend-tax-dependent-deduction-guide",
-    "category": "📑 세무·절세",
-    "cpcUsd": "$1.85",
-    "cpcScore": 93,
-    "cpcTier": "고단가 A+급",
-    "ctrScore": 98,
-    "badge": "2026 귀속 개정 · 소득금액 100만 룰",
-    "searchVol": "148,600",
-    "competition": "낮음 (2026 개정세법 스니펫)",
-    "compLevel": "low",
-    "adTriggers": [
-      "연말정산 환급금 계산기",
-      "개인형 IRP 세액공제 900만",
-      "부모님 별거 부양가족 등록",
-      "자녀세액공제 25만 55만",
-      "경정청구 세금환급"
-    ],
-    "hook": "2026년 귀속 연말정산 부양가족 1인당 150만 원 기본공제 출생연도 기준(1966년 이전·2006년 이후) + 소득금액 100만 원 판정표 + 바뀐 자녀세액공제·카드한도 총정리",
-    "heroPhotoKey": "ts_yearend_family_docs_1",
-    "titles": [
-      "2026년 귀속 연말정산 부양가족 인적공제 기준, 부모님·자녀 나이와 소득금액 100만 원 쉽게 따져보기",
-      "따로 사는 부모님 연말정산 부양가족 등록 조건, 기초연금·국민연금 소득 기준과 동의 방법",
-      "연말정산 부양가족 소득금액 100만 원과 총급여 500만 원 차이, 가산세 피하는 현실 체크 포인트",
-      "올해 달라진 자녀세액공제 금액(25·55·95만 원)과 기본공제 탈락해도 챙기는 의료비·교육비",
-      "홈택스·손택스 부모님 부양가족 간소화 자료제공 동의 방법과 세법상 장애인 추가공제 팁"
-    ],
-    "commaTags": "연말정산부양가족인적공제기준, 2026년귀속연말정산, 부양가족소득금액100만원, 부모님연말정산공제조건, 총급여500만원기준, 자녀세액공제2026, 경로우대추가공제, 간소화자료제공동의, 맞벌이부양가족몰아주기, 연말정산가산세예방",
-    "metaDesc": "2026년 귀속 연말정산 부양가족 인적공제(1인당 150만원) 출생연도 기준과 연간 소득금액 100만원(근로소득만 총급여 500만원) 판정표, 달라진 자녀세액공제·카드 한도를 정리했습니다."
-  },
-  {
-    "rank": 15,
-    "keyword": "알뜰폰번호이동요금제비교",
-    "slug": "mvno-self-usim-plan-comparison",
-    "category": "📱 통신·생활비",
-    "cpcUsd": "$1.55",
-    "cpcScore": 90,
-    "cpcTier": "고단가 A급",
-    "ctrScore": 96,
-    "badge": "동일 통신3사 망 · 월 3~4만 원 절감",
-    "searchVol": "98,700",
-    "competition": "낮음 (평생할인 vs 프로모션)",
-    "compLevel": "low",
-    "adTriggers": [
-      "알뜰폰 허브 요금제 비교",
-      "모두의요금제 무제한 특가",
-      "편의점 원칩 셀프개통",
-      "인터넷 알뜰폰 결합할인",
-      "선택약정 위약금 조회"
-    ],
-    "hook": "SKT·KT·LGU+ 동일 통화품질 그대로 월 1~2만 원대 무제한! 7개월 한시 프로모션 vs 평생 할인 요금제 비교법 및 편의점 유심 5분 셀프개통 절차",
-    "heroPhotoKey": "ts_mvno_usim_smartphone",
-    "titles": [
-      "알뜰폰 번호이동 요금제 비교 기준: 통신 3사 망 품질 차이와 평생할인 vs 특가 선택법",
-      "편의점 유심 구매 후 5분 만에 끝내는 알뜰폰 셀프개통 4단계 및 번호이동 가능 시간",
-      "알뜰폰 갈아타기 전 필수 체크! 기존 통신사 선택약정 할인반환금·인터넷 결합 유지 조건",
-      "데이터 무제한(QOS 1Mbps·3Mbps·5Mbps) 속도별 유튜브·내비게이션 실사용 체감 비교표",
-      "금융 인증·교통카드(NFC 유심)·소액결제까지 알뜰폰 개통 시 놓치기 쉬운 주의사항"
-    ],
-    "commaTags": "알뜰폰번호이동방법, 알뜰폰요금제비교, 알뜰폰셀프개통순서, 데이터무제한QOS속도, NFC유심교통카드, 알뜰폰인터넷결합할인, 통신비절약방법, 알뜰폰허브조회, 평생할인요금제, 자급제알뜰폰조합",
-    "metaDesc": "통신 3사 망을 그대로 사용하는 알뜰폰 번호이동 요금제의 데이터 속도(1~5Mbps)별 비교표, 프로모션 기간 확인법, 기존 위약금 점검 및 5분 셀프개통 순서를 안내합니다."
-  },
-  {
-    "rank": 16,
-    "keyword": "국민내일배움카드국비지원신청",
-    "slug": "hrd-naeilbaeum-card-training-grant",
-    "category": "📱 통신·생활비",
-    "cpcUsd": "$1.45",
-    "cpcScore": 89,
-    "cpcTier": "고단가 A급",
-    "ctrScore": 94,
-    "badge": "5년간 300~500만 원 훈련비 지원",
-    "searchVol": "86,100",
-    "competition": "낮음 (직장인·구직자 스테디)",
-    "compLevel": "low",
-    "adTriggers": [
-      "고용24 국민내일배움카드 발급",
-      "K-디지털 기초역량훈련",
-      "국비지원 자격증 과정 조회",
-      "훈련장려금 월 최대 11.6만",
-      "재직자 국비지원 자부담률"
-    ],
-    "hook": "구직자·재직자·자영업자·대학생(3학년~) 5년간 기본 300만~최대 500만 원 국비 훈련비 지원! 고용24 온라인 발급 절차 및 훈련장려금 수령 요건",
-    "heroPhotoKey": "res_naeil_card_app",
-    "titles": [
-      "국민내일배움카드 국비지원 신청 자격 총정리: 재직자·대학생 발급 기준 및 지원 한도",
-      "고용24 국민내일배움카드 온라인 발급 4단계 절차 및 농협·신한 제휴카드 선택 기준",
-      "내일배움카드 발급 제외 대상(공무원·고소득자 기준)과 수강 포기 시 패널티 차감 주의점",
-      "국비지원 훈련비 자기부담률 계산법 및 월 최대 11만 6천 원 훈련장려금 수령 조건",
-      "K-디지털 기초역량훈련 추가 50만 원 한도 활용법 및 유망 자격증 과정 검색 가이드"
-    ],
-    "commaTags": "국민내일배움카드신청, 국비지원자격증과정, 고용24내일배움카드, 직장인내일배움카드조건, 훈련장려금수령조건, K디지털기초역량훈련, 대학생내일배움카드, 직업훈련포털사용법, 자기계발지원금, 국비교육자부담률",
-    "metaDesc": "고용24에서 신청하는 국민내일배움카드의 발급 자격(재직자·구직자·졸업까지 2년 이내 대학생), 5년간 300~500만원 지원 한도, 훈련장려금 조건 및 수강 패널티 주의사항을 정리했습니다."
-  },
-  {
-    "keyword": "파킹통장금리비교예금자보호",
-    "slug": "parking-account-cma-rate-comparison",
-    "category": "🏦 대출·금융",
-    "cpcUsd": "$1.75",
-    "cpcTier": "고단가 A급",
-    "badge": "예금자보호 1억 · 일복리 비교",
-    "searchVol": "84,200",
-    "hook": "예금자보호한도 1억 원 상향 적용 기준 시중·저축은행 파킹통장 vs 증권사 발행어음·RP형 CMA 금리 및 세후 이자 비교"
-  },
-  {
-    "keyword": "고향사랑기부제10만원세액공제",
-    "slug": "hometown-love-donation-tax-credit",
-    "category": "📑 세무·절세",
-    "cpcUsd": "$1.45",
-    "cpcTier": "고단가 A급",
-    "badge": "10만 전액환급 · 20만 구간 44% 공제",
-    "searchVol": "92,100",
-    "hook": "연말정산 10만 원 기부 시 100% 전액 세액공제 + 2026년 확대된 10만 초과~20만 원 이하 44% 세액공제 및 30% 지역 답례품 수령 계산법"
-  },
-  {
-    "keyword": "계약갱신청구권5%인상계산법",
-    "slug": "lease-renewal-right-5percent-calc",
-    "category": "🏦 대출·금융",
-    "cpcUsd": "$1.55",
-    "cpcTier": "고단가 A급",
-    "badge": "만기 6~2개월 전 · 전환율 산식",
-    "searchVol": "89,400",
-    "hook": "주택임대차보호법 만기 6개월~2개월 전 문자 통보 효력 기준과 보증금·월세 5% 상한 및 법정 전월세전환율 계산표"
-  },
-  {
-    "keyword": "배당주연말배당기준일확인법",
-    "slug": "dividend-ex-date-lookup-seibro",
-    "category": "📑 세무·절세",
-    "cpcUsd": "$1.75",
-    "cpcTier": "고단가 A+급",
-    "badge": "벚꽃배당 기업 조회 · 세이브로",
-    "searchVol": "77,800",
-    "hook": "12월 말 결산 배당 vs 내년 2~4월 이사회 정관 변경(선배당액 확정 후배당기준일) 기업 세이브로 구분 조회법"
-  },
-  {
-    "keyword": "자동차세연납신청할인율위택스",
-    "slug": "car-tax-annual-prepayment-wetax",
-    "category": "📑 세무·절세",
-    "cpcUsd": "$1.50",
-    "cpcTier": "고단가 A급",
-    "badge": "1월 연납 공제 · 중도 매각 환급",
-    "searchVol": "114,000",
-    "hook": "위택스·이택스 1월 자동차세 연납 일시납부 세액공제율 계산과 카드사 무이자 혜택, 연도 중 폐차·매도 시 일할 환급 절차"
-  },
-  {
-    "keyword": "숨은보험금찾기내보험찾아줌",
-    "slug": "find-hidden-insurance-cont-or-kr",
-    "category": "🛡️ 보험·환급",
-    "cpcUsd": "$2.20",
-    "cpcTier": "초고단가 S급",
-    "badge": "중도·만기·휴면보험금 통합청구",
-    "searchVol": "105,600",
-    "hook": "생명·손해보험협회 내보험찾아줌(Zoom) 1분 통합조회로 잠자고 있는 중도배당·만기·휴면보험금 이자 구조 확인 후 청구"
-  },
-  {
-    "keyword": "휴면예금찾아줌어카운트인포",
-    "slug": "dormant-deposit-accountinfo-lookup",
-    "category": "🏦 대출·금융",
-    "cpcUsd": "$1.80",
-    "cpcTier": "고단가 A+급",
-    "badge": "장기 미사용 계좌 잔액 원클릭 이전",
-    "searchVol": "99,300",
-    "hook": "서민금융진흥원 휴면예금찾아줌 및 금융결제원 계좌정보통합관리(어카운트인포) 1년 이상 미사용 소액 계좌 잔액 회수"
-  },
-  {
-    "keyword": "개인사업자부가가치세절세체크",
-    "slug": "vat-deduction-checklist-business",
-    "category": "📑 세무·절세",
-    "cpcUsd": "$2.10",
-    "cpcTier": "초고단가 S급",
-    "badge": "매입세액 공제 vs 불공제 구분",
-    "searchVol": "73,500",
-    "hook": "일반과세자·간이과세자 부가가치세 신고 전 사업용 신용카드 홈택스 등록 및 차량·접대비 매입세액 불공제 구분 기준"
-  },
-  {
-    "keyword": "인터넷약정만기재약정이동비교",
-    "slug": "internet-tv-contract-renewal-guide",
-    "category": "📱 통신·생활비",
-    "cpcUsd": "$2.50",
-    "cpcTier": "초고단가 S급",
-    "badge": "3년 약정 만기 · 경품고시제 기준",
-    "searchVol": "81,900",
-    "hook": "초고속 인터넷·IPTV 3년 약정 만료 후 방치 시 손해! 통신사 이동 현금 사은품(경품고시제 상한) vs 기존 재약정 요금할인 손익 비교"
-  },
-  {
-    "keyword": "신용점수올리는법KCB나이스차이",
-    "slug": "raise-credit-score-kcb-nice-rules",
-    "category": "🏦 대출·금융",
-    "cpcUsd": "$1.95",
-    "cpcTier": "고단가 A+급",
-    "badge": "신용카드 한도소진율 30~50% 공식",
-    "searchVol": "95,200",
-    "hook": "대출 심사 직전 KCB(올크레딧)와 NICE(나이스지키미) 평가 가중치 차이 분석 및 비금융정보 등록·한도소진율 관리법"
-  },
-  {
-    "keyword": "근로장려금반기정기신청자격",
-    "slug": "eitc-eligibility-income-asset-limit",
-    "category": "📑 세무·절세",
-    "cpcUsd": "$1.60",
-    "cpcTier": "고단가 A급",
-    "badge": "단독·홑벌이·맞벌이 재산 2.4억 미만",
-    "searchVol": "138,000",
-    "hook": "국세청 근로·자녀장려금 가구 유형별 총소득 기준금액과 가구원 합산 재산 2억 4천만 원 미만(부채 미차감) 감액 구간 계산"
-  },
-  {
-    "keyword": "전기요금한전에너지캐시백신청",
-    "slug": "kepco-energy-cashback-discount-calc",
-    "category": "📱 통신·생활비",
-    "cpcUsd": "$1.35",
-    "cpcTier": "고단가 A급",
-    "badge": "절감률별 kWh당 최대 100원 차감",
-    "searchVol": "88,100",
-    "hook": "한국전력공사 주택용 에너지캐시백 직전 2개년 동월 평균 대비 3% 이상 절감 시 다음 달 전기요금 자동 차감 신청법"
-  }
-]
-
-TISTORY_KEYWORD_CATALOG = build_tistory_keyword_catalog(BASE_28_TOPICS)
+BASE_28_TOPICS = LONGTAIL_28_TOPICS
+TISTORY_KEYWORD_CATALOG = build_tistory_keyword_catalog(LONGTAIL_28_TOPICS)

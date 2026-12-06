@@ -34,10 +34,10 @@ HTTP_UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, 
 
 SCORING_FORMULA_DOC = {
     "trendScore": "0-25점 (구글 자동완성 +8, 다음 자동완성 +8, 동시출현 보너스 +3, 14일 이내 뉴스 +2~4, Google Trends KR +4)",
-    "seasonScore": "0-25점 (당월 핵심 시즌 24점, 35일 내 마감임박 25점, 익월 임박 시즌 22점, 활성 시즌 17점, 상시 고단가 13점)",
-    "intentScore": "0-20점 (문제해결/비교/계산·환급/자격 등 명확한 검색 의도)",
+    "seasonScore": "0-25점 (당월 핵심 시즌 24점, 35일 내 마감임박 25점, 익월 임박 시즌 22점, 활성 시즌 17점, 상시 고수요 15점)",
+    "intentScore": "0-20점 (문제해결/연봉·금액 구간 계산/예외·손익/중도해지 등 구체적 롱테일 의도)",
     "cpcScore": "0-20점 (애드센스 금융·보험·세무 예상 CPC 단가 환산)",
-    "seoOpportunityScore": "0-10점 (롱테일 구체성·표/FAQ 구조 적합도·경쟁 강도)",
+    "seoOpportunityScore": "0-10점 (신규 블로그 구글 1페이지 롱테일 경쟁우위·계산표/예외기준 적합도)",
 }
 
 
@@ -130,6 +130,9 @@ KNOWN_CLUSTER_USED_PHOTOS: Dict[str, List[str]] = {
         "ts_yearend_income_calc_2",
     ],
     "retirement_pension_db_dc": [
+        "ts_retirement_pension_irp",
+    ],
+    "pension_savings_irp_900": [
         "ts_retirement_pension_irp",
     ],
     "jeonse_hug_guarantee": [
@@ -594,7 +597,46 @@ def infer_category_and_cpc(text: str) -> Tuple[str, str, str]:
         return "🏦 대출·금융", "$2.05", "초고단가 S급"
     if re.search(r"세금|연말정산|부양가족|인적공제|간소화|소득공제|세액공제|환급|양도|종소세|원클릭|경정청구|배당|isa|기부제|노란우산|부가가치세|자동차세|장려금|월세|의료비", s):
         return "📑 세무·절세", "$1.90", "고단가 A+급"
-    return "📱 통신·생활비", "$1.55", "고단가 A급"
+    return "📱 통신·생활비", "$1.65", "고단가 A급"
+
+
+def infer_target_and_intent(readable: str, hook: str = "") -> Tuple[str, str, str]:
+    """Infer targetAudience, searchIntent, and longtailAngle from concrete query text."""
+    s = cat.decode_html_entities(f"{readable} {hook}")
+    if re.search(r"중도퇴사|이직|원천징수", s):
+        target = "연도 중 이직·퇴사한 직장인"
+    elif re.search(r"임금피크제", s):
+        target = "임금피크제 앞둔 50대 직장인"
+    elif re.search(r"피부양자|임의계속가입", s):
+        target = "은퇴자·부모님 부양 직장인"
+    elif re.search(r"실손|의료비|상한제", s):
+        target = "병원비·실손보험 보유 가입자"
+    elif re.search(r"전세|월세|계약갱신|청약", s):
+        target = "전월세 세입자·무주택 청년"
+    elif re.search(r"프리랜서|노란우산|개인사업자|부가가치세", s):
+        target = "3.3% 프리랜서·소상공인"
+    elif re.search(r"미국주식|해외주식|ISA|배당|IRP|연금저축", s):
+        target = "절세 계좌·해외주식 투자자"
+    elif re.search(r"알뜰폰|인터넷|자동차세|에어컨|실업급여", s):
+        target = "고정비·생활비 아끼는 실사용자"
+    else:
+        target = "실제 조건·손익 따지는 금융 수요자"
+
+    if re.search(r"중도해지|16\.5%|해지|추징", s):
+        intent = "중도해지·손해방지"
+    elif re.search(r"후회|철회|원복|부결|거절|실거주|동의\s*없이", s):
+        intent = "예외·후회방지"
+    elif re.search(r"탈락|가산세|과소신고|불이익|중복", s):
+        intent = "예외·탈락방지"
+    elif re.search(r"손익분기|손익|vs|차이|조기수령", s):
+        intent = "비교·손익분기"
+    elif re.search(r"황금비율|25%|연봉|100만|250만|300만|환급|공제", s):
+        intent = "계산·환급"
+    else:
+        intent = "상황별 대처"
+
+    angle = f"구체적 금액·예외 조건으로 1페이지를 노리는 롱테일 주제({intent})"
+    return target, intent, angle
 
 
 def make_english_slug(kw: str) -> str:
@@ -607,13 +649,14 @@ def make_english_slug(kw: str) -> str:
         ("청년주택드림", "youth-dream"), ("미국주식", "us-stock"), ("양도소득세", "capital-gain"),
         ("건강보험", "health-insurance"), ("피부양자", "dependent-health"), ("알뜰폰", "mvno"),
         ("근로장려금", "eitc"), ("자동차세", "car-tax"), ("파킹통장", "parking-account"),
-        ("실업급여", "unemployment-benefit"), ("운전자보험", "driver-insurance"), ("문화누리", "munhwanuri"),
+        ("실업급여", "unemployment-benefit"), ("운전자보험", "driver-insurance"), ("임금피크제", "wage-peak"),
+        ("임의계속가입", "nhis-voluntary"), ("중도퇴사", "midyear-resign"), ("중도해지", "early-cancel"),
     ]
     parts = [en for kr, en in pairs if kr in kw]
     if not parts:
         h = sum((i + 1) * ord(ch) for i, ch in enumerate(kw)) % 99999
-        return f"kr-finance-seo-{h}"
-    return "-".join(parts[:3]) + "-guide"
+        return f"kr-finance-longtail-{h}"
+    return "-".join(parts[:3]) + "-longtail"
 
 
 _GENERIC_SHARED_TOKENS = {
@@ -632,7 +675,6 @@ def _token_similarity_hit(cand_tokens: Set[str], cand_clusters: Set[str], query_
     overlap = cand_tokens & q_tokens
     if len(overlap) >= 2:
         return True
-    # Single distinctive compound >= 4 chars not in shared umbrella words
     long_overlap = [t for t in overlap if len(t) >= 4 and t not in _GENERIC_SHARED_TOKENS]
     return len(long_overlap) >= 1 and len(q_tokens) <= 2
 
@@ -673,7 +715,6 @@ def match_trend_evidence(item: Dict[str, Any], signals: Dict[str, Any], now_kst:
                 return q
         return None
 
-    # Curated keywords check suggestSeeds first, then distinctive non-shared token fallback
     if not g_hits and item.get("source") in ("curated_catalog", "curated_seasonal"):
         m_g = _find_suggest_match(signals.get("googleSuggest", []))
         if m_g:
@@ -706,8 +747,8 @@ def synthesize_live_suggest_candidates(
     signals: Dict[str, Any],
     now_kst: datetime.datetime,
     max_discoveries: int = 5,
-) -> Tuple[List[Dict[str, Any]], List[Dict[str, Any]]]:
-    """Promote high-intent live Google+Daum Suggest queries not covered by the static catalog."""
+) -> Tuple[List[Dict[str, Any]], List[Dict[str, Any]], List[Dict[str, Any]]]:
+    """Promote high-intent long-tail Google+Daum Suggest queries; reject broad head terms."""
     freq_sources: Dict[str, Set[str]] = {}
     raw_by_norm: Dict[str, str] = {}
 
@@ -738,8 +779,8 @@ def synthesize_live_suggest_candidates(
 
     discovered: List[Dict[str, Any]] = []
     dropped_ambig: List[Dict[str, Any]] = []
+    dropped_broad: List[Dict[str, Any]] = []
 
-    # Prioritize cross-platform (both Google & Daum) suggestions first
     ordered_norms = sorted(
         freq_sources.keys(),
         key=lambda k: (-len(freq_sources[k]), -len(raw_by_norm[k])),
@@ -758,12 +799,18 @@ def synthesize_live_suggest_candidates(
             dropped_ambig.append({"keyword": readable, "reason": bad_reason, "source": "suggest"})
             continue
 
+        is_broad, broad_reason = cat.check_broad_head_keyword(kw_compact, "", readable)
+        if is_broad:
+            dropped_broad.append({"keyword": readable, "reason": broad_reason, "source": "suggest"})
+            continue
+
         fake_cand = {"keyword": kw_compact, "readableKeyword": readable, "titles": []}
         dup, _, _ = cat.match_against_excluded(fake_cand, catalog_pseudo_excluded)
         if dup:
             continue
 
         category, cpc_usd, cpc_tier = infer_category_and_cpc(readable)
+        target_aud, search_intent, longtail_angle = infer_target_and_intent(readable)
         slug = make_english_slug(kw_compact)
         cur_m = now_kst.month
         cand_obj: Dict[str, Any] = {
@@ -773,27 +820,31 @@ def synthesize_live_suggest_candidates(
             "category": category,
             "cpcUsd": cpc_usd,
             "cpcTier": cpc_tier,
-            "ctrScore": 93,
-            "searchVol": "58,000+" if len(freq_sources[norm]) == 2 else "42,000+",
-            "competition": "낮음 (실시간 구글·다음 자동완성 발굴)",
+            "ctrScore": 95,
+            "searchVol": "6,800" if len(freq_sources[norm]) == 2 else "4,200",
+            "competition": "낮음 (구글 1페이지 롱테일 실시간 발굴)",
             "compLevel": "low",
-            "badge": "구글·다음 실시간 수요" if len(freq_sources[norm]) == 2 else "실시간 자동완성 발굴",
-            "hook": f"최근 구글·다음 검색량이 급증한 '{readable}' 적용 기준, 조건별 손익 비교와 온라인 신청 순서 정리",
+            "badge": "구글·다음 롱테일 실수요" if len(freq_sources[norm]) == 2 else "롱테일 자동완성 발굴",
+            "targetAudience": target_aud,
+            "searchIntent": search_intent,
+            "longtailAngle": longtail_angle,
+            "intentType": search_intent,
+            "isLongtail": True,
+            "hook": f"'{readable}' 실제 조건별 계산 예시와 손해 보는 예외 기준, 문제 해결 순서를 정리한 롱테일 초안",
             "heroPhotoKey": "",
             "titles": [
-                f"{readable}, 내 조건에서는 어디까지 해당될까?",
-                f"{readable} 진행 전 꼭 확인할 3가지 (모르면 손해)",
-                f"{readable} 온라인 신청 방법과 준비 서류 순서대로 보기",
-                f"{readable} 조건별로 유리한 경우와 불리한 경우 비교",
-                f"{readable} 자주 묻는 질문 3가지, 헷갈리는 부분만 정리",
+                f"{readable}, 내 소득·상황에서 실제로 얼마 차이 날까? 계산 기준",
+                f"{readable} 몰라서 손해 보거나 불리해지는 예외 조건 3가지",
+                f"{readable} 비대면 조회·신청 순서와 꼭 확인할 현실 포인트",
+                f"{readable} 조건별 유불리 비교, 전환·신청 전 체크 기준",
+                f"{readable} 자주 묻는 예외 질문 3가지, 헷갈리는 부분만 정리",
             ],
-            "commaTags": f"{kw_compact}, {readable}, {kw_compact}조건, {kw_compact}신청방법",
-            "metaDesc": f"최신 검색 수요가 높은 {readable} 핵심 기준과 조건별 비교, 주의사항 3가지 및 온라인 신청 순서를 정리했습니다.",
-            "adTriggers": [f"{readable} 비교", f"{readable} 조건", "비대면 조회"],
+            "commaTags": f"{kw_compact}, {readable}, {kw_compact}계산, {kw_compact}예외",
+            "metaDesc": f"구체적인 검색 의도에 맞춘 {readable} 계산 예시, 불리한 예외 조건 및 실전 대처 순서를 정리했습니다.",
+            "adTriggers": [f"{readable} 계산", f"{readable} 예외", "손익 비교"],
             "activeMonths": "all",
-            "peakMonths": [cur_m] if re.search(r"연말정산|기부금|미리보기|간소화|자동차세|연납|건강검진|문화누리|부가가치세", readable) else [],
+            "peakMonths": [cur_m] if re.search(r"연말정산|기부금|미리보기|간소화|자동차세|연납|건강검진|문화누리|부가가치세|임금피크제|퇴사", readable) else [],
             "evergreen": True,
-            "intentType": "문제해결·실시간형",
             "source": "live_google_daum_suggest",
         }
         discovered.append(cand_obj)
@@ -810,13 +861,13 @@ def synthesize_live_suggest_candidates(
         if len(discovered) >= max_discoveries:
             break
 
-    return discovered, dropped_ambig[:20]
+    return discovered, dropped_ambig[:20], dropped_broad[:20]
 
 
 def score_candidate(
     item: Dict[str, Any], evidence: Dict[str, Any], now_kst: datetime.datetime
 ) -> Tuple[int, Dict[str, int], str]:
-    """Transparent 100-point Google/Daum SEO scoring function."""
+    """Transparent 100-point Google/Daum Long-Tail SEO scoring function."""
     # 1. Trend & live search demand (0-25)
     t_score = 0
     g_cnt = len(evidence.get("googleSuggestHits") or [])
@@ -834,17 +885,17 @@ def score_candidate(
         t_score += 2
     if evidence.get("googleTrendsHits"):
         t_score += 4
-    # Offline deterministic baseline boost from catalog searchVol if zero live feeds ran
+    # Offline deterministic baseline boost when zero live feeds ran
     if g_cnt == 0 and d_cnt == 0:
         vol_int = int(re.sub(r"[^0-9]", "", str(item.get("searchVol") or "0")) or "0")
-        if vol_int >= 140000:
+        if vol_int >= 8500 or vol_int >= 120000:
             t_score += 12
-        elif vol_int >= 100000:
+        elif vol_int >= 6500 or vol_int >= 90000:
             t_score += 10
-        elif vol_int >= 80000:
+        elif vol_int >= 5000:
             t_score += 8
         else:
-            t_score += 5
+            t_score += 6
     t_score = min(25, t_score)
 
     # 2. Seasonality & deadline proximity relative to now_kst (0-25)
@@ -876,20 +927,20 @@ def score_candidate(
         season_label = f"📅 {next_m}월 시즌 임박"
     elif active_months == "all" or (isinstance(active_months, list) and cur_m in active_months):
         s_score = 15 if item.get("evergreen", True) else 17
-        season_label = "📌 상시 고수요" if item.get("evergreen", True) else f"{cur_m}월 활성"
+        season_label = "📌 상시 롱테일" if item.get("evergreen", True) else f"{cur_m}월 활성"
     else:
         s_score = 6
         season_label = "비수기"
 
-    # 3. Search intent clarity: problem-solving / comparison / calculation / refund (0-20)
-    kw_full = f"{item.get('readableKeyword', '')} {item.get('hook', '')}"
+    # 3. Search intent clarity: numeric calculation / exception / disadvantage / refund (0-20)
+    kw_full = f"{item.get('readableKeyword', '')} {item.get('hook', '')} {item.get('longtailAngle', '')}"
     intent_score = 12
-    if re.search(r"비교|차이|유불리|vs|황금비율", kw_full):
-        intent_score += 4
-    if re.search(r"환급|세액공제|소득공제|계산|절세|줄이", kw_full):
-        intent_score += 4
-    elif re.search(r"조건|자격|탈락|주의|신청|조회|마감|소멸|추납|연납", kw_full):
+    if re.search(r"비교|차이|유불리|vs|황금비율|손익분기|손익", kw_full):
         intent_score += 3
+    if re.search(r"환급|세액공제|소득공제|계산|절세|줄이|16\.5%|126%|100만|2,000만|300만|250만", kw_full):
+        intent_score += 3
+    if re.search(r"후회|철회|원복|탈락|부결|거절|추징|감액|예외|불리|불이익|가산세|임금피크제|중도퇴사|임의계속가입", kw_full):
+        intent_score += 2
     if g_cnt > 0 and d_cnt > 0:
         intent_score += 1
     intent_score = min(20, intent_score)
@@ -897,16 +948,15 @@ def score_candidate(
     # 4. AdSense CPC value (0-20)
     m_cpc = re.search(r"[\d.]+", str(item.get("cpcUsd") or "1.50"))
     cpc_val = float(m_cpc.group(0)) if m_cpc else 1.50
-    # $1.30 -> ~10, $1.80 -> ~15, $2.30+ -> 19-20
     cpc_score = max(8, min(20, int(round((cpc_val - 0.5) * 8.5))))
 
-    # 5. Google/Daum SEO structure & competition opportunity (0-10)
+    # 5. Google Page-1 Long-tail SEO opportunity (0-10)
     seo_opp = 6
     if item.get("compLevel") == "low":
         seo_opp += 2
-    if len(cat.extract_core_tokens(kw_full)) >= 3:
+    if not cat.check_broad_head_keyword(item.get("keyword", ""), "", item.get("readableKeyword", ""))[0]:
         seo_opp += 1
-    if item.get("heroPhotoKey"):
+    if len(cat.extract_core_tokens(kw_full)) >= 4 or item.get("heroPhotoKey"):
         seo_opp += 1
     seo_opp = min(10, seo_opp)
 
@@ -998,14 +1048,17 @@ def run_pipeline(
     else:
         signals = collect_trend_signals(now_kst=now_kst, offline=offline)
 
-    # Step 3: Build combined candidate pool (curated 40 + live Suggest discoveries)
+    # Step 3: Build combined candidate pool (long-tail 28 + live Suggest discoveries)
     base_catalog = [dict(x) for x in cat.TISTORY_KEYWORD_CATALOG]
-    discovered, dropped_suggest_noise = synthesize_live_suggest_candidates(base_catalog, signals, now_kst)
+    discovered, dropped_suggest_noise, dropped_broad = synthesize_live_suggest_candidates(
+        base_catalog, signals, now_kst
+    )
     all_candidates = base_catalog + discovered
 
     # Step 4: Filter & Score
     dropped_audit: Dict[str, List[Dict[str, Any]]] = {
         "alreadyPublishedOrExcluded": [],
+        "broadHeadKeywords": list(dropped_broad),
         "staleOrExpired": [],
         "ambiguousOrUnsafe": list(dropped_suggest_noise),
         "duplicateCandidates": [],
@@ -1015,7 +1068,6 @@ def run_pipeline(
     surviving: List[Dict[str, Any]] = []
     accepted_pseudo_excluded: List[Dict[str, Any]] = []
 
-    # First filter & score, then deduplicate keeping higher-scoring item
     prelim_scored: List[Dict[str, Any]] = []
     for cand in all_candidates:
         is_excl, match_type, matched_ref = cat.match_against_excluded(cand, excluded_entries)
@@ -1026,6 +1078,19 @@ def run_pipeline(
                     "readableKeyword": cand.get("readableKeyword", cand["keyword"]),
                     "matchType": match_type,
                     "matchedRef": matched_ref,
+                }
+            )
+            continue
+
+        is_broad, broad_reason = cat.check_broad_head_keyword(
+            cand.get("keyword", ""), cand.get("hook", ""), cand.get("readableKeyword", "")
+        )
+        if is_broad:
+            dropped_audit["broadHeadKeywords"].append(
+                {
+                    "keyword": cand["keyword"],
+                    "readableKeyword": cand.get("readableKeyword", cand["keyword"]),
+                    "reason": broad_reason,
                 }
             )
             continue
@@ -1058,6 +1123,15 @@ def run_pipeline(
         total_score, breakdown, season_label = score_candidate(cand, evidence, now_kst)
 
         item_out = dict(cand)
+        if not item_out.get("targetAudience") or not item_out.get("searchIntent"):
+            t_aud, s_int, lt_ang = infer_target_and_intent(
+                item_out.get("readableKeyword") or item_out.get("keyword", ""),
+                item_out.get("hook", ""),
+            )
+            item_out.setdefault("targetAudience", t_aud)
+            item_out.setdefault("searchIntent", s_int)
+            item_out.setdefault("longtailAngle", lt_ang)
+        item_out["isLongtail"] = True
         item_out["seoScore"] = total_score
         item_out["scoreBreakdown"] = breakdown
         item_out["seasonLabel"] = season_label
@@ -1111,9 +1185,11 @@ def run_pipeline(
 
     radar_payload = {
         "schemaVersion": 2,
+        "longtailMode": True,
+        "recommendedPace": "1일 1포스팅 (주 4~5개 고품질 발행)",
         "generatedAt": now_kst.isoformat(timespec="seconds"),
         "nowKstDate": now_kst.date().isoformat(),
-        "seasonWindow": f"{now_kst.year}년 {now_kst.month}월~{(now_kst.month % 12) + 1}월 SEO 집중 윈도우",
+        "seasonWindow": f"{now_kst.year}년 {now_kst.month}월~{(now_kst.month % 12) + 1}월 구글 1페이지 롱테일 윈도우",
         "rssUrl": rss_url,
         "rssFetchStatus": rss_fetch_status,
         "externalAiApiUsed": False,
@@ -1144,11 +1220,13 @@ def run_pipeline(
         da = p.get("droppedAudit") or {}
         return json.dumps(
             {
+                "longtailMode": p.get("longtailMode", False),
                 "keywords": p.get("keywords") or [],
                 "excludedCount": p.get("excludedCount") or {},
                 "usedPhotosSummary": p.get("usedPhotosSummary") or {},
                 "seasonWindow": p.get("seasonWindow") or "",
                 "alreadyPublishedOrExcluded": da.get("alreadyPublishedOrExcluded") or [],
+                "broadHeadKeywords": da.get("broadHeadKeywords") or [],
                 "staleOrExpired": da.get("staleOrExpired") or [],
             },
             ensure_ascii=False,
