@@ -1,0 +1,67 @@
+name: Auto Sync Tistory RSS & SEO Radar
+
+on:
+  schedule:
+    - cron: '0 */3 * * *'
+  workflow_dispatch:
+    inputs:
+      add_excluded_keyword:
+        description: '영구 제외할 키워드 (쉼표로 여러 개 가능, 선택)'
+        required: false
+        default: ''
+        type: string
+      exclude_reason:
+        description: '제외 사유 (published | deleted)'
+        required: false
+        default: 'published'
+        type: choice
+        options:
+          - published
+          - deleted
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-tistory-radar
+  cancel-in-progress: false
+
+jobs:
+  sync-tistory-radar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Update Tistory RSS archive & Google/Daum SEO radar (zero external AI APIs)
+        env:
+          TISTORY_RSS_URL: https://giraffe-choi.tistory.com/rss
+          ADD_EXCLUDED: ${{ github.event.inputs.add_excluded_keyword }}
+          EXCLUDE_REASON: ${{ github.event.inputs.exclude_reason }}
+        run: |
+          ARGS=(--rss-url "$TISTORY_RSS_URL")
+          if [ -n "$ADD_EXCLUDED" ]; then
+            ARGS+=(--add-excluded "$ADD_EXCLUDED" --exclude-reason "${EXCLUDE_REASON:-published}")
+          fi
+          python3 scripts/update_tistory_radar.py "${ARGS[@]}"
+
+      - name: Commit and push ONLY Tistory data files if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          if [ -n "$(git status --porcelain published_tistory.json tistory_radar_data.json)" ]; then
+            git add published_tistory.json tistory_radar_data.json
+            git commit -m "chore(tistory): auto-sync RSS archive & Google/Daum SEO radar"
+            for attempt in 1 2 3; do
+              if git push origin main; then
+                break
+              fi
+              echo "Push attempt $attempt failed, rebasing onto origin/main..."
+              git fetch origin main
+              git rebase origin/main
+              sleep 2
+            done
+          else
+            echo "No changes in published_tistory.json or tistory_radar_data.json. Skipping commit."
+          fi

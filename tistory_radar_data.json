@@ -1,0 +1,2055 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-06T17:43:23+09:00",
+  "nowKstDate": "2026-12-06",
+  "seasonWindow": "2026년 12월~1월 SEO 집중 윈도우",
+  "rssUrl": "https://giraffe-choi.tistory.com/rss",
+  "rssFetchStatus": "ok",
+  "externalAiApiUsed": false,
+  "scoringFormula": {
+    "trendScore": "0-25점 (구글 자동완성 +8, 다음 자동완성 +8, 동시출현 보너스 +3, 14일 이내 뉴스 +2~4, Google Trends KR +4)",
+    "seasonScore": "0-25점 (당월 핵심 시즌 24점, 35일 내 마감임박 25점, 익월 임박 시즌 22점, 활성 시즌 17점, 상시 고단가 13점)",
+    "intentScore": "0-20점 (문제해결/비교/계산·환급/자격 등 명확한 검색 의도)",
+    "cpcScore": "0-20점 (애드센스 금융·보험·세무 예상 CPC 단가 환산)",
+    "seoOpportunityScore": "0-10점 (롱테일 구체성·표/FAQ 구조 적합도·경쟁 강도)"
+  },
+  "excludedCount": {
+    "rssArchived": 6,
+    "manualExcluded": 0,
+    "total": 6
+  },
+  "sourcesSummary": {
+    "googleTrendsKrFinanceCount": 2,
+    "googleNewsRecentCount": 20,
+    "googleSuggestCount": 168,
+    "daumSuggestCount": 215,
+    "liveDiscoveredKept": 2,
+    "feedErrors": []
+  },
+  "keywords": [
+    {
+      "keyword": "연금저축펀드IRP세액공제900만원",
+      "readableKeyword": "연금저축펀드와 IRP 900만 원 세액공제",
+      "slug": "pension-savings-irp-900-tax-credit",
+      "category": "📑 세무·절세",
+      "cpcUsd": "$2.35",
+      "cpcTier": "초고단가 S급",
+      "ctrScore": 97,
+      "searchVol": "126,000",
+      "badge": "12월 31일 납입 마감 · 최대 148.5만 환급",
+      "hook": "총급여 5,500만 원 기준 16.5%·13.2% 환급액 차이와 연금저축 600만 + IRP 300만 원 황금 배분·중도해지 손실 기준",
+      "heroPhotoKey": "ts_retirement_pension_irp",
+      "titles": [
+        "연금저축펀드·IRP 세액공제 900만 원 채우면 실제로 얼마 돌려받을까?",
+        "12월 31일 전 납입 마감! 연금저축 600만 + IRP 300만 배분이 유리한 이유",
+        "연봉 5,500만 원 기준으로 갈리는 16.5% vs 13.2% 세액공제 환급액 비교",
+        "세액공제 받은 연금저축·IRP 중도해지하면 기타소득세 16.5% 주의할 점",
+        "세액공제 한도 넘게 넣은 추가 납입금은 나중에 세금 없이 뺄 수 있을까?"
+      ],
+      "commaTags": "연금저축펀드, IRP세액공제, 연금계좌900만원, 148만5천원환급, 연말정산연금공제, 연금계좌중도해지",
+      "metaDesc": "12월 말 마감 전 챙겨야 할 연금저축펀드·IRP 합산 900만 원 세액공제 한도와 소득 구간별 실제 환급액을 정리했습니다.",
+      "adTriggers": [
+        "연금저축펀드 계좌개설",
+        "개인형 IRP 수수료",
+        "세액공제 계산",
+        "연금ETF 투자"
+      ],
+      "activeMonths": "all",
+      "peakMonths": [
+        11,
+        12,
+        1
+      ],
+      "expiryMonthDay": [
+        12,
+        31
+      ],
+      "evergreen": true,
+      "intentType": "계산·절세형",
+      "suggestSeeds": [
+        "연금저축 세액공제",
+        "IRP 900만원"
+      ],
+      "competition": "낮음 (시즌·고단가 SEO)",
+      "compLevel": "low",
+      "source": "curated_seasonal",
+      "seoScore": 94,
+      "scoreBreakdown": {
+        "trendScore": 23,
+        "seasonScore": 25,
+        "intentScore": 20,
+        "cpcScore": 16,
+        "seoOpportunityScore": 10
+      },
+      "seasonLabel": "⏰ 12/31 마감 D-25",
+      "trendEvidence": [
+        "구글 자동완성(연금저축 세액공제)",
+        "다음 자동완성(연말정산 연금저축 소득공제)",
+        "최신뉴스 1건"
+      ],
+      "rank": 1
+    },
+    {
+      "keyword": "연말정산간소화서비스환급금조회",
+      "readableKeyword": "연말정산 간소화 서비스와 환급금 조회",
+      "slug": "yearend-tax-simplify-refund-lookup",
+      "category": "📑 세무·절세",
+      "cpcUsd": "$2.10",
+      "cpcTier": "초고단가 S급",
+      "ctrScore": 98,
+      "searchVol": "195,000",
+      "badge": "1월 간소화 오픈 · 빠진 영수증 체크",
+      "hook": "홈택스 연말정산 간소화 서비스에서 자동 조회되지 않는 안경비·월세·기부금 누락 항목을 챙겨 환급금을 키우는 순서",
+      "heroPhotoKey": "ts_tax_refund_hometax",
+      "titles": [
+        "연말정산 간소화 서비스 열리기 전 미리 확인할 누락 영수증 5가지",
+        "연말정산 환급금 조회하는 법, 마이너스(-) vs 플러스(+) 차이 쉽게 보기",
+        "홈택스 간소화에 안 뜨는 안경구입비·월세·취학전 학원비 직접 챙기기",
+        "연말정산 미리보기로 12월 말까지 카드 사용 비율 맞추는 계산법",
+        "간소화 일괄제공 서비스 동의할 때 놓치기 쉬운 주의사항 3가지"
+      ],
+      "commaTags": "연말정산간소화, 연말정산환급금조회, 홈택스간소화, 연말정산누락영수증, 월세세액공제, 연말정산미리보기",
+      "metaDesc": "연말정산 간소화 서비스 오픈 전후로 직접 챙겨야 할 누락 영수증과 환급금 조회·미리보기 활용 순서를 정리했습니다.",
+      "adTriggers": [
+        "연말정산 환급금 조회",
+        "홈택스 간소화",
+        "세금 환급 계산기",
+        "소득공제 체크"
+      ],
+      "activeMonths": [
+        11,
+        12,
+        1,
+        2
+      ],
+      "peakMonths": [
+        12,
+        1
+      ],
+      "evergreen": true,
+      "intentType": "환급·조회형",
+      "suggestSeeds": [
+        "연말정산 간소화",
+        "연말정산 환급금"
+      ],
+      "competition": "낮음 (시즌·고단가 SEO)",
+      "compLevel": "low",
+      "source": "curated_seasonal",
+      "seoScore": 88,
+      "scoreBreakdown": {
+        "trendScore": 23,
+        "seasonScore": 24,
+        "intentScore": 17,
+        "cpcScore": 14,
+        "seoOpportunityScore": 10
+      },
+      "seasonLabel": "🔥 12월 핵심 시즌",
+      "trendEvidence": [
+        "구글 자동완성(연말정산 환급금 조회)",
+        "다음 자동완성(연말정산 간소화서비스)",
+        "최신뉴스 2건"
+      ],
+      "rank": 2
+    },
+    {
+      "keyword": "중개형ISA계좌세제혜택",
+      "readableKeyword": "중개형 ISA 계좌 절세 혜택",
+      "slug": "brokerage-isa-account-tax-exemption",
+      "category": "📑 세무·절세",
+      "cpcUsd": "$1.95",
+      "cpcTier": "고단가 A+급",
+      "ctrScore": 95,
+      "searchVol": "91,000",
+      "competition": "낮음 (절세 시뮬레이션)",
+      "compLevel": "low",
+      "badge": "손익통산 비과세 + 9.9% 분리과세",
+      "hook": "일반 계좌 15.4% 배당·매매차익 과세 vs 중개형 ISA 손익통산 순이익 비과세 및 초과분 9.9% 분리과세! 3년 의무가입 후 연금계좌 이전 추가 세액공제(최대 300만 원)",
+      "heroPhotoKey": "us_stock_tax_saving_kr",
+      "titles": [
+        "중개형 ISA 계좌 세제혜택, 손익통산 비과세 한도와 9.9% 분리과세 계산법",
+        "국내 상장 미국 S&P500·나스닥 ETF 투자 시 일반 계좌 vs 중개형 ISA 세금 비교표",
+        "서민형·일반형 ISA 가입 자격 기준 및 금융소득종합과세 대상자 개설 제한 주의사항",
+        "ISA 3년 만기 자금 연금저축·IRP 전환 시 최대 300만 원 추가 세액공제 활용 전략",
+        "중개형 ISA 계좌 개설 전 증권사 수수료 비교 및 원금 납입 한도 내 중도인출 규정"
+      ],
+      "commaTags": "중개형ISA계좌세제혜택, 서민형ISA가입조건, ISA손익통산계산, 9.9분리과세, 국내상장해외ETF절세, ISA만기연금전환, 배당주절세계좌, 증권사ISA비교, 금융소득절세, 재테크필수통장",
+      "metaDesc": "중개형 ISA 계좌의 손익통산 비과세 구조와 초과 수익 9.9% 저율 분리과세 혜택을 일반 주식계좌(15.4%)와 비교하고, 3년 만기 후 연금계좌 전환 세액공제 전략을 설명합니다.",
+      "adTriggers": [
+        "중개형 ISA 수수료 우대 증권사",
+        "서민형 ISA 비과세 한도",
+        "국내상장 해외ETF 절세",
+        "ISA 만기 연금저축 전환",
+        "배당소득세 15.4% 면제"
+      ],
+      "activeMonths": "all",
+      "peakMonths": [
+        1,
+        3,
+        11,
+        12
+      ],
+      "expiryMonthDay": null,
+      "evergreen": true,
+      "intentType": "비교·절세형",
+      "suggestSeeds": [
+        "중개형 ISA"
+      ],
+      "source": "curated_catalog",
+      "seoScore": 85,
+      "scoreBreakdown": {
+        "trendScore": 19,
+        "seasonScore": 24,
+        "intentScore": 20,
+        "cpcScore": 12,
+        "seoOpportunityScore": 10
+      },
+      "seasonLabel": "🔥 12월 핵심 시즌",
+      "trendEvidence": [
+        "구글 자동완성(중개형 isa)",
+        "다음 자동완성(중개형 isa 계좌란)"
+      ],
+      "rank": 3
+    },
+    {
+      "keyword": "배당주연말배당기준일확인법",
+      "readableKeyword": "배당주 배당기준일 확인 방법",
+      "slug": "dividend-ex-date-lookup-seibro",
+      "category": "📑 세무·절세",
+      "cpcUsd": "$1.75",
+      "cpcTier": "고단가 A+급",
+      "ctrScore": 93,
+      "searchVol": "77,800",
+      "competition": "낮음 (구글·다음 SEO 공략)",
+      "compLevel": "low",
+      "badge": "벚꽃배당 기업 조회 · 세이브로",
+      "hook": "12월 말 결산 배당 vs 내년 2~4월 이사회 정관 변경(선배당액 확정 후배당기준일) 기업 세이브로 구분 조회법",
+      "heroPhotoKey": "",
+      "titles": [
+        "배당주 배당기준일 확인 방법, 나도 대상일까? 조건부터 신청까지 쉽게 정리",
+        "배당주 배당기준일 확인 방법 진행 전 꼭 확인할 3가지 (모르면 손해)",
+        "배당주 배당기준일 확인 방법 온라인 신청 방법과 준비 서류 순서대로 따라하기",
+        "배당주 배당기준일 확인 방법 조건별로 유리한 경우와 불리한 경우 비교",
+        "배당주 배당기준일 확인 방법 자주 묻는 질문 3가지, 헷갈리는 부분만 골라서"
+      ],
+      "commaTags": "배당주연말배당기준일확인법, 배당주연말배당기준일확인법조건, 배당주연말배당기준일확인법신청방법, 배당주연말배당기준일확인법비교",
+      "metaDesc": "12월 말 결산 배당 vs 내년 2~4월 이사회 정관 변경(선배당액 확정 후배당기준일) 기업 세이브로 구분 조회법",
+      "adTriggers": [
+        "배당주 배당기준일 확인 방법 비교",
+        "배당주 배당기준일 확인 방법 조건",
+        "비대면 신청"
+      ],
+      "activeMonths": [
+        11,
+        12,
+        1,
+        2,
+        3
+      ],
+      "peakMonths": [
+        12,
+        2,
+        3
+      ],
+      "expiryMonthDay": null,
+      "evergreen": true,
+      "intentType": "조회·문제해결형",
+      "suggestSeeds": [
+        "배당주 배당기준일",
+        "배당기준일"
+      ],
+      "source": "curated_catalog",
+      "seoScore": 83,
+      "scoreBreakdown": {
+        "trendScore": 19,
+        "seasonScore": 24,
+        "intentScore": 20,
+        "cpcScore": 11,
+        "seoOpportunityScore": 9
+      },
+      "seasonLabel": "🔥 12월 핵심 시즌",
+      "trendEvidence": [
+        "구글 자동완성(배당기준일)",
+        "다음 자동완성(배당 기준일이란)"
+      ],
+      "rank": 4
+    },
+    {
+      "keyword": "고향사랑기부제10만원세액공제",
+      "readableKeyword": "고향사랑기부제 세액공제와 답례품",
+      "slug": "hometown-love-donation-tax-credit",
+      "category": "📑 세무·절세",
+      "cpcUsd": "$1.45",
+      "cpcTier": "고단가 A급",
+      "ctrScore": 93,
+      "searchVol": "92,100",
+      "competition": "낮음 (구글·다음 SEO 공략)",
+      "compLevel": "low",
+      "badge": "10만 전액환급 · 20만 구간 44% 공제",
+      "hook": "연말정산 10만 원 기부 시 100% 전액 세액공제 + 2026년 확대된 10만 초과~20만 원 이하 44% 세액공제 및 30% 지역 답례품 수령 계산법",
+      "heroPhotoKey": "",
+      "titles": [
+        "고향사랑기부제 세액공제와 답례품, 나도 대상일까? 조건부터 신청까지 쉽게 정리",
+        "고향사랑기부제 세액공제와 답례품 진행 전 꼭 확인할 3가지 (모르면 손해)",
+        "고향사랑기부제 세액공제와 답례품 온라인 신청 방법과 준비 서류 순서대로 따라하기",
+        "고향사랑기부제 세액공제와 답례품 조건별로 유리한 경우와 불리한 경우 비교",
+        "고향사랑기부제 세액공제와 답례품 자주 묻는 질문 3가지, 헷갈리는 부분만 골라서"
+      ],
+      "commaTags": "고향사랑기부제10만원세액공제, 고향사랑기부제10만원세액공제조건, 고향사랑기부제10만원세액공제신청방법, 고향사랑기부제10만원세액공제비교",
+      "metaDesc": "연말정산 10만 원 기부 시 100% 전액 세액공제 + 2026년 확대된 10만 초과~20만 원 이하 44% 세액공제 및 30% 지역 답례품 수령 계산법",
+      "adTriggers": [
+        "고향사랑기부제 세액공제와 답례품 비교",
+        "고향사랑기부제 세액공제와 답례품 조건",
+        "비대면 신청"
+      ],
+      "activeMonths": [
+        10,
+        11,
+        12,
+        1
+      ],
+      "peakMonths": [
+        11,
+        12
+      ],
+      "expiryMonthDay": [
+        12,
+        31
+      ],
+      "evergreen": true,
+      "intentType": "계산·절세형",
+      "suggestSeeds": [
+        "고향사랑기부제"
+      ],
+      "source": "curated_catalog",
+      "seoScore": 82,
+      "scoreBreakdown": {
+        "trendScore": 23,
+        "seasonScore": 25,
+        "intentScore": 17,
+        "cpcScore": 8,
+        "seoOpportunityScore": 9
+      },
+      "seasonLabel": "⏰ 12/31 마감 D-25",
+      "trendEvidence": [
+        "구글 자동완성(고향사랑기부제)",
+        "다음 자동완성(고향사랑 기부제)",
+        "최신뉴스 2건"
+      ],
+      "rank": 5
+    },
+    {
+      "keyword": "월세세액공제조건현금영수증신청",
+      "readableKeyword": "월세 세액공제 조건과 현금영수증 신청",
+      "slug": "monthly-rent-tax-credit-conditions-2026",
+      "category": "📑 세무·절세",
+      "cpcUsd": "$1.95",
+      "cpcTier": "고단가 A+급",
+      "ctrScore": 96,
+      "searchVol": "118,000",
+      "badge": "총급여 8천만·연 1천만 한도 · 최대 17% 공제",
+      "hook": "무주택 세대주·전입신고 요건부터 집주인 동의 없이 홈택스 월세 현금영수증으로 공제받는 절차와 경정청구 방법",
+      "heroPhotoKey": "ts_jeonse_hug_guarantee",
+      "titles": [
+        "월세 세액공제 조건 정리, 총급여 8천만 원 이하라면 연 최대 170만 원 환급",
+        "집주인 눈치 안 보고 홈택스에서 월세 현금영수증 3분 만에 신청하는 법",
+        "월세 세액공제 vs 신용카드(현금영수증) 소득공제, 내 연봉엔 뭐가 더 클까?",
+        "고시원·주거용 오피스텔도 월세 세액공제 될까? 전입신고와 계약서 기준",
+        "이사 나와서 뒤늦게 알게 된 지난 5년 치 월세 경정청구로 돌려받는 방법"
+      ],
+      "commaTags": "월세세액공제, 월세현금영수증, 홈택스주택임차료, 무주택세대주공제, 월세경정청구, 연말정산월세",
+      "metaDesc": "총급여 8,000만 원·연 1,000만 원 한도 월세 세액공제 요건과 집주인 동의 없이 신청하는 홈택스 현금영수증 절차를 정리했습니다.",
+      "adTriggers": [
+        "월세 세액공제",
+        "주택임차료 현금영수증",
+        "전월세 보증금",
+        "연말정산 환급"
+      ],
+      "activeMonths": "all",
+      "peakMonths": [
+        12,
+        1,
+        2,
+        5
+      ],
+      "evergreen": true,
+      "intentType": "자격·신청형",
+      "suggestSeeds": [
+        "월세 세액공제",
+        "연말정산 월세"
+      ],
+      "competition": "낮음 (시즌·고단가 SEO)",
+      "compLevel": "low",
+      "source": "curated_seasonal",
+      "seoScore": 82,
+      "scoreBreakdown": {
+        "trendScore": 19,
+        "seasonScore": 24,
+        "intentScore": 17,
+        "cpcScore": 12,
+        "seoOpportunityScore": 10
+      },
+      "seasonLabel": "🔥 12월 핵심 시즌",
+      "trendEvidence": [
+        "구글 자동완성(연말정산 월세 세액공제)",
+        "다음 자동완성(연말정산 월세공제 조건)"
+      ],
+      "rank": 6
+    },
+    {
+      "keyword": "미국주식양도소득세손익통산",
+      "readableKeyword": "미국주식 양도소득세 손익통산",
+      "slug": "us-stock-capital-gains-tax-250m",
+      "category": "📑 세무·절세",
+      "cpcUsd": "$1.80",
+      "cpcTier": "고단가 A+급",
+      "ctrScore": 95,
+      "searchVol": "103,500",
+      "competition": "낮음 (연말·5월 시즌 폭발)",
+      "compLevel": "low",
+      "badge": "연 250만 기본공제 · 결제일 T+1 주의",
+      "hook": "해외주식 연간 순수익 250만 원 기본공제 초과분 22% 과세! 12월 말 결제일(미국 T+1 기준) 마감일 확인법, 평가손실 종목 손익통산 매도, 증권사 무료 신고대행 활용",
+      "heroPhotoKey": "ts_us_stock_capital_gain_tax",
+      "titles": [
+        "미국주식 양도소득세 250만 원 절세 공식: 연말 손익통산 매도 및 결제일(T+1) 기준표",
+        "해외주식 양도소득세 22% 계산법: 증권사별 선입선출법 vs 이동평균법 세액 차이 비교",
+        "미국주식 수익 실현 시 건강보험 피부양자 및 연말정산 부양가족 공제 탈락 기준 주의",
+        "5월 해외주식 양도소득세 확정신고 방법: 증권사 무료 신고대행 vs 홈택스 직접 합산",
+        "배우자 증여 공제(6억 원) 활용한 해외주식 절세 시 1년 보유 의무(이월과세) 체크 포인트"
+      ],
+      "commaTags": "미국주식양도소득세, 해외주식손익통산, 양도세250만원공제, 미국주식결제일기준, 선입선출이동평균법, 해외주식양도세신고대행, 부양가족인적공제양도소득, 배우자주식증여절세, 서학개미세금가이드, 홈택스양도세신고",
+      "metaDesc": "미국주식 등 해외주식 양도소득세 연간 250만원 기본공제와 초과분 22% 세율 계산법, 12월 말 T+1 결제일 기준 손익통산 매도 전략, 부양가족 공제 탈락 주의점을 정리했습니다.",
+      "adTriggers": [
+        "해외주식 양도세 무료 대행 증권사",
+        "미국주식 손익통산 절세매도",
+        "배우자 증여 이월과세 기준",
+        "선입선출 이동평균법 차이",
+        "양도소득금액 피부양자 탈락"
+      ],
+      "activeMonths": "all",
+      "peakMonths": [
+        5,
+        11,
+        12
+      ],
+      "expiryMonthDay": [
+        12,
+        31
+      ],
+      "evergreen": true,
+      "intentType": "계산·절세형",
+      "suggestSeeds": [
+        "미국주식 양도세",
+        "미국주식 손익통산"
+      ],
+      "source": "curated_catalog",
+      "seoScore": 81,
+      "scoreBreakdown": {
+        "trendScore": 19,
+        "seasonScore": 25,
+        "intentScore": 16,
+        "cpcScore": 11,
+        "seoOpportunityScore": 10
+      },
+      "seasonLabel": "⏰ 12/31 마감 D-25",
+      "trendEvidence": [
+        "구글 자동완성(미국주식 양도세)",
+        "다음 자동완성(미국 주식 양도세)"
+      ],
+      "rank": 7
+    },
+    {
+      "keyword": "연말정산부양가족인적공제기준",
+      "readableKeyword": "연말정산 부양가족 인적공제 기준",
+      "slug": "2026-yearend-tax-dependent-deduction-guide",
+      "category": "📑 세무·절세",
+      "cpcUsd": "$1.85",
+      "cpcTier": "고단가 A+급",
+      "ctrScore": 98,
+      "searchVol": "148,600",
+      "competition": "낮음 (2026 개정세법 스니펫)",
+      "compLevel": "low",
+      "badge": "2026 귀속 개정 · 소득금액 100만 룰",
+      "hook": "2026년 귀속 연말정산 부양가족 1인당 150만 원 기본공제 출생연도 기준(1966년 이전·2006년 이후) + 소득금액 100만 원 판정표 + 바뀐 자녀세액공제·카드한도 총정리",
+      "heroPhotoKey": "ts_yearend_family_docs_1",
+      "titles": [
+        "2026년 귀속 연말정산 부양가족 인적공제 기준, 부모님·자녀 나이와 소득금액 100만 원 쉽게 따져보기",
+        "따로 사는 부모님 연말정산 부양가족 등록 조건, 기초연금·국민연금 소득 기준과 동의 방법",
+        "연말정산 부양가족 소득금액 100만 원과 총급여 500만 원 차이, 가산세 피하는 현실 체크 포인트",
+        "올해 달라진 자녀세액공제 금액(25·55·95만 원)과 기본공제 탈락해도 챙기는 의료비·교육비",
+        "홈택스·손택스 부모님 부양가족 간소화 자료제공 동의 방법과 세법상 장애인 추가공제 팁"
+      ],
+      "commaTags": "연말정산부양가족인적공제기준, 2026년귀속연말정산, 부양가족소득금액100만원, 부모님연말정산공제조건, 총급여500만원기준, 자녀세액공제2026, 경로우대추가공제, 간소화자료제공동의, 맞벌이부양가족몰아주기, 연말정산가산세예방",
+      "metaDesc": "2026년 귀속 연말정산 부양가족 인적공제(1인당 150만원) 출생연도 기준과 연간 소득금액 100만원(근로소득만 총급여 500만원) 판정표, 달라진 자녀세액공제·카드 한도를 정리했습니다.",
+      "adTriggers": [
+        "연말정산 환급금 계산기",
+        "개인형 IRP 세액공제 900만",
+        "부모님 별거 부양가족 등록",
+        "자녀세액공제 25만 55만",
+        "경정청구 세금환급"
+      ],
+      "activeMonths": [
+        10,
+        11,
+        12,
+        1,
+        2,
+        5
+      ],
+      "peakMonths": [
+        11,
+        12,
+        1
+      ],
+      "expiryMonthDay": null,
+      "evergreen": true,
+      "intentType": "자격·문제해결형",
+      "suggestSeeds": [
+        "연말정산 부양가족",
+        "연말정산 인적공제"
+      ],
+      "source": "curated_catalog",
+      "seoScore": 81,
+      "scoreBreakdown": {
+        "trendScore": 19,
+        "seasonScore": 24,
+        "intentScore": 17,
+        "cpcScore": 11,
+        "seoOpportunityScore": 10
+      },
+      "seasonLabel": "🔥 12월 핵심 시즌",
+      "trendEvidence": [
+        "구글 자동완성(연말정산 부양가족 기준)",
+        "다음 자동완성(연말정산 부양가족 기본공제 요건)"
+      ],
+      "rank": 8
+    },
+    {
+      "keyword": "연말정산미리보기방법",
+      "readableKeyword": "연말정산 미리보기 방법",
+      "slug": "yearend-tax-guide",
+      "category": "📑 세무·절세",
+      "cpcUsd": "$1.90",
+      "cpcTier": "고단가 A+급",
+      "ctrScore": 93,
+      "searchVol": "58,000+",
+      "competition": "낮음 (실시간 구글·다음 자동완성 발굴)",
+      "compLevel": "low",
+      "badge": "구글·다음 실시간 수요",
+      "hook": "최근 구글·다음 검색량이 급증한 '연말정산 미리보기 방법' 적용 기준, 조건별 손익 비교와 온라인 신청 순서 정리",
+      "heroPhotoKey": "",
+      "titles": [
+        "연말정산 미리보기 방법, 내 조건에서는 어디까지 해당될까?",
+        "연말정산 미리보기 방법 진행 전 꼭 확인할 3가지 (모르면 손해)",
+        "연말정산 미리보기 방법 온라인 신청 방법과 준비 서류 순서대로 보기",
+        "연말정산 미리보기 방법 조건별로 유리한 경우와 불리한 경우 비교",
+        "연말정산 미리보기 방법 자주 묻는 질문 3가지, 헷갈리는 부분만 정리"
+      ],
+      "commaTags": "연말정산미리보기방법, 연말정산 미리보기 방법, 연말정산미리보기방법조건, 연말정산미리보기방법신청방법",
+      "metaDesc": "최신 검색 수요가 높은 연말정산 미리보기 방법 핵심 기준과 조건별 비교, 주의사항 3가지 및 온라인 신청 순서를 정리했습니다.",
+      "adTriggers": [
+        "연말정산 미리보기 방법 비교",
+        "연말정산 미리보기 방법 조건",
+        "비대면 조회"
+      ],
+      "activeMonths": "all",
+      "peakMonths": [
+        12
+      ],
+      "evergreen": true,
+      "intentType": "문제해결·실시간형",
+      "source": "live_google_daum_suggest",
+      "seoScore": 81,
+      "scoreBreakdown": {
+        "trendScore": 19,
+        "seasonScore": 21,
+        "intentScore": 20,
+        "cpcScore": 12,
+        "seoOpportunityScore": 9
+      },
+      "seasonLabel": "🔥 12월 실시간 시즌",
+      "trendEvidence": [
+        "구글 자동완성(연말정산 미리보기)",
+        "다음 자동완성(연말정산 미리보기)"
+      ],
+      "rank": 9
+    },
+    {
+      "keyword": "문화누리카드잔액조회연말소멸",
+      "readableKeyword": "문화누리카드 잔액 조회와 연말 소멸 전 사용처",
+      "slug": "munhwanuri-card-balance-year-end-use",
+      "category": "📱 통신·생활비",
+      "cpcUsd": "$1.40",
+      "cpcTier": "고단가 A급",
+      "ctrScore": 93,
+      "searchVol": "98,000",
+      "badge": "12월 31일 전액 소멸 · 온라인·교통 사용",
+      "hook": "12월 31일 밤 12시가 지나면 남은 지원금이 자동 소멸되는 문화누리카드 잔액 조회와 영화·도서·교통·온라인 실속 사용처",
+      "heroPhotoKey": "ts_mvno_usim_smartphone",
+      "titles": [
+        "문화누리카드 잔액 12월 31일 지나면 0원! 남은 금액 알차게 쓰는 온라인 사용처",
+        "문화누리카드 잔액조회 1분 방법과 본인 부담금 1원 이상 충전 합산 결제 팁",
+        "KTX·고속버스·시외버스·도서·OTT까지 몰라서 못 쓰는 문화누리카드 가맹점",
+        "가족 여러 장의 문화누리카드 잔액을 한 장에 합산해 큰 결제 한 번에 하기",
+        "문화누리카드 내년 자동 재충전 대상자 조건과 탈락했을 때 재신청 기준"
+      ],
+      "commaTags": "문화누리카드잔액조회, 문화누리카드사용처, 문화누리카드소멸, 문화누리카드합산, 자동재충전",
+      "metaDesc": "12월 31일 자동 소멸 전 확인해야 할 문화누리카드 잔액 조회와 온라인·교통·도서 알뜰 사용처 및 가족 합산 결제 방법을 정리했습니다.",
+      "adTriggers": [
+        "문화누리카드 가맹점",
+        "정부 바우처 지원금",
+        "통신 생활비 절약"
+      ],
+      "activeMonths": [
+        10,
+        11,
+        12
+      ],
+      "peakMonths": [
+        11,
+        12
+      ],
+      "expiryMonthDay": [
+        12,
+        31
+      ],
+      "evergreen": false,
+      "intentType": "조회·문제해결형",
+      "suggestSeeds": [
+        "문화누리카드"
+      ],
+      "competition": "낮음 (시즌·고단가 SEO)",
+      "compLevel": "low",
+      "source": "curated_seasonal",
+      "seoScore": 78,
+      "scoreBreakdown": {
+        "trendScore": 19,
+        "seasonScore": 25,
+        "intentScore": 16,
+        "cpcScore": 8,
+        "seoOpportunityScore": 10
+      },
+      "seasonLabel": "⏰ 12/31 마감 D-25",
+      "trendEvidence": [
+        "구글 자동완성(문화누리카드)",
+        "다음 자동완성(문화누리카드)"
+      ],
+      "rank": 10
+    },
+    {
+      "keyword": "파킹통장금리비교예금자보호",
+      "readableKeyword": "파킹통장 금리 비교와 예금자보호",
+      "slug": "parking-account-cma-rate-comparison",
+      "category": "🏦 대출·금융",
+      "cpcUsd": "$1.75",
+      "cpcTier": "고단가 A급",
+      "ctrScore": 93,
+      "searchVol": "84,200",
+      "competition": "낮음 (구글·다음 SEO 공략)",
+      "compLevel": "low",
+      "badge": "예금자보호 1억 · 일복리 비교",
+      "hook": "예금자보호한도 1억 원 상향 적용 기준 시중·저축은행 파킹통장 vs 증권사 발행어음·RP형 CMA 금리 및 세후 이자 비교",
+      "heroPhotoKey": "",
+      "titles": [
+        "파킹통장 금리 비교와 예금자보호, 나도 대상일까? 조건부터 신청까지 쉽게 정리",
+        "파킹통장 금리 비교와 예금자보호 진행 전 꼭 확인할 3가지 (모르면 손해)",
+        "파킹통장 금리 비교와 예금자보호 온라인 신청 방법과 준비 서류 순서대로 따라하기",
+        "파킹통장 금리 비교와 예금자보호 조건별로 유리한 경우와 불리한 경우 비교",
+        "파킹통장 금리 비교와 예금자보호 자주 묻는 질문 3가지, 헷갈리는 부분만 골라서"
+      ],
+      "commaTags": "파킹통장금리비교예금자보호, 파킹통장금리비교예금자보호조건, 파킹통장금리비교예금자보호신청방법, 파킹통장금리비교예금자보호비교",
+      "metaDesc": "예금자보호한도 1억 원 상향 적용 기준 시중·저축은행 파킹통장 vs 증권사 발행어음·RP형 CMA 금리 및 세후 이자 비교",
+      "adTriggers": [
+        "파킹통장 금리 비교와 예금자보호 비교",
+        "파킹통장 금리 비교와 예금자보호 조건",
+        "비대면 신청"
+      ],
+      "activeMonths": "all",
+      "peakMonths": [
+        1,
+        6
+      ],
+      "expiryMonthDay": null,
+      "evergreen": true,
+      "intentType": "비교형",
+      "suggestSeeds": [
+        "파킹통장 금리"
+      ],
+      "source": "curated_catalog",
+      "seoScore": 78,
+      "scoreBreakdown": {
+        "trendScore": 19,
+        "seasonScore": 22,
+        "intentScore": 17,
+        "cpcScore": 11,
+        "seoOpportunityScore": 9
+      },
+      "seasonLabel": "📅 1월 시즌 임박",
+      "trendEvidence": [
+        "구글 자동완성(파킹통장 금리)",
+        "다음 자동완성(파킹통장 금리비교)"
+      ],
+      "rank": 11
+    },
+    {
+      "keyword": "자동차세연납신청할인율위택스",
+      "readableKeyword": "자동차세 연납 신청과 할인율",
+      "slug": "car-tax-annual-prepayment-wetax",
+      "category": "📑 세무·절세",
+      "cpcUsd": "$1.50",
+      "cpcTier": "고단가 A급",
+      "ctrScore": 93,
+      "searchVol": "114,000",
+      "competition": "낮음 (구글·다음 SEO 공략)",
+      "compLevel": "low",
+      "badge": "1월 연납 공제 · 중도 매각 환급",
+      "hook": "위택스·이택스 1월 자동차세 연납 일시납부 세액공제율 계산과 카드사 무이자 혜택, 연도 중 폐차·매도 시 일할 환급 절차",
+      "heroPhotoKey": "",
+      "titles": [
+        "자동차세 연납 신청과 할인율, 나도 대상일까? 조건부터 신청까지 쉽게 정리",
+        "자동차세 연납 신청과 할인율 진행 전 꼭 확인할 3가지 (모르면 손해)",
+        "자동차세 연납 신청과 할인율 온라인 신청 방법과 준비 서류 순서대로 따라하기",
+        "자동차세 연납 신청과 할인율 조건별로 유리한 경우와 불리한 경우 비교",
+        "자동차세 연납 신청과 할인율 자주 묻는 질문 3가지, 헷갈리는 부분만 골라서"
+      ],
+      "commaTags": "자동차세연납신청할인율위택스, 자동차세연납신청할인율위택스조건, 자동차세연납신청할인율위택스신청방법, 자동차세연납신청할인율위택스비교",
+      "metaDesc": "위택스·이택스 1월 자동차세 연납 일시납부 세액공제율 계산과 카드사 무이자 혜택, 연도 중 폐차·매도 시 일할 환급 절차",
+      "adTriggers": [
+        "자동차세 연납 신청과 할인율 비교",
+        "자동차세 연납 신청과 할인율 조건",
+        "비대면 신청"
+      ],
+      "activeMonths": [
+        12,
+        1,
+        3,
+        6,
+        9
+      ],
+      "peakMonths": [
+        1
+      ],
+      "expiryMonthDay": null,
+      "evergreen": true,
+      "intentType": "신청·계산형",
+      "suggestSeeds": [
+        "자동차세 연납"
+      ],
+      "source": "curated_catalog",
+      "seoScore": 75,
+      "scoreBreakdown": {
+        "trendScore": 19,
+        "seasonScore": 22,
+        "intentScore": 17,
+        "cpcScore": 8,
+        "seoOpportunityScore": 9
+      },
+      "seasonLabel": "📅 1월 시즌 임박",
+      "trendEvidence": [
+        "구글 자동완성(자동차세 연납)",
+        "다음 자동완성(자동차세 연납신청)"
+      ],
+      "rank": 12
+    },
+    {
+      "keyword": "신용카드소득공제황금비율체크카드",
+      "readableKeyword": "신용카드·체크카드 소득공제 황금비율",
+      "slug": "credit-debit-card-tax-deduction-ratio",
+      "category": "📑 세무·절세",
+      "cpcUsd": "$1.75",
+      "cpcTier": "고단가 A+급",
+      "ctrScore": 96,
+      "searchVol": "112,000",
+      "badge": "총급여 25% 문턱 · 15% vs 30% 전략",
+      "hook": "총급여 25% 초과분부터 적용되는 카드 공제 구조와 신용(15%)·체크/현금영수증(30%)·대중교통/전통시장 추가 공제 활용법",
+      "heroPhotoKey": "ts_yearend_income_calc_2",
+      "titles": [
+        "신용카드 vs 체크카드 소득공제 황금비율, 연봉의 25%가 중요한 진짜 이유",
+        "12월에 체크카드만 쓴다고 무조건 세금이 줄어들까? 공제 한도 초과 점검법",
+        "대중교통·전통시장·도서공연비·체육시설 카드 결제 추가 한도 챙기는 기준",
+        "의료비나 학원비를 카드로 결제하면 카드 공제와 중복으로 받을 수 있을까?",
+        "맞벌이 부부 카드 사용액, 연봉 높은 쪽 vs 낮은 쪽 어디서 쓰는 게 유리할까?"
+      ],
+      "commaTags": "신용카드소득공제, 체크카드소득공제, 연봉25퍼센트기준, 연말정산카드황금비율, 현금영수증공제, 맞벌이카드전략",
+      "metaDesc": "연봉 25% 문턱 기준에 따른 신용카드(15%)와 체크카드·현금영수증(30%) 소득공제 배분 공식 및 맞벌이 유리 전략을 정리했습니다.",
+      "adTriggers": [
+        "신용카드 추천",
+        "체크카드 캐시백",
+        "연말정산 소득공제",
+        "절세 카드"
+      ],
+      "activeMonths": [
+        10,
+        11,
+        12,
+        1,
+        2
+      ],
+      "peakMonths": [
+        11,
+        12,
+        1
+      ],
+      "evergreen": true,
+      "intentType": "계산·비교형",
+      "suggestSeeds": [
+        "신용카드 소득공제",
+        "체크카드 연말정산"
+      ],
+      "competition": "낮음 (시즌·고단가 SEO)",
+      "compLevel": "low",
+      "source": "curated_seasonal",
+      "seoScore": 73,
+      "scoreBreakdown": {
+        "trendScore": 8,
+        "seasonScore": 24,
+        "intentScore": 20,
+        "cpcScore": 11,
+        "seoOpportunityScore": 10
+      },
+      "seasonLabel": "🔥 12월 핵심 시즌",
+      "trendEvidence": [
+        "다음 자동완성(연말정산 신용카드공제 계산법)"
+      ],
+      "rank": 13
+    },
+    {
+      "keyword": "건강보험피부양자자격조건탈락",
+      "readableKeyword": "건강보험 피부양자 자격 조건과 탈락 예방",
+      "slug": "nhis-dependent-qualification-income-limit",
+      "category": "🛡️ 보험·환급",
+      "cpcUsd": "$1.80",
+      "cpcTier": "고단가 A+급",
+      "ctrScore": 96,
+      "searchVol": "134,000",
+      "badge": "연소득 2천만·재산과표 5.4억 · 사업자 주의",
+      "hook": "직장인 부모님·배우자 피부양자 등록 시 연 소득 2,000만 원·금융소득 1,000만 원(원)·사업자등록 기준과 지역가입자 전환 예방법",
+      "heroPhotoKey": "ts_silson_4th_gen_medical",
+      "titles": [
+        "건강보험 피부양자 자격 조건, 연소득 2,000만 원 넘으면 언제 탈락할까?",
+        "금융소득 1,000만 원과 사업소득 1원만 있어도 피부양자 박탈되는 이유",
+        "부모님 집(재산세 과세표준 5.4억~9억) 때문에 피부양자에서 떨어지는 기준",
+        "해외주식 양도차익·퇴직소득·국민연금 중 건보료 피부양자에 들어가는 소득 구분",
+        "피부양자 자격 상실 통지서 받았을 때 이의신청·임의계속가입으로 건보료 줄이기"
+      ],
+      "commaTags": "건강보험피부양자, 피부양자자격조건, 피부양자탈락기준, 지역가입자전환, 금융소득건보료, 임의계속가입",
+      "metaDesc": "건강보험 피부양자 소득 2,000만 원·재산과표 5.4억 원 기준과 사업소득·이자배당 때문에 탈락하기 쉬운 예외 기준을 정리했습니다.",
+      "adTriggers": [
+        "건강보험료 계산",
+        "임의계속가입",
+        "피부양자 등록",
+        "노후 의료비"
+      ],
+      "activeMonths": "all",
+      "peakMonths": [
+        5,
+        11
+      ],
+      "evergreen": true,
+      "intentType": "자격·문제해결형",
+      "suggestSeeds": [
+        "건강보험 피부양자"
+      ],
+      "competition": "낮음 (시즌·고단가 SEO)",
+      "compLevel": "low",
+      "source": "curated_seasonal",
+      "seoScore": 71,
+      "scoreBreakdown": {
+        "trendScore": 19,
+        "seasonScore": 15,
+        "intentScore": 16,
+        "cpcScore": 11,
+        "seoOpportunityScore": 10
+      },
+      "seasonLabel": "📌 상시 고수요",
+      "trendEvidence": [
+        "구글 자동완성(건강보험 피부양자 확인)",
+        "다음 자동완성(건강보험 피부양자 자격조건)"
+      ],
+      "rank": 14
+    },
+    {
+      "keyword": "알뜰폰번호이동요금제비교",
+      "readableKeyword": "알뜰폰 번호이동 요금제 비교",
+      "slug": "mvno-self-usim-plan-comparison",
+      "category": "📱 통신·생활비",
+      "cpcUsd": "$1.55",
+      "cpcTier": "고단가 A급",
+      "ctrScore": 96,
+      "searchVol": "98,700",
+      "competition": "낮음 (평생할인 vs 프로모션)",
+      "compLevel": "low",
+      "badge": "동일 통신3사 망 · 월 3~4만 원 절감",
+      "hook": "SKT·KT·LGU+ 동일 통화품질 그대로 월 1~2만 원대 무제한! 7개월 한시 프로모션 vs 평생 할인 요금제 비교법 및 편의점 유심 5분 셀프개통 절차",
+      "heroPhotoKey": "ts_mvno_usim_smartphone",
+      "titles": [
+        "알뜰폰 번호이동 요금제 비교 기준: 통신 3사 망 품질 차이와 평생할인 vs 특가 선택법",
+        "편의점 유심 구매 후 5분 만에 끝내는 알뜰폰 셀프개통 4단계 및 번호이동 가능 시간",
+        "알뜰폰 갈아타기 전 필수 체크! 기존 통신사 선택약정 할인반환금·인터넷 결합 유지 조건",
+        "데이터 무제한(QOS 1Mbps·3Mbps·5Mbps) 속도별 유튜브·내비게이션 실사용 체감 비교표",
+        "금융 인증·교통카드(NFC 유심)·소액결제까지 알뜰폰 개통 시 놓치기 쉬운 주의사항"
+      ],
+      "commaTags": "알뜰폰번호이동방법, 알뜰폰요금제비교, 알뜰폰셀프개통순서, 데이터무제한QOS속도, NFC유심교통카드, 알뜰폰인터넷결합할인, 통신비절약방법, 알뜰폰허브조회, 평생할인요금제, 자급제알뜰폰조합",
+      "metaDesc": "통신 3사 망을 그대로 사용하는 알뜰폰 번호이동 요금제의 데이터 속도(1~5Mbps)별 비교표, 프로모션 기간 확인법, 기존 위약금 점검 및 5분 셀프개통 순서를 안내합니다.",
+      "adTriggers": [
+        "알뜰폰 허브 요금제 비교",
+        "모두의요금제 무제한 특가",
+        "편의점 원칩 셀프개통",
+        "인터넷 알뜰폰 결합할인",
+        "선택약정 위약금 조회"
+      ],
+      "activeMonths": "all",
+      "peakMonths": [
+        3,
+        9
+      ],
+      "expiryMonthDay": null,
+      "evergreen": true,
+      "intentType": "비교형",
+      "suggestSeeds": [
+        "알뜰폰 요금제",
+        "알뜰폰 번호이동"
+      ],
+      "source": "curated_catalog",
+      "seoScore": 70,
+      "scoreBreakdown": {
+        "trendScore": 19,
+        "seasonScore": 15,
+        "intentScore": 17,
+        "cpcScore": 9,
+        "seoOpportunityScore": 10
+      },
+      "seasonLabel": "📌 상시 고수요",
+      "trendEvidence": [
+        "구글 자동완성(알뜰폰 요금제)",
+        "다음 자동완성(알뜰폰 요금제)"
+      ],
+      "rank": 15
+    },
+    {
+      "keyword": "의료비세액공제실손보험차감기준",
+      "readableKeyword": "의료비 세액공제와 실손보험 수령액 차감",
+      "slug": "medical-expense-tax-credit-silson-deduct",
+      "category": "📑 세무·절세",
+      "cpcUsd": "$1.85",
+      "cpcTier": "고단가 A+급",
+      "ctrScore": 95,
+      "searchVol": "94,000",
+      "badge": "총급여 3% 초과 · 실손 수령분 제외 필수",
+      "hook": "총급여 3% 초과 의료비 15% 공제 계산법과 실손보험금 수령액 반드시 빼야 가산세를 피하는 기준, 맞벌이 몰아주기 팁",
+      "heroPhotoKey": "ts_silson_4th_gen_medical",
+      "titles": [
+        "의료비 세액공제 받을 때 실손보험 받은 돈 안 빼면 가산세 나오는 이유",
+        "연봉의 3% 넘어야 시작되는 의료비 세액공제, 맞벌이는 누구에게 몰아줄까?",
+        "시력교정 안경·콘택트렌즈(50만 원)·산후조리원·치과 임플란트 공제 가능 범위",
+        "연말정산 때 작년에 받은 실손보험금 조회하고 자동으로 제외하는 순서",
+        "소득 있는 부모님이나 성인 자녀 병원비도 내가 냈으면 공제될까? 예외 확인"
+      ],
+      "commaTags": "의료비세액공제, 실손보험금차감, 연말정산의료비, 총급여3퍼센트, 안경구입비공제, 산후조리원세액공제",
+      "metaDesc": "총급여 3% 초과분 15% 의료비 세액공제 계산 시 실손의료보험 수령액 차감 의무와 안경·치과·산후조리원 공제 범위를 정리했습니다.",
+      "adTriggers": [
+        "실손보험 청구",
+        "치과 보철 비용",
+        "연말정산 환급",
+        "의료비 공제"
+      ],
+      "activeMonths": [
+        11,
+        12,
+        1,
+        2
+      ],
+      "peakMonths": [
+        12,
+        1
+      ],
+      "evergreen": true,
+      "intentType": "계산·문제해결형",
+      "suggestSeeds": [
+        "의료비 세액공제"
+      ],
+      "competition": "낮음 (시즌·고단가 SEO)",
+      "compLevel": "low",
+      "source": "curated_seasonal",
+      "seoScore": 69,
+      "scoreBreakdown": {
+        "trendScore": 8,
+        "seasonScore": 24,
+        "intentScore": 16,
+        "cpcScore": 11,
+        "seoOpportunityScore": 10
+      },
+      "seasonLabel": "🔥 12월 핵심 시즌",
+      "trendEvidence": [
+        "다음 자동완성(연말정산 의료비공제)"
+      ],
+      "rank": 16
+    },
+    {
+      "keyword": "연말정산기부금공제한도",
+      "readableKeyword": "연말정산 기부금 공제한도",
+      "slug": "yearend-tax-guide",
+      "category": "📑 세무·절세",
+      "cpcUsd": "$1.90",
+      "cpcTier": "고단가 A+급",
+      "ctrScore": 93,
+      "searchVol": "42,000+",
+      "competition": "낮음 (실시간 구글·다음 자동완성 발굴)",
+      "compLevel": "low",
+      "badge": "실시간 자동완성 발굴",
+      "hook": "최근 구글·다음 검색량이 급증한 '연말정산 기부금 공제한도' 적용 기준, 조건별 손익 비교와 온라인 신청 순서 정리",
+      "heroPhotoKey": "",
+      "titles": [
+        "연말정산 기부금 공제한도, 내 조건에서는 어디까지 해당될까?",
+        "연말정산 기부금 공제한도 진행 전 꼭 확인할 3가지 (모르면 손해)",
+        "연말정산 기부금 공제한도 온라인 신청 방법과 준비 서류 순서대로 보기",
+        "연말정산 기부금 공제한도 조건별로 유리한 경우와 불리한 경우 비교",
+        "연말정산 기부금 공제한도 자주 묻는 질문 3가지, 헷갈리는 부분만 정리"
+      ],
+      "commaTags": "연말정산기부금공제한도, 연말정산 기부금 공제한도, 연말정산기부금공제한도조건, 연말정산기부금공제한도신청방법",
+      "metaDesc": "최신 검색 수요가 높은 연말정산 기부금 공제한도 핵심 기준과 조건별 비교, 주의사항 3가지 및 온라인 신청 순서를 정리했습니다.",
+      "adTriggers": [
+        "연말정산 기부금 공제한도 비교",
+        "연말정산 기부금 공제한도 조건",
+        "비대면 조회"
+      ],
+      "activeMonths": "all",
+      "peakMonths": [
+        12
+      ],
+      "evergreen": true,
+      "intentType": "문제해결·실시간형",
+      "source": "live_google_daum_suggest",
+      "seoScore": 69,
+      "scoreBreakdown": {
+        "trendScore": 8,
+        "seasonScore": 21,
+        "intentScore": 19,
+        "cpcScore": 12,
+        "seoOpportunityScore": 9
+      },
+      "seasonLabel": "🔥 12월 실시간 시즌",
+      "trendEvidence": [
+        "다음 자동완성(연말정산 기부금 공제한도)"
+      ],
+      "rank": 17
+    },
+    {
+      "keyword": "국가건강검진연말마감짝수년생조회",
+      "readableKeyword": "국가건강검진 연말 마감 짝수년생 조회",
+      "slug": "national-health-checkup-yearend-lookup",
+      "category": "🛡️ 보험·환급",
+      "cpcUsd": "$1.60",
+      "cpcTier": "고단가 A급",
+      "ctrScore": 94,
+      "searchVol": "116,000",
+      "badge": "12월 31일 마감 · 내년 이월신청 가능",
+      "hook": "짝수년도·홀수년도 출생 대상자 공단 조회 방법과 12월 예약이 다 찼을 때 다음 해로 이월 연장 신청하는 공식 절차",
+      "heroPhotoKey": "ts_silson_4th_gen_medical",
+      "titles": [
+        "국가건강검진 12월 말까지 못 받으면 과태료 나올까? 직장인·지역가입자 차이",
+        "올해 국가건강검진 대상자 조회와 내 근처 검진 지정병원 1분 만에 찾기",
+        "12월 병원 예약이 꽉 찼을 때 건강보험공단 전산에서 내년도 이월 신청하는 법",
+        "무료 기본검진 항목 외에 나잇대별(20·30·40·50대) 추가되는 암·만성질환 항목",
+        "비수면 vs 수면 내시경 선택할 때 본인부담 비용과 실손보험 청구 여부"
+      ],
+      "commaTags": "국가건강검진대상자조회, 건강검진연말마감, 건강검진이월신청, 짝수년생건강검진, 공단건강검진예약",
+      "metaDesc": "국가건강검진 대상자 무료 조회 방법과 연말 예약 마감 시 다음 해로 연장하는 공단 이월 신청 절차를 정리했습니다.",
+      "adTriggers": [
+        "건강검진 병원 예약",
+        "종합건강검진 비용",
+        "실손보험 보장",
+        "건보공단 조회"
+      ],
+      "activeMonths": [
+        10,
+        11,
+        12
+      ],
+      "peakMonths": [
+        11,
+        12
+      ],
+      "expiryMonthDay": [
+        12,
+        31
+      ],
+      "evergreen": false,
+      "intentType": "조회·신청형",
+      "suggestSeeds": [
+        "건강검진 마감",
+        "국가건강검진"
+      ],
+      "competition": "낮음 (시즌·고단가 SEO)",
+      "compLevel": "low",
+      "source": "curated_seasonal",
+      "seoScore": 67,
+      "scoreBreakdown": {
+        "trendScore": 8,
+        "seasonScore": 25,
+        "intentScore": 15,
+        "cpcScore": 9,
+        "seoOpportunityScore": 10
+      },
+      "seasonLabel": "⏰ 12/31 마감 D-25",
+      "trendEvidence": [
+        "구글 자동완성(건강검진 마감일)"
+      ],
+      "rank": 18
+    },
+    {
+      "keyword": "노란우산공제소득공제한도",
+      "readableKeyword": "노란우산공제 소득공제 한도",
+      "slug": "yellow-umbrella-deduction-6million",
+      "category": "📑 세무·절세",
+      "cpcUsd": "$1.90",
+      "cpcTier": "고단가 A+급",
+      "ctrScore": 94,
+      "searchVol": "68,400",
+      "competition": "낮음 (자영업·프리랜서 타겟)",
+      "compLevel": "low",
+      "badge": "사업소득 구간별 최대 600만 공제",
+      "hook": "개인사업자·프리랜서 과세표준 구간별 연 최대 600만 원 소득공제(최대 절세 효과 수백만 원) + 지자체 월 1~3만 원 희망장려금 + 법정 압류방지 및 연복리 적립",
+      "heroPhotoKey": "yellow_umbrella_tax",
+      "titles": [
+        "노란우산공제 소득공제 한도 계산표: 사업소득 구간별 연 최대 600만 원 절세 효과",
+        "개인사업자·3.3% 프리랜서 노란우산공제 가입 조건 및 지자체 희망장려금 신청 방법",
+        "노란우산공제 임의해약 시 기타소득세(16.5%) 원금 손실 주의! 폐업 공제금 수령 기준",
+        "소상공인 노란우산공제 월 부금액 설정 전략과 무담보 공제계약 대출·압류방지 혜택",
+        "종합소득세 신고 전 노란우산공제 일시납·선납 활용법 및 4단계 비대면 가입 절차"
+      ],
+      "commaTags": "노란우산공제소득공제한도, 소상공인노란우산혜택, 지자체희망장려금, 개인사업자종소세절세, 프리랜서노란우산가입, 노란우산중도해지세금, 폐업퇴직금마련, 중소기업중앙회공제, 압류방지통장, 사업자세금줄이기",
+      "metaDesc": "개인사업자와 소상공인을 위한 노란우산공제의 과세표준 구간별 소득공제 한도(최대 600만원)와 절세 금액, 지자체 희망장려금 신청, 임의해지 시 세금 주의사항을 정리했습니다.",
+      "adTriggers": [
+        "노란우산공제 절세 계산기",
+        "소상공인 희망장려금 지원",
+        "개인사업자 종합소득세 절세",
+        "압류방지 공제금 복리이자",
+        "프리랜서 노란우산 가입조건"
+      ],
+      "activeMonths": "all",
+      "peakMonths": [
+        1,
+        4,
+        5,
+        11,
+        12
+      ],
+      "expiryMonthDay": null,
+      "evergreen": true,
+      "intentType": "계산·절세형",
+      "suggestSeeds": [
+        "노란우산공제"
+      ],
+      "source": "curated_catalog",
+      "seoScore": 67,
+      "scoreBreakdown": {
+        "trendScore": 5,
+        "seasonScore": 24,
+        "intentScore": 16,
+        "cpcScore": 12,
+        "seoOpportunityScore": 10
+      },
+      "seasonLabel": "🔥 12월 핵심 시즌",
+      "trendEvidence": [],
+      "rank": 19
+    },
+    {
+      "keyword": "운전자보험변호사선임비용비교",
+      "readableKeyword": "운전자보험 변호사선임비용·특약 비교",
+      "slug": "driver-insurance-lawyer-fee-coverage-compare",
+      "category": "🛡️ 보험·환급",
+      "cpcUsd": "$2.25",
+      "cpcTier": "초고단가 S급",
+      "ctrScore": 94,
+      "searchVol": "82,500",
+      "badge": "자동차보험 vs 별도 · 경찰조사 단계 보장",
+      "hook": "자동차보험과 역할이 다른 형사책임(교통사고처리지원금·변호사선임비용·벌금) 특약 적정 한도와 중복가입 주의사항",
+      "heroPhotoKey": "ts_auto_insurance_direct",
+      "titles": [
+        "운전자보험 꼭 따로 들어야 할까? 자동차보험 법률비용 특약과 실제 차이 비교",
+        "운전자보험 변호사선임비용 특약 볼 때 '경찰조사 단계' 포함 여부가 중요한 이유",
+        "월 1만 원대 vs 3만 원대 운전자보험, 적립보험료·불필요한 상해 특약 빼는 법",
+        "교통사고처리지원금(형사합의금)과 벌금 한도, 너무 오래된 구증권 점검 기준",
+        "부부 운전이나 영업용 차량일 때 운전자보험 중복 가입 주의사항 3가지"
+      ],
+      "commaTags": "운전자보험, 변호사선임비용, 교통사고처리지원금, 자동차보험특약차이, 형사합의금특약, 운전자보험비교",
+      "metaDesc": "자동차보험과 다른 운전자보험 형사책임(변호사선임비용·형사합의금·벌금) 핵심 3대 특약과 불필요한 보험료를 줄이는 비교 기준을 정리했습니다.",
+      "adTriggers": [
+        "운전자보험 비교",
+        "다이렉트 운전자보험",
+        "자동차보험 특약",
+        "교통사고 합의금"
+      ],
+      "activeMonths": "all",
+      "peakMonths": [
+        3,
+        4,
+        9,
+        10
+      ],
+      "evergreen": true,
+      "intentType": "비교형",
+      "suggestSeeds": [
+        "운전자보험"
+      ],
+      "competition": "낮음 (시즌·고단가 SEO)",
+      "compLevel": "low",
+      "source": "curated_seasonal",
+      "seoScore": 67,
+      "scoreBreakdown": {
+        "trendScore": 8,
+        "seasonScore": 15,
+        "intentScore": 19,
+        "cpcScore": 15,
+        "seoOpportunityScore": 10
+      },
+      "seasonLabel": "📌 상시 고수요",
+      "trendEvidence": [],
+      "rank": 20
+    },
+    {
+      "keyword": "전세보증보험가입조건HUG",
+      "readableKeyword": "전세보증보험(HUG·HF·SGI) 가입 조건",
+      "slug": "hug-hf-sgi-jeonse-deposit-insurance",
+      "category": "🏦 대출·금융",
+      "cpcUsd": "$2.15",
+      "cpcTier": "초고단가 S급",
+      "ctrScore": 96,
+      "searchVol": "96,500",
+      "competition": "낮음 (법정 산식 스니펫)",
+      "compLevel": "low",
+      "badge": "공시가격 126% 룰 · 3대 기관 비교",
+      "hook": "HUG(주택도시보증공사)·HF(한국주택금융공사)·SGI(서울보증) 3대 보증기관 가입 요건 비교! 공시가격 140%×전세가율 90%(=126%) 산식 및 지자체 보증료 환급",
+      "heroPhotoKey": "ts_jeonse_hug_guarantee",
+      "titles": [
+        "전세보증보험 가입조건, HUG·HF·SGI 3대 보증기관 한도·보증료율 비교표",
+        "빌라·아파트 전세보증보험 126% 기준 계산법: 공시가격과 선순위 채권 확인 공식",
+        "전세보증금반환보증 신청 기한(계약기간 1/2 경과 전) 및 거절 사유 4가지 사전 점검",
+        "전세보증보험 보증료 최대 30만 원 지원사업(청년·신혼·전연령) 정부24 환급 신청법",
+        "계약서 작성 시 '보증보험 가입 불가 시 계약 무효·반환' 필수 특약 문구 작성 가이드"
+      ],
+      "commaTags": "전세보증보험가입조건, HUG전세보증금반환보증, HF전세지킴보증, SGI전세금보장신용보험, 공시가격126퍼센트계산, 전세보증료지원사업, 전세사기예방특약, 대항력확정일자, 안심전세앱, 임대차보증금보호",
+      "metaDesc": "HUG·HF·SGI 3대 전세보증보험 가입 조건과 보증 한도, 공시가격 126%(140%×90%) 계산 산식, 신청 기한, 지자체 보증료 최대 30만원 지원금 신청 방법을 비교 정리했습니다.",
+      "adTriggers": [
+        "전세보증금반환보증 보험료 계산",
+        "HUG HF SGI 가입조건 비교",
+        "보증료 지자체 최대 30만 지원",
+        "안심전세앱 시세조회",
+        "임대차 확정일자 대항력"
+      ],
+      "activeMonths": "all",
+      "peakMonths": [
+        2,
+        3,
+        8,
+        9
+      ],
+      "expiryMonthDay": null,
+      "evergreen": true,
+      "intentType": "자격·계산형",
+      "suggestSeeds": [
+        "전세보증보험 가입조건"
+      ],
+      "source": "curated_catalog",
+      "seoScore": 67,
+      "scoreBreakdown": {
+        "trendScore": 8,
+        "seasonScore": 15,
+        "intentScore": 20,
+        "cpcScore": 14,
+        "seoOpportunityScore": 10
+      },
+      "seasonLabel": "📌 상시 고수요",
+      "trendEvidence": [],
+      "rank": 21
+    },
+    {
+      "keyword": "국민연금추납예상수령액조기수령",
+      "readableKeyword": "국민연금 추납과 조기수령·연기수령 손익",
+      "slug": "national-pension-additional-payment-vs-early",
+      "category": "🏦 대출·금융",
+      "cpcUsd": "$1.90",
+      "cpcTier": "고단가 A+급",
+      "ctrScore": 95,
+      "searchVol": "104,000",
+      "badge": "연 6% 감액 vs 연 7.2% 증액 · 건보료 주의",
+      "hook": "국민연금 내 곁에 국민연금 예상수령액 조회부터 경력단절 기간 추후납부 이득 구간, 조기수령 vs 정상·연기수령 손익분기 나이 계산",
+      "heroPhotoKey": "ts_retirement_pension_irp",
+      "titles": [
+        "국민연금 추납(추후납부), 지금 목돈 내고 나중에 두 배로 받는 손익 계산",
+        "국민연금 조기수령(연 6% 감액) vs 연기수령(연 7.2% 증액) 몇 살부터 유리할까?",
+        "내 곁에 국민연금 앱으로 1분 만에 예상수령액·납부 기간 조회하는 순서",
+        "국민연금 많이 받으면 건강보험 피부양자 탈락할 수 있을까? 수령액 기준 확인",
+        "소득 활동 있으면 연금이 깎이는 재직자 노령연금 감액 구간 미리 체크하기"
+      ],
+      "commaTags": "국민연금추납, 국민연금예상수령액, 국민연금조기수령, 국민연금연기수령, 내곁에국민연금, 노령연금",
+      "metaDesc": "국민연금 예상수령액 조회 방법과 추후납부·조기수령(연 6% 감액)·연기수령(연 7.2% 증액) 중 내 상황에 유리한 선택 기준을 정리했습니다.",
+      "adTriggers": [
+        "국민연금 수령액 계산",
+        "은퇴 노후연금",
+        "주택연금 비교",
+        "퇴직연금 IRP"
+      ],
+      "activeMonths": "all",
+      "peakMonths": [
+        3,
+        6,
+        9
+      ],
+      "evergreen": true,
+      "intentType": "계산·비교형",
+      "suggestSeeds": [
+        "국민연금 추납",
+        "국민연금 조기수령"
+      ],
+      "competition": "낮음 (시즌·고단가 SEO)",
+      "compLevel": "low",
+      "source": "curated_seasonal",
+      "seoScore": 67,
+      "scoreBreakdown": {
+        "trendScore": 10,
+        "seasonScore": 15,
+        "intentScore": 20,
+        "cpcScore": 12,
+        "seoOpportunityScore": 10
+      },
+      "seasonLabel": "📌 상시 고수요",
+      "trendEvidence": [],
+      "rank": 22
+    },
+    {
+      "keyword": "개인사업자부가가치세절세체크",
+      "readableKeyword": "개인사업자 부가가치세 절세 기준",
+      "slug": "vat-deduction-checklist-business",
+      "category": "📑 세무·절세",
+      "cpcUsd": "$2.10",
+      "cpcTier": "초고단가 S급",
+      "ctrScore": 93,
+      "searchVol": "73,500",
+      "competition": "낮음 (구글·다음 SEO 공략)",
+      "compLevel": "low",
+      "badge": "매입세액 공제 vs 불공제 구분",
+      "hook": "일반과세자·간이과세자 부가가치세 신고 전 사업용 신용카드 홈택스 등록 및 차량·접대비 매입세액 불공제 구분 기준",
+      "heroPhotoKey": "",
+      "titles": [
+        "개인사업자 부가가치세 절세 기준, 나도 대상일까? 조건부터 신청까지 쉽게 정리",
+        "개인사업자 부가가치세 절세 기준 진행 전 꼭 확인할 3가지 (모르면 손해)",
+        "개인사업자 부가가치세 절세 기준 온라인 신청 방법과 준비 서류 순서대로 따라하기",
+        "개인사업자 부가가치세 절세 기준 조건별로 유리한 경우와 불리한 경우 비교",
+        "개인사업자 부가가치세 절세 기준 자주 묻는 질문 3가지, 헷갈리는 부분만 골라서"
+      ],
+      "commaTags": "개인사업자부가가치세절세체크, 개인사업자부가가치세절세체크조건, 개인사업자부가가치세절세체크신청방법, 개인사업자부가가치세절세체크비교",
+      "metaDesc": "일반과세자·간이과세자 부가가치세 신고 전 사업용 신용카드 홈택스 등록 및 차량·접대비 매입세액 불공제 구분 기준",
+      "adTriggers": [
+        "개인사업자 부가가치세 절세 기준 비교",
+        "개인사업자 부가가치세 절세 기준 조건",
+        "비대면 신청"
+      ],
+      "activeMonths": [
+        12,
+        1,
+        6,
+        7
+      ],
+      "peakMonths": [
+        1,
+        7
+      ],
+      "expiryMonthDay": null,
+      "evergreen": true,
+      "intentType": "절세·문제해결형",
+      "suggestSeeds": [
+        "부가가치세 신고"
+      ],
+      "source": "curated_catalog",
+      "seoScore": 66,
+      "scoreBreakdown": {
+        "trendScore": 5,
+        "seasonScore": 22,
+        "intentScore": 16,
+        "cpcScore": 14,
+        "seoOpportunityScore": 9
+      },
+      "seasonLabel": "📅 1월 시즌 임박",
+      "trendEvidence": [],
+      "rank": 23
+    },
+    {
+      "keyword": "인터넷약정만기재약정이동비교",
+      "readableKeyword": "인터넷 약정 만기 재약정·이동 비교",
+      "slug": "internet-tv-contract-renewal-guide",
+      "category": "📱 통신·생활비",
+      "cpcUsd": "$2.50",
+      "cpcTier": "초고단가 S급",
+      "ctrScore": 93,
+      "searchVol": "81,900",
+      "competition": "낮음 (구글·다음 SEO 공략)",
+      "compLevel": "low",
+      "badge": "3년 약정 만기 · 경품고시제 기준",
+      "hook": "초고속 인터넷·IPTV 3년 약정 만료 후 방치 시 손해! 통신사 이동 현금 사은품(경품고시제 상한) vs 기존 재약정 요금할인 손익 비교",
+      "heroPhotoKey": "",
+      "titles": [
+        "인터넷 약정 만기 재약정·이동 비교, 나도 대상일까? 조건부터 신청까지 쉽게 정리",
+        "인터넷 약정 만기 재약정·이동 비교 진행 전 꼭 확인할 3가지 (모르면 손해)",
+        "인터넷 약정 만기 재약정·이동 비교 온라인 신청 방법과 준비 서류 순서대로 따라하기",
+        "인터넷 약정 만기 재약정·이동 비교 조건별로 유리한 경우와 불리한 경우 비교",
+        "인터넷 약정 만기 재약정·이동 비교 자주 묻는 질문 3가지, 헷갈리는 부분만 골라서"
+      ],
+      "commaTags": "인터넷약정만기재약정이동비교, 인터넷약정만기재약정이동비교조건, 인터넷약정만기재약정이동비교신청방법, 인터넷약정만기재약정이동비교비교",
+      "metaDesc": "초고속 인터넷·IPTV 3년 약정 만료 후 방치 시 손해! 통신사 이동 현금 사은품(경품고시제 상한) vs 기존 재약정 요금할인 손익 비교",
+      "adTriggers": [
+        "인터넷 약정 만기 재약정·이동 비교 비교",
+        "인터넷 약정 만기 재약정·이동 비교 조건",
+        "비대면 신청"
+      ],
+      "activeMonths": "all",
+      "peakMonths": [
+        2,
+        3,
+        8,
+        9
+      ],
+      "expiryMonthDay": null,
+      "evergreen": true,
+      "intentType": "비교형",
+      "suggestSeeds": [
+        "인터넷 약정 만기"
+      ],
+      "source": "curated_catalog",
+      "seoScore": 65,
+      "scoreBreakdown": {
+        "trendScore": 8,
+        "seasonScore": 15,
+        "intentScore": 16,
+        "cpcScore": 17,
+        "seoOpportunityScore": 9
+      },
+      "seasonLabel": "📌 상시 고수요",
+      "trendEvidence": [],
+      "rank": 24
+    },
+    {
+      "keyword": "청년도약계좌기여금중도해지조건",
+      "readableKeyword": "청년도약계좌 정부기여금과 특별중도해지",
+      "slug": "youth-leap-account-government-grant-cancel",
+      "category": "🏦 대출·금융",
+      "cpcUsd": "$1.80",
+      "cpcTier": "고단가 A+급",
+      "ctrScore": 94,
+      "searchVol": "96,400",
+      "badge": "3년 유지 비과세 · 특별중도해지 사유",
+      "hook": "만 19~34세 청년도약계좌 소득별 정부기여금 매칭 비율, 3년 이상 유지 시 비과세 혜택, 결혼·생애최초 주택구입 특별중도해지 기준",
+      "heroPhotoKey": "ts_refinance_mortgage_home",
+      "titles": [
+        "청년도약계좌 3년만 채워도 비과세·기여금 60% 인정! 중도해지 전 볼 기준",
+        "결혼·출산·첫 집 살 때 손해 없이 깨는 청년도약계좌 특별중도해지 서류",
+        "청년도약계좌 급한 돈 필요할 때 해지 대신 적금담보대출·일부인출 활용법",
+        "개인소득별 정부기여금 월 최대 매칭액과 5년 만기 수령액 비교",
+        "청년도약계좌 가구원 소득 기준(중위소득 250%) 심사에서 탈락하는 흔한 이유"
+      ],
+      "commaTags": "청년도약계좌, 청년도약계좌중도해지, 특별중도해지, 청년도약계좌기여금, 청년자산형성, 비과세적금",
+      "metaDesc": "청년도약계좌 정부기여금 매칭 한도와 3년 이상 유지 비과세 규정, 손해 없이 해지하는 특별중도해지 사유 및 부분인출 기준을 정리했습니다.",
+      "adTriggers": [
+        "청년 비과세 적금",
+        "예금자보호 고금리",
+        "생애최초 주택대출",
+        "ISA 계좌 비교"
+      ],
+      "activeMonths": "all",
+      "peakMonths": [
+        1,
+        7
+      ],
+      "evergreen": true,
+      "intentType": "자격·문제해결형",
+      "suggestSeeds": [
+        "청년도약계좌"
+      ],
+      "competition": "낮음 (시즌·고단가 SEO)",
+      "compLevel": "low",
+      "source": "curated_seasonal",
+      "seoScore": 63,
+      "scoreBreakdown": {
+        "trendScore": 8,
+        "seasonScore": 22,
+        "intentScore": 12,
+        "cpcScore": 11,
+        "seoOpportunityScore": 10
+      },
+      "seasonLabel": "📅 1월 시즌 임박",
+      "trendEvidence": [],
+      "rank": 25
+    },
+    {
+      "keyword": "청년주택드림청약통장전환",
+      "readableKeyword": "청년주택드림청약통장 전환 조건",
+      "slug": "youth-housing-dream-subscription-45",
+      "category": "🏦 대출·금융",
+      "cpcUsd": "$1.70",
+      "cpcTier": "고단가 A급",
+      "ctrScore": 94,
+      "searchVol": "76,200",
+      "competition": "낮음 (청년 금융 고전환)",
+      "compLevel": "low",
+      "badge": "최고 연 4.5% · 비과세 + 소득공제",
+      "hook": "만 19~34세(연소득 5천만 원 이하 무주택자) 최고 연 4.5% 금리 + 이자소득 500만 원 비과세 + 연 300만 원 한도 40% 소득공제! 기존 일반 청약통장 납입횟수 승계 전환법",
+      "heroPhotoKey": "deposit_protection_bankbook",
+      "titles": [
+        "청년주택드림청약통장 전환 조건 및 혜택: 최고 연 4.5% 금리·비과세·소득공제 쉽게 정리",
+        "기존 일반 주택청약 vs 청년주택드림청약통장 비교: 가입 기간·납입 인정회차 승계 기준",
+        "청약 당첨 후 최저 연 2.2% 청년주택드림대출 연계 조건(1년 가입·1천만원 납입) 분석",
+        "청년주택드림청약통장 전환 시 직전연도 소득확인증명서 발급 및 비과세 신청 주의사항",
+        "수탁은행 모바일 앱 비대면 전환 신청부터 월 최대 100만 원 납입 활용 4단계 가이드"
+      ],
+      "commaTags": "청년주택드림청약통장전환, 청년청약통장금리4.5, 주택청약소득공제300만, 청년주택드림대출조건, 소득확인증명서발급, 청약통장납입횟수승계, 이자소득비과세500만, 무주택청년통장, 내집마련청약전략, 주택도시기금청약",
+      "metaDesc": "만 19~34세 무주택 청년을 위한 청년주택드림청약통장의 전환 자격(소득 5천만원 이하), 최고 연 4.5% 금리, 비과세·소득공제 혜택, 기존 통장 회차 승계 절차를 정리했습니다.",
+      "adTriggers": [
+        "청년주택드림청약통장 전환 서류",
+        "주택청약 연말정산 소득공제 300만",
+        "청년주택드림대출 2.2% 연계",
+        "무주택 세대주 비과세 신청",
+        "수탁은행 모바일 전환"
+      ],
+      "activeMonths": "all",
+      "peakMonths": [
+        1,
+        2,
+        3,
+        9,
+        10
+      ],
+      "expiryMonthDay": null,
+      "evergreen": true,
+      "intentType": "자격·신청형",
+      "suggestSeeds": [
+        "청년주택드림청약통장"
+      ],
+      "source": "curated_catalog",
+      "seoScore": 63,
+      "scoreBreakdown": {
+        "trendScore": 5,
+        "seasonScore": 22,
+        "intentScore": 16,
+        "cpcScore": 10,
+        "seoOpportunityScore": 10
+      },
+      "seasonLabel": "📅 1월 시즌 임박",
+      "trendEvidence": [],
+      "rank": 26
+    },
+    {
+      "keyword": "숨은보험금찾기내보험찾아줌",
+      "readableKeyword": "내보험찾아줌 숨은보험금 찾기",
+      "slug": "find-hidden-insurance-cont-or-kr",
+      "category": "🛡️ 보험·환급",
+      "cpcUsd": "$2.20",
+      "cpcTier": "초고단가 S급",
+      "ctrScore": 93,
+      "searchVol": "105,600",
+      "competition": "낮음 (구글·다음 SEO 공략)",
+      "compLevel": "low",
+      "badge": "중도·만기·휴면보험금 통합청구",
+      "hook": "생명·손해보험협회 내보험찾아줌(Zoom) 1분 통합조회로 잠자고 있는 중도배당·만기·휴면보험금 이자 구조 확인 후 청구",
+      "heroPhotoKey": "",
+      "titles": [
+        "내보험찾아줌 숨은보험금 찾기, 나도 대상일까? 조건부터 신청까지 쉽게 정리",
+        "내보험찾아줌 숨은보험금 찾기 진행 전 꼭 확인할 3가지 (모르면 손해)",
+        "내보험찾아줌 숨은보험금 찾기 온라인 신청 방법과 준비 서류 순서대로 따라하기",
+        "내보험찾아줌 숨은보험금 찾기 조건별로 유리한 경우와 불리한 경우 비교",
+        "내보험찾아줌 숨은보험금 찾기 자주 묻는 질문 3가지, 헷갈리는 부분만 골라서"
+      ],
+      "commaTags": "숨은보험금찾기내보험찾아줌, 숨은보험금찾기내보험찾아줌조건, 숨은보험금찾기내보험찾아줌신청방법, 숨은보험금찾기내보험찾아줌비교",
+      "metaDesc": "생명·손해보험협회 내보험찾아줌(Zoom) 1분 통합조회로 잠자고 있는 중도배당·만기·휴면보험금 이자 구조 확인 후 청구",
+      "adTriggers": [
+        "내보험찾아줌 숨은보험금 찾기 비교",
+        "내보험찾아줌 숨은보험금 찾기 조건",
+        "비대면 신청"
+      ],
+      "activeMonths": "all",
+      "peakMonths": [
+        4,
+        8
+      ],
+      "expiryMonthDay": null,
+      "evergreen": true,
+      "intentType": "환급·조회형",
+      "suggestSeeds": [
+        "숨은보험금 찾기"
+      ],
+      "source": "curated_catalog",
+      "seoScore": 63,
+      "scoreBreakdown": {
+        "trendScore": 10,
+        "seasonScore": 15,
+        "intentScore": 15,
+        "cpcScore": 14,
+        "seoOpportunityScore": 9
+      },
+      "seasonLabel": "📌 상시 고수요",
+      "trendEvidence": [],
+      "rank": 27
+    },
+    {
+      "keyword": "실업급여구직급여신청조건모의계산",
+      "readableKeyword": "실업급여(구직급여) 신청 조건과 모의계산",
+      "slug": "unemployment-benefit-eligibility-calculator",
+      "category": "📱 통신·생활비",
+      "cpcUsd": "$1.65",
+      "cpcTier": "고단가 A급",
+      "ctrScore": 95,
+      "searchVol": "168,000",
+      "badge": "피보험단위기간 180일 · 상하한액 확인",
+      "hook": "퇴직 전 18개월 내 피보험단위기간 180일 계산 착오(주휴일 포함 7~8개월)와 자발적 퇴사 예외 사유, 고용24 신청 순서",
+      "heroPhotoKey": "ts_tax_refund_hometax",
+      "titles": [
+        "실업급여 180일은 6개월 근무가 아닙니다! 피보험단위기간 계산할 때 흔한 착오",
+        "자발적 퇴사(이직)여도 실업급여(구직급여) 인정되는 예외 사유 5가지",
+        "내 월급과 근속기간으로 계산하는 실업급여 1일 상한액·하한액 및 지급 일수",
+        "퇴사 후 고용24 수급자격 신청부터 1차 실업인정 교육까지 4단계 순서",
+        "실업급여 받는 중 단기 알바·소득 발생 시 미신고 불이익 막는 기준"
+      ],
+      "commaTags": "실업급여조건, 구직급여모의계산, 피보험단위기간180일, 자발적퇴사실업급여, 고용24신청, 실업인정",
+      "metaDesc": "실업급여 피보험단위기간 180일 정확한 계산법과 자발적 퇴사 인정 예외 사유, 1일 수급액 및 고용24 온라인 신청 순서를 정리했습니다.",
+      "adTriggers": [
+        "실업급여 계산기",
+        "내일배움카드 국비지원",
+        "퇴직금 세금",
+        "고용24 구직등록"
+      ],
+      "activeMonths": "all",
+      "peakMonths": [
+        2,
+        3,
+        7
+      ],
+      "evergreen": true,
+      "intentType": "자격·계산형",
+      "suggestSeeds": [
+        "실업급여 신청"
+      ],
+      "competition": "낮음 (시즌·고단가 SEO)",
+      "compLevel": "low",
+      "source": "curated_seasonal",
+      "seoScore": 63,
+      "scoreBreakdown": {
+        "trendScore": 12,
+        "seasonScore": 15,
+        "intentScore": 16,
+        "cpcScore": 10,
+        "seoOpportunityScore": 10
+      },
+      "seasonLabel": "📌 상시 고수요",
+      "trendEvidence": [],
+      "rank": 28
+    },
+    {
+      "keyword": "전기요금한전에너지캐시백신청",
+      "readableKeyword": "한전 에너지캐시백 전기요금 할인 신청",
+      "slug": "kepco-energy-cashback-discount-calc",
+      "category": "📱 통신·생활비",
+      "cpcUsd": "$1.35",
+      "cpcTier": "고단가 A급",
+      "ctrScore": 93,
+      "searchVol": "88,100",
+      "competition": "낮음 (구글·다음 SEO 공략)",
+      "compLevel": "low",
+      "badge": "절감률별 kWh당 최대 100원 차감",
+      "hook": "한국전력공사 주택용 에너지캐시백 직전 2개년 동월 평균 대비 3% 이상 절감 시 다음 달 전기요금 자동 차감 신청법",
+      "heroPhotoKey": "",
+      "titles": [
+        "한전 에너지캐시백 전기요금 할인 신청, 나도 대상일까? 조건부터 신청까지 쉽게 정리",
+        "한전 에너지캐시백 전기요금 할인 신청 진행 전 꼭 확인할 3가지 (모르면 손해)",
+        "한전 에너지캐시백 전기요금 할인 신청 온라인 신청 방법과 준비 서류 순서대로 따라하기",
+        "한전 에너지캐시백 전기요금 할인 신청 조건별로 유리한 경우와 불리한 경우 비교",
+        "한전 에너지캐시백 전기요금 할인 신청 자주 묻는 질문 3가지, 헷갈리는 부분만 골라서"
+      ],
+      "commaTags": "전기요금한전에너지캐시백신청, 전기요금한전에너지캐시백신청조건, 전기요금한전에너지캐시백신청신청방법, 전기요금한전에너지캐시백신청비교",
+      "metaDesc": "한국전력공사 주택용 에너지캐시백 직전 2개년 동월 평균 대비 3% 이상 절감 시 다음 달 전기요금 자동 차감 신청법",
+      "adTriggers": [
+        "한전 에너지캐시백 전기요금 할인 신청 비교",
+        "한전 에너지캐시백 전기요금 할인 신청 조건",
+        "비대면 신청"
+      ],
+      "activeMonths": "all",
+      "peakMonths": [
+        6,
+        7,
+        8,
+        1
+      ],
+      "expiryMonthDay": null,
+      "evergreen": true,
+      "intentType": "신청·절약형",
+      "suggestSeeds": [
+        "에너지캐시백"
+      ],
+      "source": "curated_catalog",
+      "seoScore": 62,
+      "scoreBreakdown": {
+        "trendScore": 8,
+        "seasonScore": 22,
+        "intentScore": 15,
+        "cpcScore": 8,
+        "seoOpportunityScore": 9
+      },
+      "seasonLabel": "📅 1월 시즌 임박",
+      "trendEvidence": [],
+      "rank": 29
+    },
+    {
+      "keyword": "건강보험료환급금본인부담상한제",
+      "readableKeyword": "건강보험료 환급금과 본인부담상한제",
+      "slug": "nhis-health-insurance-refund-cap",
+      "category": "🛡️ 보험·환급",
+      "cpcUsd": "$1.65",
+      "cpcTier": "고단가 A급",
+      "ctrScore": 96,
+      "searchVol": "109,200",
+      "competition": "낮음 (환급 행동의도 최상)",
+      "compLevel": "low",
+      "badge": "3년 소멸시효 · 공단 공식 무료조회",
+      "hook": "과오납 건강보험료 환급금과 연간 급여 의료비 상한 초과액을 돌려주는 본인부담상한제 환급금! 3년 소멸시효 전 The건강보험 앱 1분 조회 및 실손보험 중복 청구 주의점",
+      "heroPhotoKey": "nhis_refund_mobile_kr",
+      "titles": [
+        "건강보험료 환급금 및 본인부담상한제 조회 방법: 3년 소멸 전 계좌 입금 신청 절차",
+        "본인부담상한제 소득분위별 상한액 기준표와 비급여 제외 급여 항목 산정 방식 분석",
+        "본인부담상한제 환급금 수령 시 실손의료보험 보험금 감액·환수 기준 필수 주의사항",
+        "공단 사칭 스미싱 문자 구별법 및 정부24·The건강보험 공식 비대면 신청 4단계",
+        "퇴사·이직·피부양자 자격 변동 후 발생하는 건강보험료 정산 과오납 환급 체크 포인트"
+      ],
+      "commaTags": "건강보험료환급금조회, 본인부담상한제기준, 국민건강보험공단환급금, The건강보험앱신청, 의료비본인부담상한액, 실손보험본인부담상한제, 건보료과오납환급, 건강보험소멸시효3년, 병원비환급제도, 정부24미환급금찾기",
+      "metaDesc": "국민건강보험공단의 건강보험료 과오납 환급금과 본인부담상한제 초과금의 대상 기준, 3년 소멸시효, The건강보험 비대면 입금 신청 절차 및 실손보험 중복 주의사항을 안내합니다.",
+      "adTriggers": [
+        "국민건강보험공단 환급금 조회",
+        "본인부담상한액 초과금 지급신청",
+        "The건강보험 모바일 환급",
+        "실손보험 본인부담상한제 공제",
+        "과오납 보험료 계좌입금"
+      ],
+      "activeMonths": "all",
+      "peakMonths": [
+        8,
+        9
+      ],
+      "expiryMonthDay": null,
+      "evergreen": true,
+      "intentType": "환급·조회형",
+      "suggestSeeds": [
+        "건강보험료 환급금",
+        "본인부담상한제"
+      ],
+      "source": "curated_catalog",
+      "seoScore": 61,
+      "scoreBreakdown": {
+        "trendScore": 10,
+        "seasonScore": 15,
+        "intentScore": 16,
+        "cpcScore": 10,
+        "seoOpportunityScore": 10
+      },
+      "seasonLabel": "📌 상시 고수요",
+      "trendEvidence": [],
+      "rank": 30
+    },
+    {
+      "keyword": "신용점수올리는법KCB나이스차이",
+      "readableKeyword": "신용점수 올리는 법(KCB·나이스 차이)",
+      "slug": "raise-credit-score-kcb-nice-rules",
+      "category": "🏦 대출·금융",
+      "cpcUsd": "$1.95",
+      "cpcTier": "고단가 A+급",
+      "ctrScore": 93,
+      "searchVol": "95,200",
+      "competition": "낮음 (구글·다음 SEO 공략)",
+      "compLevel": "low",
+      "badge": "신용카드 한도소진율 30~50% 공식",
+      "hook": "대출 심사 직전 KCB(올크레딧)와 NICE(나이스지키미) 평가 가중치 차이 분석 및 비금융정보 등록·한도소진율 관리법",
+      "heroPhotoKey": "",
+      "titles": [
+        "신용점수 올리는 법(KCB·나이스 차이), 나도 대상일까? 조건부터 신청까지 쉽게 정리",
+        "신용점수 올리는 법(KCB·나이스 차이) 진행 전 꼭 확인할 3가지 (모르면 손해)",
+        "신용점수 올리는 법(KCB·나이스 차이) 온라인 신청 방법과 준비 서류 순서대로 따라하기",
+        "신용점수 올리는 법(KCB·나이스 차이) 조건별로 유리한 경우와 불리한 경우 비교",
+        "신용점수 올리는 법(KCB·나이스 차이) 자주 묻는 질문 3가지, 헷갈리는 부분만 골라서"
+      ],
+      "commaTags": "신용점수올리는법KCB나이스차이, 신용점수올리는법KCB나이스차이조건, 신용점수올리는법KCB나이스차이신청방법, 신용점수올리는법KCB나이스차이비교",
+      "metaDesc": "대출 심사 직전 KCB(올크레딧)와 NICE(나이스지키미) 평가 가중치 차이 분석 및 비금융정보 등록·한도소진율 관리법",
+      "adTriggers": [
+        "신용점수 올리는 법(KCB·나이스 차이) 비교",
+        "신용점수 올리는 법(KCB·나이스 차이) 조건",
+        "비대면 신청"
+      ],
+      "activeMonths": "all",
+      "peakMonths": [
+        3,
+        9
+      ],
+      "expiryMonthDay": null,
+      "evergreen": true,
+      "intentType": "문제해결형",
+      "suggestSeeds": [
+        "신용점수 올리는법"
+      ],
+      "source": "curated_catalog",
+      "seoScore": 60,
+      "scoreBreakdown": {
+        "trendScore": 8,
+        "seasonScore": 15,
+        "intentScore": 16,
+        "cpcScore": 12,
+        "seoOpportunityScore": 9
+      },
+      "seasonLabel": "📌 상시 고수요",
+      "trendEvidence": [],
+      "rank": 31
+    },
+    {
+      "keyword": "근로장려금반기정기신청자격",
+      "readableKeyword": "근로장려금 반기·정기 신청 자격",
+      "slug": "eitc-eligibility-income-asset-limit",
+      "category": "📑 세무·절세",
+      "cpcUsd": "$1.60",
+      "cpcTier": "고단가 A급",
+      "ctrScore": 93,
+      "searchVol": "138,000",
+      "competition": "낮음 (구글·다음 SEO 공략)",
+      "compLevel": "low",
+      "badge": "단독·홑벌이·맞벌이 재산 2.4억 미만",
+      "hook": "국세청 근로·자녀장려금 가구 유형별 총소득 기준금액과 가구원 합산 재산 2억 4천만 원 미만(부채 미차감) 감액 구간 계산",
+      "heroPhotoKey": "",
+      "titles": [
+        "근로장려금 반기·정기 신청 자격, 나도 대상일까? 조건부터 신청까지 쉽게 정리",
+        "근로장려금 반기·정기 신청 자격 진행 전 꼭 확인할 3가지 (모르면 손해)",
+        "근로장려금 반기·정기 신청 자격 온라인 신청 방법과 준비 서류 순서대로 따라하기",
+        "근로장려금 반기·정기 신청 자격 조건별로 유리한 경우와 불리한 경우 비교",
+        "근로장려금 반기·정기 신청 자격 자주 묻는 질문 3가지, 헷갈리는 부분만 골라서"
+      ],
+      "commaTags": "근로장려금반기정기신청자격, 근로장려금반기정기신청자격조건, 근로장려금반기정기신청자격신청방법, 근로장려금반기정기신청자격비교",
+      "metaDesc": "국세청 근로·자녀장려금 가구 유형별 총소득 기준금액과 가구원 합산 재산 2억 4천만 원 미만(부채 미차감) 감액 구간 계산",
+      "adTriggers": [
+        "근로장려금 반기·정기 신청 자격 비교",
+        "근로장려금 반기·정기 신청 자격 조건",
+        "비대면 신청"
+      ],
+      "activeMonths": [
+        3,
+        4,
+        5,
+        8,
+        9,
+        12
+      ],
+      "peakMonths": [
+        5,
+        9
+      ],
+      "expiryMonthDay": null,
+      "evergreen": true,
+      "intentType": "자격·신청형",
+      "suggestSeeds": [
+        "근로장려금"
+      ],
+      "source": "curated_catalog",
+      "seoScore": 59,
+      "scoreBreakdown": {
+        "trendScore": 10,
+        "seasonScore": 15,
+        "intentScore": 16,
+        "cpcScore": 9,
+        "seoOpportunityScore": 9
+      },
+      "seasonLabel": "📌 상시 고수요",
+      "trendEvidence": [],
+      "rank": 32
+    }
+  ],
+  "droppedAudit": {
+    "alreadyPublishedOrExcluded": [
+      {
+        "keyword": "주택담보대출대환대출조건",
+        "readableKeyword": "주택담보대출 갈아타기 조건",
+        "matchType": "title_match",
+        "matchedRef": "주택담보대출 갈아타기 조건, 중도상환수수료 인하 후 손익분기점 따져보는 법"
+      },
+      {
+        "keyword": "실손보험세대별차이4세대전환",
+        "readableKeyword": "실손보험 세대별 차이와 전환 기준",
+        "matchType": "title_match",
+        "matchedRef": "실손보험 세대별 차이 쉽게 비교, 1·2세대 유지할까 4·5세대로 갈아탈까?"
+      },
+      {
+        "keyword": "신생아특례디딤돌버팀목대출",
+        "readableKeyword": "신생아 특례 디딤돌·버팀목 대출",
+        "matchType": "substring_key",
+        "matchedRef": "신생아 특례 디딤돌·버팀목 대출 자격 조건, 맞벌이 소득 기준과 한도 쉽게 정리"
+      },
+      {
+        "keyword": "자동차보험다이렉트비교견적",
+        "readableKeyword": "다이렉트 자동차보험 비교견적",
+        "matchType": "title_match",
+        "matchedRef": "다이렉트 자동차보험 비교견적 내는 법, 전화 없이 보험다모아로 아끼는 현실 팁"
+      },
+      {
+        "keyword": "국세청원클릭환급경정청구",
+        "readableKeyword": "국세청 원클릭 환급 및 경정청구",
+        "matchType": "title_match",
+        "matchedRef": "국세청 원클릭 환급 신고 방법: 최근 5년 치 종합소득세 수수료 0원 조회 및 신청 절차"
+      },
+      {
+        "keyword": "퇴직연금DC형DB형차이IRP",
+        "readableKeyword": "퇴직연금 DB형·DC형 차이와 IRP",
+        "matchType": "title_match",
+        "matchedRef": "퇴직연금 DB형 DC형 차이, 내 연봉 인상률에 따른 유불리 전환 기준표"
+      }
+    ],
+    "staleOrExpired": [
+      {
+        "keyword": "종합소득세정기신고5월환급방법",
+        "readableKeyword": "5월 종합소득세 정기신고와 프리랜서 환급",
+        "reason": "시즌 마감일(5/31) 경과 189일"
+      },
+      {
+        "keyword": "여름철에어컨전기요금누진세절약",
+        "readableKeyword": "여름철 에어컨 전기요금 누진세 할인·계산법",
+        "reason": "시즌 마감일(8/31) 경과 97일"
+      }
+    ],
+    "ambiguousOrUnsafe": [
+      {
+        "keyword": "연말정산 간소화 자료 일괄제공 서비스",
+        "reason": "검색 의도(조건·비교·계산·환급·신청) 불명확",
+        "source": "suggest"
+      },
+      {
+        "keyword": "연말정산 간소화 서비스 기간",
+        "reason": "검색 의도(조건·비교·계산·환급·신청) 불명확",
+        "source": "suggest"
+      },
+      {
+        "keyword": "고향사랑기부제 답례품 추천",
+        "reason": "검색 의도(조건·비교·계산·환급·신청) 불명확",
+        "source": "suggest"
+      },
+      {
+        "keyword": "문화누리카드 온라인 사용처",
+        "reason": "검색 의도(조건·비교·계산·환급·신청) 불명확",
+        "source": "suggest"
+      },
+      {
+        "keyword": "연말정산 간소화 서비스",
+        "reason": "검색 의도(조건·비교·계산·환급·신청) 불명확",
+        "source": "suggest"
+      },
+      {
+        "keyword": "연말정산 미리보기 기간",
+        "reason": "검색 의도(조건·비교·계산·환급·신청) 불명확",
+        "source": "suggest"
+      },
+      {
+        "keyword": "미국주식 양도세 기준일",
+        "reason": "고단가 수익형 도메인(금융·보험·세무·생활절약) 무관",
+        "source": "suggest"
+      },
+      {
+        "keyword": "연말정산 월세 증빙서류",
+        "reason": "검색 의도(조건·비교·계산·환급·신청) 불명확",
+        "source": "suggest"
+      },
+      {
+        "keyword": "건강보험 피부양자 등록",
+        "reason": "검색 의도(조건·비교·계산·환급·신청) 불명확",
+        "source": "suggest"
+      },
+      {
+        "keyword": "미국주식 양도세 면제",
+        "reason": "고단가 수익형 도메인(금융·보험·세무·생활절약) 무관",
+        "source": "suggest"
+      },
+      {
+        "keyword": "미국주식 양도세 절세",
+        "reason": "고단가 수익형 도메인(금융·보험·세무·생활절약) 무관",
+        "source": "suggest"
+      },
+      {
+        "keyword": "미국주식 양도세 신고",
+        "reason": "고단가 수익형 도메인(금융·보험·세무·생활절약) 무관",
+        "source": "suggest"
+      },
+      {
+        "keyword": "고향사랑기부제 답례품",
+        "reason": "검색 의도(조건·비교·계산·환급·신청) 불명확",
+        "source": "suggest"
+      },
+      {
+        "keyword": "고향사랑기부제 위기브",
+        "reason": "검색 의도(조건·비교·계산·환급·신청) 불명확",
+        "source": "suggest"
+      },
+      {
+        "keyword": "문화누리카드 홈페이지",
+        "reason": "비정보성·단발잡음 키워드",
+        "source": "suggest"
+      },
+      {
+        "keyword": "연말정산 간소화 자료",
+        "reason": "검색 의도(조건·비교·계산·환급·신청) 불명확",
+        "source": "suggest"
+      },
+      {
+        "keyword": "문화누리카드 재발급",
+        "reason": "검색 의도(조건·비교·계산·환급·신청) 불명확",
+        "source": "suggest"
+      },
+      {
+        "keyword": "문화누리카드 사용처",
+        "reason": "검색 의도(조건·비교·계산·환급·신청) 불명확",
+        "source": "suggest"
+      },
+      {
+        "keyword": "중개형 isa 계좌",
+        "reason": "검색 의도(조건·비교·계산·환급·신청) 불명확",
+        "source": "suggest"
+      },
+      {
+        "keyword": "알뜰폰 요금제 추천",
+        "reason": "검색 의도(조건·비교·계산·환급·신청) 불명확",
+        "source": "suggest"
+      }
+    ],
+    "duplicateCandidates": [],
+    "irrelevantTrends": [
+      {
+        "term": "노화",
+        "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
+      },
+      {
+        "term": "사관학교",
+        "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
+      },
+      {
+        "term": "인도네시아",
+        "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
+      },
+      {
+        "term": "류효영",
+        "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
+      },
+      {
+        "term": "돈",
+        "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
+      },
+      {
+        "term": "일본 엔",
+        "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
+      },
+      {
+        "term": "우박",
+        "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
+      },
+      {
+        "term": "hd한국조선해양",
+        "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
+      }
+    ]
+  }
+}

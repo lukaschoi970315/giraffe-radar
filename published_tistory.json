@@ -1,0 +1,126 @@
+{
+  "schemaVersion": 2,
+  "blogUrl": "https://giraffe-choi.tistory.com",
+  "rssUrl": "https://giraffe-choi.tistory.com/rss",
+  "updatedAt": "2026-12-06T17:12:34+09:00",
+  "rssPosts": [
+    {
+      "url": "https://giraffe-choi.tistory.com/44",
+      "title": "퇴직연금 DB형 DC형 차이, 내 연봉 인상률에 따른 유불리 전환 기준표",
+      "date": "Sun, 6 Dec 2026 14:34:15 +0900",
+      "category": "대출·금융",
+      "charLen": 4219,
+      "normKey": "퇴직연금db형dc형차이내연봉인상률에따른유불리전환기준표",
+      "coreTokens": [
+        "db형",
+        "dc형",
+        "퇴직연금"
+      ],
+      "clusters": [
+        "retirement_pension_db_dc"
+      ],
+      "source": "tistory_rss",
+      "firstSeenAt": "2026-12-06T17:10:49+09:00"
+    },
+    {
+      "url": "https://giraffe-choi.tistory.com/43",
+      "title": "국세청 원클릭 환급 신고 방법: 최근 5년 치 종합소득세 수수료 0원 조회 및 신청 절차",
+      "date": "Sat, 5 Dec 2026 13:30:48 +0900",
+      "category": "세무·절세",
+      "charLen": 4076,
+      "normKey": "국세청원클릭환급신고방법최근5년치종합소득세수수료0원조회및신청절차",
+      "coreTokens": [
+        "0원",
+        "5년",
+        "국세청",
+        "원클릭",
+        "종합소득세",
+        "환급"
+      ],
+      "clusters": [
+        "hometax_oneclick_refund"
+      ],
+      "source": "tistory_rss",
+      "firstSeenAt": "2026-12-06T17:10:49+09:00"
+    },
+    {
+      "url": "https://giraffe-choi.tistory.com/42",
+      "title": "실손보험 세대별 차이 쉽게 비교, 1·2세대 유지할까 4·5세대로 갈아탈까?",
+      "date": "Fri, 4 Dec 2026 23:30:54 +0900",
+      "category": "보험·환급",
+      "charLen": 4073,
+      "normKey": "실손보험세대별차이쉽게비교12세대유지할까45세대로갈아탈까",
+      "coreTokens": [
+        "2세대",
+        "5세대",
+        "대환",
+        "세대별",
+        "실손보험"
+      ],
+      "clusters": [
+        "silson_gen_compare"
+      ],
+      "source": "tistory_rss",
+      "firstSeenAt": "2026-12-06T17:10:49+09:00"
+    },
+    {
+      "url": "https://giraffe-choi.tistory.com/41",
+      "title": "다이렉트 자동차보험 비교견적 내는 법, 전화 없이 보험다모아로 아끼는 현실 팁",
+      "date": "Fri, 4 Dec 2026 18:13:50 +0900",
+      "category": "보험·환급",
+      "charLen": 3504,
+      "normKey": "다이렉트자동차보험비교견적내는법전화없이보험다모아로아끼는현실팁",
+      "coreTokens": [
+        "다이렉트",
+        "보험다모아",
+        "비교견적",
+        "자동차보험"
+      ],
+      "clusters": [
+        "auto_insurance_direct"
+      ],
+      "source": "tistory_rss",
+      "firstSeenAt": "2026-12-06T17:10:49+09:00"
+    },
+    {
+      "url": "https://giraffe-choi.tistory.com/40",
+      "title": "신생아 특례 디딤돌·버팀목 대출 자격 조건, 맞벌이 소득 기준과 한도 쉽게 정리",
+      "date": "Thu, 3 Dec 2026 13:05:59 +0900",
+      "category": "대출·금융",
+      "charLen": 3835,
+      "normKey": "신생아특례디딤돌버팀목대출자격조건맞벌이소득기준과한도쉽게정리",
+      "coreTokens": [
+        "대출",
+        "디딤돌",
+        "버팀목",
+        "신생아",
+        "특례"
+      ],
+      "clusters": [
+        "newborn_special_loan"
+      ],
+      "source": "tistory_rss",
+      "firstSeenAt": "2026-12-06T17:10:49+09:00"
+    },
+    {
+      "url": "https://giraffe-choi.tistory.com/39",
+      "title": "주택담보대출 갈아타기 조건, 중도상환수수료 인하 후 손익분기점 따져보는 법",
+      "date": "Thu, 3 Dec 2026 00:15:42 +0900",
+      "category": "대출·금융",
+      "charLen": 3968,
+      "normKey": "주택담보대출갈아타기조건중도상환수수료인하후손익분기점따져보는법",
+      "coreTokens": [
+        "대환",
+        "손익분기점",
+        "주택담보대출",
+        "중도상환수수료"
+      ],
+      "clusters": [
+        "mortgage_refinance"
+      ],
+      "source": "tistory_rss",
+      "firstSeenAt": "2026-12-06T17:10:49+09:00"
+    }
+  ],
+  "manualExcluded": []
+}
