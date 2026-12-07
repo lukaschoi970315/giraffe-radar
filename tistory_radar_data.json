@@ -2,7 +2,7 @@
   "schemaVersion": 2,
   "longtailMode": true,
   "recommendedPace": "1일 1포스팅 (주 4~5개 고품질 발행)",
-  "generatedAt": "2026-12-07T08:29:24+09:00",
+  "generatedAt": "2026-12-07T20:44:38+09:00",
   "nowKstDate": "2026-12-07",
   "seasonWindow": "2026년 12월~1월 구글 1페이지 롱테일 윈도우",
   "rssUrl": "https://giraffe-choi.tistory.com/rss",
@@ -16,13 +16,13 @@
     "seoOpportunityScore": "0-10점 (신규 블로그 구글 1페이지 롱테일 경쟁우위·계산표/예외기준 적합도)"
   },
   "excludedCount": {
-    "rssArchived": 7,
+    "rssArchived": 8,
     "manualExcluded": 0,
-    "total": 7,
-    "usedPhotosArchived": 12
+    "total": 8,
+    "usedPhotosArchived": 13
   },
   "usedPhotosSummary": {
-    "count": 12,
+    "count": 13,
     "photoKeys": [
       "confirmed_date_lease_kr",
       "deposit_protection_bankbook",
@@ -31,6 +31,7 @@
       "nhis_refund_mobile_kr",
       "parking_cma_bankbook_kr",
       "ts_auto_insurance_direct",
+      "ts_mvno_usim_smartphone",
       "ts_refinance_mortgage_home",
       "ts_retirement_pension_irp",
       "ts_silson_4th_gen_medical",
@@ -40,8 +41,8 @@
   },
   "sourcesSummary": {
     "googleTrendsKrFinanceCount": 0,
-    "googleNewsRecentCount": 19,
-    "googleSuggestCount": 69,
+    "googleNewsRecentCount": 20,
+    "googleSuggestCount": 73,
     "daumSuggestCount": 28,
     "liveDiscoveredKept": 2,
     "feedErrors": []
@@ -243,69 +244,6 @@
       "rank": 3
     },
     {
-      "keyword": "4세대실손전환후후회하는경우와6개월내철회조건",
-      "readableKeyword": "4·5세대 실손 전환 후 후회하는 경우와 6개월 내 철회(원복) 조건",
-      "slug": "silson-switch-regret-and-6month-cancel-rule",
-      "category": "🛡️ 보험·환급",
-      "cpcUsd": "$2.65",
-      "cpcTier": "초고단가 S급",
-      "ctrScore": 98,
-      "searchVol": "7,700",
-      "competition": "낮음 (구글 1페이지 롱테일 공략)",
-      "compLevel": "low",
-      "badge": "무사고 시 전환 후 6개월 내 구실손 원복 가능",
-      "targetAudience": "1~3세대 실손 전환 고민·전환 직후 가입자",
-      "searchIntent": "예외·후회방지",
-      "longtailAngle": "전환 후 비급여 할증 폭탄을 맞는 병원비 구간과 계약전환 청약철회(원상회복) 조건",
-      "intentType": "예외·후회방지",
-      "isLongtail": true,
-      "hook": "1·2세대 실손보험을 4·5세대로 갈아탄 뒤 후회하기 쉬운 비급여 300만 원 할증 구간 계산과 전환일로부터 6개월 이내 보험금 미청구 시 원래 세대로 되돌리는 계약전환 철회 조건",
-      "heroPhotoKey": "ts_yearend_tax_family_2026",
-      "titles": [
-        "4세대·5세대 실손으로 갈아탄 뒤 후회하는 대표 3유형과 6개월 내 원래 세대 원복 조건",
-        "3년간 50% 할인받아도 오히려 손해? 연간 비급여 도수치료·MRI별 보험료 할증 계산표",
-        "실손 계약전환 철회(원복) 신청할 때 중간에 보험금 1만 원이라도 청구했으면 막히는 이유",
-        "타 보험사로 갈아탄 신규 가입 vs 같은 회사 내 계약전환, 철회 가능 기간 차이",
-        "40·50대 기왕력·만성질환 있을 때 실손 전환 전 꼭 확인할 자기부담금 체감 비교"
-      ],
-      "commaTags": "4세대실손전환후회, 실손전환6개월철회, 구실손원복조건, 실손비급여할증300만원, 실손계약전환철회, 1세대실손유지불리",
-      "metaDesc": "1~3세대 실손보험을 4·5세대로 전환한 뒤 후회하기 쉬운 비급여 할증 구간 계산과 6개월 내 계약전환 철회(원복) 인정 요건을 구체적 사례로 정리했습니다.",
-      "adTriggers": [
-        "실손보험 계약전환 철회",
-        "비급여 3배 할증 계산",
-        "구실손 원상복구",
-        "실손24 청구"
-      ],
-      "activeMonths": "all",
-      "peakMonths": [
-        1,
-        5,
-        6,
-        11,
-        12
-      ],
-      "expiryMonthDay": null,
-      "evergreen": true,
-      "suggestSeeds": [
-        "실손 전환 철회 6개월",
-        "4세대 실손 후회"
-      ],
-      "source": "curated_catalog",
-      "seoScore": 83,
-      "scoreBreakdown": {
-        "trendScore": 14,
-        "seasonScore": 24,
-        "intentScore": 17,
-        "cpcScore": 18,
-        "seoOpportunityScore": 10
-      },
-      "seasonLabel": "🔥 12월 핵심 시즌",
-      "trendEvidence": [
-        "최신뉴스 1건"
-      ],
-      "rank": 4
-    },
-    {
       "keyword": "자동차세1월연납할인율vs파킹통장금리실제손익과중도매도환급",
       "readableKeyword": "자동차세 1월 연납 공제율 vs 파킹통장 금리 손익·중도매도 환급",
       "slug": "car-tax-january-prepay-vs-parking-rate-refund",
@@ -370,7 +308,7 @@
         "구글 자동완성(자동차세 연납 환급)",
         "다음 자동완성(자동차세 연납 환급)"
       ],
-      "rank": 5
+      "rank": 4
     },
     {
       "keyword": "청년도약계좌특별중도해지사유vs일반해지비과세추징손익",
@@ -432,7 +370,7 @@
         "구글 자동완성(청년도약계좌 특별중도해지)",
         "다음 자동완성(청년도약계좌 특별중도해지)"
       ],
-      "rank": 6
+      "rank": 5
     },
     {
       "keyword": "중도퇴사자이직자연말정산원천징수영수증합산안하면불이익",
@@ -495,70 +433,118 @@
         "구글 자동완성(중도퇴사자 연말정산)",
         "다음 자동완성(중도퇴사자 연말정산 방법)"
       ],
-      "rank": 7
+      "rank": 6
     },
     {
-      "keyword": "중개형ISA3년만기연금저축전환300만원추가세액공제조건",
-      "readableKeyword": "중개형 ISA 3년 만기 연금저축 전환(300만 원 추가 세액공제)",
-      "slug": "isa-3year-maturity-pension-transfer-300m",
-      "category": "📑 세무·절세",
-      "cpcUsd": "$2.10",
+      "keyword": "4세대실손전환후후회하는경우와6개월내철회조건",
+      "readableKeyword": "4·5세대 실손 전환 후 후회하는 경우와 6개월 내 철회(원복) 조건",
+      "slug": "silson-switch-regret-and-6month-cancel-rule",
+      "category": "🛡️ 보험·환급",
+      "cpcUsd": "$2.65",
       "cpcTier": "초고단가 S급",
-      "ctrScore": 97,
-      "searchVol": "7,100",
+      "ctrScore": 98,
+      "searchVol": "7,700",
       "competition": "낮음 (구글 1페이지 롱테일 공략)",
       "compLevel": "low",
-      "badge": "만기 60일 이내 · 기존 900만 한도 + 300만 추가",
-      "targetAudience": "ISA 3년 만기 도래자·연금 추가 공제 희망자",
-      "searchIntent": "계산·절세전략",
-      "longtailAngle": "만기 해지일로부터 60일 시한과 전환액 10%(최대 300만) 추가 16.5% 환급 vs 손실 종목 처리",
-      "intentType": "계산·절세전략",
+      "badge": "무사고 시 전환 후 6개월 내 구실손 원복 가능",
+      "targetAudience": "1~3세대 실손 전환 고민·전환 직후 가입자",
+      "searchIntent": "예외·후회방지",
+      "longtailAngle": "전환 후 비급여 할증 폭탄을 맞는 병원비 구간과 계약전환 청약철회(원상회복) 조건",
+      "intentType": "예외·후회방지",
       "isLongtail": true,
-      "hook": "중개형 ISA 의무가입 3년 만기 후 60일 이내 연금저축·IRP로 이체 시 전환금의 10%(최대 300만 원) 추가 세액공제로 49.5만 원 더 돌려받는 조건",
-      "heroPhotoKey": "dividend_stock_calendar_kr",
+      "hook": "1·2세대 실손보험을 4·5세대로 갈아탄 뒤 후회하기 쉬운 비급여 300만 원 할증 구간 계산과 전환일로부터 6개월 이내 보험금 미청구 시 원래 세대로 되돌리는 계약전환 철회 조건",
+      "heroPhotoKey": "ts_yearend_tax_family_2026",
       "titles": [
-        "ISA 3년 만기 후 60일 내 연금저축 전환하면 최대 49.5만 원 더 환급받는 계산법",
-        "ISA 만기 해지 vs 연장(풍차돌리기), 연금 900만 원 이미 채운 사람에게 유리한 선택",
-        "ISA 전환 시 주의할 점: 원금 2,000만 원 vs 3,000만 원 중 얼마를 옮겨야 딱 맞을까?",
-        "ISA 계좌 안에 손실 난 ETF·배당주가 섞여 있을 때 만기 정산 손익통산 체크포인트",
-        "만기 해지 60일 넘기면 추가 공제 0원! 증권사 앱에서 비대면 전환 신청하는 순서"
+        "4세대·5세대 실손으로 갈아탄 뒤 후회하는 대표 3유형과 6개월 내 원래 세대 원복 조건",
+        "3년간 50% 할인받아도 오히려 손해? 연간 비급여 도수치료·MRI별 보험료 할증 계산표",
+        "실손 계약전환 철회(원복) 신청할 때 중간에 보험금 1만 원이라도 청구했으면 막히는 이유",
+        "타 보험사로 갈아탄 신규 가입 vs 같은 회사 내 계약전환, 철회 가능 기간 차이",
+        "40·50대 기왕력·만성질환 있을 때 실손 전환 전 꼭 확인할 자기부담금 체감 비교"
       ],
-      "commaTags": "ISA만기연금전환, ISA300만원추가세액공제, ISA3년만기60일, ISA연금저축이체, 49만5천원환급, 중개형ISA풍차돌리기",
-      "metaDesc": "중개형 ISA 3년 만기 해지 후 60일 이내 연금계좌 전환 시 추가 세액공제(전환액 10%, 최대 300만 원) 계산과 만기 연장 vs 전환 유불리를 정리했습니다.",
+      "commaTags": "4세대실손전환후회, 실손전환6개월철회, 구실손원복조건, 실손비급여할증300만원, 실손계약전환철회, 1세대실손유지불리",
+      "metaDesc": "1~3세대 실손보험을 4·5세대로 전환한 뒤 후회하기 쉬운 비급여 할증 구간 계산과 6개월 내 계약전환 철회(원복) 인정 요건을 구체적 사례로 정리했습니다.",
       "adTriggers": [
-        "ISA 만기 전환",
-        "연금저축 300만 추가공제",
-        "중개형 ISA 비과세",
-        "연금계좌 이체"
+        "실손보험 계약전환 철회",
+        "비급여 3배 할증 계산",
+        "구실손 원상복구",
+        "실손24 청구"
       ],
       "activeMonths": "all",
       "peakMonths": [
-        11,
-        12,
         1,
-        3
+        5,
+        6,
+        11,
+        12
       ],
-      "expiryMonthDay": [
-        12,
-        31
-      ],
+      "expiryMonthDay": null,
       "evergreen": true,
       "suggestSeeds": [
-        "ISA 연금저축 전환 300만원",
-        "ISA 3년 만기"
+        "실손 전환 철회 6개월",
+        "4세대 실손 후회"
       ],
       "source": "curated_catalog",
       "seoScore": 79,
       "scoreBreakdown": {
-        "trendScore": 12,
-        "seasonScore": 25,
-        "intentScore": 18,
-        "cpcScore": 14,
+        "trendScore": 10,
+        "seasonScore": 24,
+        "intentScore": 17,
+        "cpcScore": 18,
         "seoOpportunityScore": 10
       },
-      "seasonLabel": "⏰ 12/31 마감 D-24",
+      "seasonLabel": "🔥 12월 핵심 시즌",
+      "trendEvidence": [],
+      "rank": 7
+    },
+    {
+      "keyword": "국민연금임의계속가입자격",
+      "readableKeyword": "국민연금 임의계속가입자격",
+      "slug": "national-pension-nhis-voluntary-longtail",
+      "category": "🏦 대출·금융",
+      "cpcUsd": "$2.05",
+      "cpcTier": "초고단가 S급",
+      "ctrScore": 95,
+      "searchVol": "4,200",
+      "competition": "낮음 (구글 1페이지 롱테일 실시간 발굴)",
+      "compLevel": "low",
+      "badge": "롱테일 자동완성 발굴",
+      "targetAudience": "은퇴자·부모님 부양 직장인",
+      "searchIntent": "상황별 대처",
+      "longtailAngle": "구체적 금액·예외 조건으로 1페이지를 노리는 롱테일 주제(상황별 대처)",
+      "intentType": "상황별 대처",
+      "isLongtail": true,
+      "hook": "'국민연금 임의계속가입자격' 실제 조건별 계산 예시와 손해 보는 예외 기준, 문제 해결 순서를 정리한 롱테일 초안",
+      "heroPhotoKey": "",
+      "titles": [
+        "국민연금 임의계속가입자격, 내 소득·상황에서 실제로 얼마 차이 날까? 계산 기준",
+        "국민연금 임의계속가입자격 몰라서 손해 보거나 불리해지는 예외 조건 3가지",
+        "국민연금 임의계속가입자격 비대면 조회·신청 순서와 꼭 확인할 현실 포인트",
+        "국민연금 임의계속가입자격 조건별 유불리 비교, 전환·신청 전 체크 기준",
+        "국민연금 임의계속가입자격 자주 묻는 예외 질문 3가지, 헷갈리는 부분만 정리"
+      ],
+      "commaTags": "국민연금임의계속가입자격, 국민연금 임의계속가입자격, 국민연금임의계속가입자격계산, 국민연금임의계속가입자격예외",
+      "metaDesc": "구체적인 검색 의도에 맞춘 국민연금 임의계속가입자격 계산 예시, 불리한 예외 조건 및 실전 대처 순서를 정리했습니다.",
+      "adTriggers": [
+        "국민연금 임의계속가입자격 계산",
+        "국민연금 임의계속가입자격 예외",
+        "손익 비교"
+      ],
+      "activeMonths": "all",
+      "peakMonths": [],
+      "evergreen": true,
+      "source": "live_google_daum_suggest",
+      "seoScore": 79,
+      "scoreBreakdown": {
+        "trendScore": 23,
+        "seasonScore": 15,
+        "intentScore": 18,
+        "cpcScore": 13,
+        "seoOpportunityScore": 10
+      },
+      "seasonLabel": "📌 상시 롱테일",
       "trendEvidence": [
-        "구글 자동완성(isa 연금저축 전환 방법)",
+        "구글 자동완성(임의계속가입제도)",
+        "다음 자동완성(국민연금 임의계속가입제도)",
         "최신뉴스 1건"
       ],
       "rank": 8
@@ -683,7 +669,7 @@
       "seasonLabel": "🔥 12월 핵심 시즌",
       "trendEvidence": [
         "구글 자동완성(연말정산 월세 집주인)",
-        "최신뉴스 1건"
+        "최신뉴스 2건"
       ],
       "rank": 10
     },
@@ -752,7 +738,7 @@
       "seasonLabel": "⏰ 12/31 마감 D-24",
       "trendEvidence": [
         "구글 자동완성(고향사랑기부제 10만원 초과)",
-        "최신뉴스 3건"
+        "최신뉴스 4건"
       ],
       "rank": 11
     },
@@ -821,6 +807,71 @@
       "rank": 12
     },
     {
+      "keyword": "중개형ISA3년만기연금저축전환300만원추가세액공제조건",
+      "readableKeyword": "중개형 ISA 3년 만기 연금저축 전환(300만 원 추가 세액공제)",
+      "slug": "isa-3year-maturity-pension-transfer-300m",
+      "category": "📑 세무·절세",
+      "cpcUsd": "$2.10",
+      "cpcTier": "초고단가 S급",
+      "ctrScore": 97,
+      "searchVol": "7,100",
+      "competition": "낮음 (구글 1페이지 롱테일 공략)",
+      "compLevel": "low",
+      "badge": "만기 60일 이내 · 기존 900만 한도 + 300만 추가",
+      "targetAudience": "ISA 3년 만기 도래자·연금 추가 공제 희망자",
+      "searchIntent": "계산·절세전략",
+      "longtailAngle": "만기 해지일로부터 60일 시한과 전환액 10%(최대 300만) 추가 16.5% 환급 vs 손실 종목 처리",
+      "intentType": "계산·절세전략",
+      "isLongtail": true,
+      "hook": "중개형 ISA 의무가입 3년 만기 후 60일 이내 연금저축·IRP로 이체 시 전환금의 10%(최대 300만 원) 추가 세액공제로 49.5만 원 더 돌려받는 조건",
+      "heroPhotoKey": "dividend_stock_calendar_kr",
+      "titles": [
+        "ISA 3년 만기 후 60일 내 연금저축 전환하면 최대 49.5만 원 더 환급받는 계산법",
+        "ISA 만기 해지 vs 연장(풍차돌리기), 연금 900만 원 이미 채운 사람에게 유리한 선택",
+        "ISA 전환 시 주의할 점: 원금 2,000만 원 vs 3,000만 원 중 얼마를 옮겨야 딱 맞을까?",
+        "ISA 계좌 안에 손실 난 ETF·배당주가 섞여 있을 때 만기 정산 손익통산 체크포인트",
+        "만기 해지 60일 넘기면 추가 공제 0원! 증권사 앱에서 비대면 전환 신청하는 순서"
+      ],
+      "commaTags": "ISA만기연금전환, ISA300만원추가세액공제, ISA3년만기60일, ISA연금저축이체, 49만5천원환급, 중개형ISA풍차돌리기",
+      "metaDesc": "중개형 ISA 3년 만기 해지 후 60일 이내 연금계좌 전환 시 추가 세액공제(전환액 10%, 최대 300만 원) 계산과 만기 연장 vs 전환 유불리를 정리했습니다.",
+      "adTriggers": [
+        "ISA 만기 전환",
+        "연금저축 300만 추가공제",
+        "중개형 ISA 비과세",
+        "연금계좌 이체"
+      ],
+      "activeMonths": "all",
+      "peakMonths": [
+        11,
+        12,
+        1,
+        3
+      ],
+      "expiryMonthDay": [
+        12,
+        31
+      ],
+      "evergreen": true,
+      "suggestSeeds": [
+        "ISA 연금저축 전환 300만원",
+        "ISA 3년 만기"
+      ],
+      "source": "curated_catalog",
+      "seoScore": 75,
+      "scoreBreakdown": {
+        "trendScore": 8,
+        "seasonScore": 25,
+        "intentScore": 18,
+        "cpcScore": 14,
+        "seoOpportunityScore": 10
+      },
+      "seasonLabel": "⏰ 12/31 마감 D-24",
+      "trendEvidence": [
+        "구글 자동완성(isa 연금저축 전환 방법)"
+      ],
+      "rank": 13
+    },
+    {
       "keyword": "임금피크제직전DC형전환시점퇴직금손해계산기준",
       "readableKeyword": "임금피크제 직전 DC형 전환 시점과 퇴직금 손해 계산 기준",
       "slug": "wage-peak-dc-conversion-timing-calc",
@@ -878,58 +929,6 @@
       },
       "seasonLabel": "🔥 12월 핵심 시즌",
       "trendEvidence": [],
-      "rank": 13
-    },
-    {
-      "keyword": "국민연금임의계속가입자격",
-      "readableKeyword": "국민연금 임의계속가입자격",
-      "slug": "national-pension-nhis-voluntary-longtail",
-      "category": "🏦 대출·금융",
-      "cpcUsd": "$2.05",
-      "cpcTier": "초고단가 S급",
-      "ctrScore": 95,
-      "searchVol": "4,200",
-      "competition": "낮음 (구글 1페이지 롱테일 실시간 발굴)",
-      "compLevel": "low",
-      "badge": "롱테일 자동완성 발굴",
-      "targetAudience": "은퇴자·부모님 부양 직장인",
-      "searchIntent": "상황별 대처",
-      "longtailAngle": "구체적 금액·예외 조건으로 1페이지를 노리는 롱테일 주제(상황별 대처)",
-      "intentType": "상황별 대처",
-      "isLongtail": true,
-      "hook": "'국민연금 임의계속가입자격' 실제 조건별 계산 예시와 손해 보는 예외 기준, 문제 해결 순서를 정리한 롱테일 초안",
-      "heroPhotoKey": "",
-      "titles": [
-        "국민연금 임의계속가입자격, 내 소득·상황에서 실제로 얼마 차이 날까? 계산 기준",
-        "국민연금 임의계속가입자격 몰라서 손해 보거나 불리해지는 예외 조건 3가지",
-        "국민연금 임의계속가입자격 비대면 조회·신청 순서와 꼭 확인할 현실 포인트",
-        "국민연금 임의계속가입자격 조건별 유불리 비교, 전환·신청 전 체크 기준",
-        "국민연금 임의계속가입자격 자주 묻는 예외 질문 3가지, 헷갈리는 부분만 정리"
-      ],
-      "commaTags": "국민연금임의계속가입자격, 국민연금 임의계속가입자격, 국민연금임의계속가입자격계산, 국민연금임의계속가입자격예외",
-      "metaDesc": "구체적인 검색 의도에 맞춘 국민연금 임의계속가입자격 계산 예시, 불리한 예외 조건 및 실전 대처 순서를 정리했습니다.",
-      "adTriggers": [
-        "국민연금 임의계속가입자격 계산",
-        "국민연금 임의계속가입자격 예외",
-        "손익 비교"
-      ],
-      "activeMonths": "all",
-      "peakMonths": [],
-      "evergreen": true,
-      "source": "live_google_daum_suggest",
-      "seoScore": 75,
-      "scoreBreakdown": {
-        "trendScore": 19,
-        "seasonScore": 15,
-        "intentScore": 18,
-        "cpcScore": 13,
-        "seoOpportunityScore": 10
-      },
-      "seasonLabel": "📌 상시 롱테일",
-      "trendEvidence": [
-        "구글 자동완성(임의계속가입제도)",
-        "다음 자동완성(국민연금 임의계속가입제도)"
-      ],
       "rank": 14
     },
     {
@@ -1239,6 +1238,67 @@
       "rank": 19
     },
     {
+      "keyword": "국민연금조기수령30%감액vs정상수령손익분기나이계산",
+      "readableKeyword": "국민연금 조기수령(30% 감액) vs 정상수령 손익분기 나이 계산",
+      "slug": "nps-early-pension-30pct-cut-breakeven-age",
+      "category": "🏦 대출·금융",
+      "cpcUsd": "$2.00",
+      "cpcTier": "초고단가 S급",
+      "ctrScore": 96,
+      "searchVol": "6,900",
+      "competition": "낮음 (구글 1페이지 롱테일 공략)",
+      "compLevel": "low",
+      "badge": "5년 당기면 30% 평생 감액 · 건보 피부양자 변수",
+      "targetAudience": "만 58~63세 조기노령연금 고민 은퇴자",
+      "searchIntent": "비교·손익분기",
+      "longtailAngle": "월 100만 원 기준 5년 조기(70만 원) vs 정상(100만 원) 누적액 역전 나이(약 76~77세)와 건보료 변수",
+      "intentType": "비교·손익분기",
+      "isLongtail": true,
+      "hook": "국민연금을 1년 일찍 받을 때마다 6%(최대 5년 30%) 영구 감액될 때 정상수령과 누적 총액이 같아지는 손익분기 나이 및 건강보험 피부양자 기준 계산",
+      "heroPhotoKey": "nps_retro_pay_pension_kr",
+      "titles": [
+        "국민연금 5년 조기수령(30% 감액) vs 정상수령, 몇 살 넘게 살아야 본전 역전될까?",
+        "건보료 피부양자 유지 때문에 일부러 국민연금 조기수령하는 사람이 유리한 실제 기준",
+        "조기수령 신청 후 다시 일자리 구해 월 소득 생기면 연금 지급이 정지되는 금액선",
+        "내 곁에 국민연금 앱에서 조기·정상·연기(연 7.2% 증액) 수령액 1분 비교하기",
+        "국민연금 조기수령 후 취소(반납·가입 연장)가 가능한 예외 조건과 1회 제한 기준"
+      ],
+      "commaTags": "국민연금조기수령손익분기, 조기노령연금30감액, 국민연금정상수령나이, 국민연금피부양자탈락, 재직자연금정지, 국민연금연기수령",
+      "metaDesc": "국민연금 최대 5년 조기수령 시(30% 감액) 누적 수령액이 정상수령에 추월당하는 손익분기 나이 계산표와 건보료 피부양자·취업 정지 기준을 정리했습니다.",
+      "adTriggers": [
+        "국민연금 조기수령 계산",
+        "은퇴 노후연금 비교",
+        "국민연금 피부양자",
+        "연기수령 장단점"
+      ],
+      "activeMonths": "all",
+      "peakMonths": [
+        3,
+        6,
+        9
+      ],
+      "expiryMonthDay": null,
+      "evergreen": true,
+      "suggestSeeds": [
+        "국민연금 조기수령 손익",
+        "국민연금 30% 감액"
+      ],
+      "source": "curated_catalog",
+      "seoScore": 72,
+      "scoreBreakdown": {
+        "trendScore": 14,
+        "seasonScore": 15,
+        "intentScore": 20,
+        "cpcScore": 13,
+        "seoOpportunityScore": 10
+      },
+      "seasonLabel": "📌 상시 롱테일",
+      "trendEvidence": [
+        "최신뉴스 1건"
+      ],
+      "rank": 20
+    },
+    {
       "keyword": "임의계속가입신청방법",
       "readableKeyword": "임의계속가입 신청방법",
       "slug": "nhis-voluntary-longtail",
@@ -1288,7 +1348,7 @@
         "구글 자동완성(임의계속가입제도)",
         "다음 자동완성(건강보험 임의계속가입신청방법)"
       ],
-      "rank": 20
+      "rank": 21
     },
     {
       "keyword": "의료비세액공제실손보험수령액차감누락가산세기준",
@@ -1354,65 +1414,6 @@
       "trendEvidence": [
         "구글 자동완성(의료비 세액공제 실손보험)"
       ],
-      "rank": 21
-    },
-    {
-      "keyword": "국민연금조기수령30%감액vs정상수령손익분기나이계산",
-      "readableKeyword": "국민연금 조기수령(30% 감액) vs 정상수령 손익분기 나이 계산",
-      "slug": "nps-early-pension-30pct-cut-breakeven-age",
-      "category": "🏦 대출·금융",
-      "cpcUsd": "$2.00",
-      "cpcTier": "초고단가 S급",
-      "ctrScore": 96,
-      "searchVol": "6,900",
-      "competition": "낮음 (구글 1페이지 롱테일 공략)",
-      "compLevel": "low",
-      "badge": "5년 당기면 30% 평생 감액 · 건보 피부양자 변수",
-      "targetAudience": "만 58~63세 조기노령연금 고민 은퇴자",
-      "searchIntent": "비교·손익분기",
-      "longtailAngle": "월 100만 원 기준 5년 조기(70만 원) vs 정상(100만 원) 누적액 역전 나이(약 76~77세)와 건보료 변수",
-      "intentType": "비교·손익분기",
-      "isLongtail": true,
-      "hook": "국민연금을 1년 일찍 받을 때마다 6%(최대 5년 30%) 영구 감액될 때 정상수령과 누적 총액이 같아지는 손익분기 나이 및 건강보험 피부양자 기준 계산",
-      "heroPhotoKey": "nps_retro_pay_pension_kr",
-      "titles": [
-        "국민연금 5년 조기수령(30% 감액) vs 정상수령, 몇 살 넘게 살아야 본전 역전될까?",
-        "건보료 피부양자 유지 때문에 일부러 국민연금 조기수령하는 사람이 유리한 실제 기준",
-        "조기수령 신청 후 다시 일자리 구해 월 소득 생기면 연금 지급이 정지되는 금액선",
-        "내 곁에 국민연금 앱에서 조기·정상·연기(연 7.2% 증액) 수령액 1분 비교하기",
-        "국민연금 조기수령 후 취소(반납·가입 연장)가 가능한 예외 조건과 1회 제한 기준"
-      ],
-      "commaTags": "국민연금조기수령손익분기, 조기노령연금30감액, 국민연금정상수령나이, 국민연금피부양자탈락, 재직자연금정지, 국민연금연기수령",
-      "metaDesc": "국민연금 최대 5년 조기수령 시(30% 감액) 누적 수령액이 정상수령에 추월당하는 손익분기 나이 계산표와 건보료 피부양자·취업 정지 기준을 정리했습니다.",
-      "adTriggers": [
-        "국민연금 조기수령 계산",
-        "은퇴 노후연금 비교",
-        "국민연금 피부양자",
-        "연기수령 장단점"
-      ],
-      "activeMonths": "all",
-      "peakMonths": [
-        3,
-        6,
-        9
-      ],
-      "expiryMonthDay": null,
-      "evergreen": true,
-      "suggestSeeds": [
-        "국민연금 조기수령 손익",
-        "국민연금 30% 감액"
-      ],
-      "source": "curated_catalog",
-      "seoScore": 68,
-      "scoreBreakdown": {
-        "trendScore": 10,
-        "seasonScore": 15,
-        "intentScore": 20,
-        "cpcScore": 13,
-        "seoOpportunityScore": 10
-      },
-      "seasonLabel": "📌 상시 롱테일",
-      "trendEvidence": [],
       "rank": 22
     },
     {
@@ -1652,64 +1653,6 @@
       "rank": 26
     },
     {
-      "keyword": "알뜰폰번호이동프로모션종료후요금폭탄피하는유지기간계산",
-      "readableKeyword": "알뜰폰 번호이동 프로모션 종료 후 요금 폭탄 피하는 유지기간 계산",
-      "slug": "mvno-promo-end-bill-shock-retention-calc",
-      "category": "📱 통신·생활비",
-      "cpcUsd": "$1.65",
-      "cpcTier": "고단가 A급",
-      "ctrScore": 95,
-      "searchVol": "6,200",
-      "competition": "낮음 (구글 1페이지 롱테일 공략)",
-      "compLevel": "low",
-      "badge": "7개월 0원→4만원 전환 함정 · 90일 재이동 제한",
-      "targetAudience": "알뜰폰 갈아타기·프로모션 만료 앞둔 가입자",
-      "searchIntent": "비교·손익분기",
-      "longtailAngle": "7개월 특가 vs 평생할인 총 24개월 납부액 비교 및 중립기관 번이 제한(90일) 계산",
-      "intentType": "비교·손익분기",
-      "isLongtail": true,
-      "hook": "알뜰폰 월 0~5천 원 프로모션 기간(6~7개월) 종료 후 정상가 3~4만 원대로 자동 전환되는 요금 폭탄을 막는 총 납부액 계산표와 번호이동 90일 제한 예외 해제 신청법",
-      "heroPhotoKey": "ts_mvno_usim_smartphone",
-      "titles": [
-        "알뜰폰 '7개월 월 1천 원' vs '평생 월 1.5만 원', 2년 총요금 계산하면 어느 쪽이 더 쌀까?",
-        "프로모션 끝난 날 번호이동 하려다 '90일 개통 제한' 걸렸을 때 중립기관 예외 해제 3분법",
-        "기존 3사 약정 남았는데 위약금 내고 알뜰폰 넘어가도 이득인 손익분기 계산 기준",
-        "가족 결합 할인·인터넷 묶음 빠져 오히려 손해 보는 4인 가족 알뜰폰 이동 주의 유형",
-        "유심비·개통비 아끼며 편의점 NFC 유심·eSIM으로 셀프개통 5분 만에 끝내는 순서"
-      ],
-      "commaTags": "알뜰폰프로모션종료, 알뜰폰90일번호이동제한, 중립기관신청방법, 평생할인vs프로모션계산, 알뜰폰위약금손익, 가족결합알뜰폰손해",
-      "metaDesc": "알뜰폰 프로모션 기간 종료 후 정상가 전환 손해 방지 계산과 번호이동 90일 제한(중립기관) 해제 방법, 기존 가족결합 할인과의 실제 손익 비교를 정리했습니다.",
-      "adTriggers": [
-        "알뜰폰 프로모션 요금제",
-        "번호이동 중립기관",
-        "자급제 eSIM 비교",
-        "통신비 고정지출 절약"
-      ],
-      "activeMonths": "all",
-      "peakMonths": [
-        3,
-        9
-      ],
-      "expiryMonthDay": null,
-      "evergreen": true,
-      "suggestSeeds": [
-        "알뜰폰 프로모션 종료",
-        "알뜰폰 번호이동 90일"
-      ],
-      "source": "curated_catalog",
-      "seoScore": 63,
-      "scoreBreakdown": {
-        "trendScore": 8,
-        "seasonScore": 15,
-        "intentScore": 20,
-        "cpcScore": 10,
-        "seoOpportunityScore": 10
-      },
-      "seasonLabel": "📌 상시 롱테일",
-      "trendEvidence": [],
-      "rank": 27
-    },
-    {
       "keyword": "계약갱신청구권전월세5%인상전환율계산과집주인실거주거절대응",
       "readableKeyword": "계약갱신청구권 5% 인상·전환율 계산 & 집주인 실거주 거절 대응",
       "slug": "lease-renewal-5pct-conversion-landlord-livein",
@@ -1770,11 +1713,18 @@
       "trendEvidence": [
         "구글 자동완성(연말정산 월세 집주인)"
       ],
-      "rank": 28
+      "rank": 27
     }
   ],
   "droppedAudit": {
-    "alreadyPublishedOrExcluded": [],
+    "alreadyPublishedOrExcluded": [
+      {
+        "keyword": "알뜰폰번호이동프로모션종료후요금폭탄피하는유지기간계산",
+        "readableKeyword": "알뜰폰 번호이동 프로모션 종료 후 요금 폭탄 피하는 유지기간 계산",
+        "matchType": "title_match",
+        "matchedRef": "알뜰폰 '7개월 월 1천 원' vs '평생 월 1.5만 원', 2년 총요금 계산하면 어느 쪽이 더 쌀까?"
+      }
+    ],
     "broadHeadKeywords": [
       {
         "keyword": "자동차세 연납 환급",
@@ -1812,6 +1762,11 @@
         "source": "suggest"
       },
       {
+        "keyword": "자동차세 연납 환급 신청",
+        "reason": "대형 포괄 키워드 (구글 1페이지 공략 불리 · 구체적 조건/상황 롱테일 필요)",
+        "source": "suggest"
+      },
+      {
         "keyword": "자동차세 연납 환급 방법",
         "reason": "대형 포괄 키워드 (구글 1페이지 공략 불리 · 구체적 조건/상황 롱테일 필요)",
         "source": "suggest"
@@ -1835,6 +1790,11 @@
       }
     ],
     "ambiguousOrUnsafe": [
+      {
+        "keyword": "연말정산 부모님 소득 확인",
+        "reason": "검색 의도(조건·비교·계산·환급·신청) 불명확",
+        "source": "suggest"
+      },
       {
         "keyword": "중도퇴사자 연말정산",
         "reason": "검색 의도(조건·비교·계산·환급·신청) 불명확",
@@ -1906,12 +1866,12 @@
         "source": "suggest"
       },
       {
-        "keyword": "연말정산 부모님 소득 확인",
+        "keyword": "25년 중도퇴사자 연말정산",
         "reason": "검색 의도(조건·비교·계산·환급·신청) 불명확",
         "source": "suggest"
       },
       {
-        "keyword": "25년 중도퇴사자 연말정산",
+        "keyword": "소득있는 부모님 연말정산",
         "reason": "검색 의도(조건·비교·계산·환급·신청) 불명확",
         "source": "suggest"
       },
@@ -1929,53 +1889,48 @@
         "keyword": "중도퇴사자 연말정산 의무",
         "reason": "검색 의도(조건·비교·계산·환급·신청) 불명확",
         "source": "suggest"
-      },
-      {
-        "keyword": "중도퇴사자 연말정산 5월",
-        "reason": "검색 의도(조건·비교·계산·환급·신청) 불명확",
-        "source": "suggest"
       }
     ],
     "duplicateCandidates": [],
     "irrelevantTrends": [
       {
-        "term": "백지영",
+        "term": "광장시장",
         "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
       },
       {
-        "term": "손흥민",
+        "term": "스포츠동아",
         "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
       },
       {
-        "term": "주가",
+        "term": "이삭토스트",
         "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
       },
       {
-        "term": "thời tiết",
+        "term": "남도형",
         "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
       },
       {
-        "term": "天气",
+        "term": "창원 lg 대 서울 sk",
         "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
       },
       {
-        "term": "thứ hạng của athletic bilbao gặp real madrid",
+        "term": "asml",
         "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
       },
       {
-        "term": "날씨",
+        "term": "아무르표범",
         "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
       },
       {
-        "term": "weather",
+        "term": "토르",
         "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
       },
       {
-        "term": "klasemen athletic bilbao vs real madrid",
+        "term": "고등학생",
         "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
       },
       {
-        "term": "thứ hạng của tottenham gặp arsenal",
+        "term": "유조선",
         "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
       }
     ]

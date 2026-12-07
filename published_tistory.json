@@ -2,8 +2,35 @@
   "schemaVersion": 2,
   "blogUrl": "https://giraffe-choi.tistory.com",
   "rssUrl": "https://giraffe-choi.tistory.com/rss",
-  "updatedAt": "2026-12-06T22:30:06+09:00",
+  "updatedAt": "2026-12-07T20:44:38+09:00",
   "rssPosts": [
+    {
+      "url": "https://giraffe-choi.tistory.com/46",
+      "title": "알뜰폰 '7개월 월 1천 원' vs '평생 월 1.5만 원', 2년 총요금 계산하면 어느 쪽이 더 쌀까?",
+      "date": "Mon, 7 Dec 2026 18:18:42 +0900",
+      "category": "통신·생활비",
+      "charLen": 4277,
+      "normKey": "알뜰폰7개월월1천원vs평생월15만원2년총요금계산하면어느쪽이더쌀까",
+      "coreTokens": [
+        "1천",
+        "2년",
+        "5만",
+        "7개월",
+        "계산하면",
+        "쌀까",
+        "알뜰폰",
+        "어느",
+        "쪽이",
+        "총요금",
+        "평생"
+      ],
+      "clusters": [],
+      "source": "tistory_rss",
+      "firstSeenAt": "2026-12-07T20:44:38+09:00",
+      "usedPhotos": [
+        "ts_mvno_usim_smartphone"
+      ]
+    },
     {
       "url": "https://giraffe-choi.tistory.com/45",
       "title": "연금저축펀드·IRP 세액공제 900만 원 채우면 실제로 얼마 돌려받을까?",
@@ -172,6 +199,15 @@
   ],
   "manualExcluded": [],
   "usedPhotos": [
+    {
+      "photoKey": "ts_mvno_usim_smartphone",
+      "photoUrl": "photos/ts_mvno_usim_smartphone.jpg",
+      "postKeyword": "알뜰폰7개월월1천원vs평생월15만원2년총요금계산하면어느쪽이더쌀까",
+      "postTitle": "알뜰폰 '7개월 월 1천 원' vs '평생 월 1.5만 원', 2년 총요금 계산하면 어느 쪽이 더 쌀까?",
+      "postUrl": "https://giraffe-choi.tistory.com/46",
+      "source": "tistory_rss",
+      "recordedAt": "2026-12-07T20:44:38+09:00"
+    },
     {
       "photoKey": "ts_retirement_pension_irp",
       "photoUrl": "photos/ts_retirement_pension_irp.jpg",
