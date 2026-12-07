@@ -596,43 +596,63 @@ function bootVm(initialStorage = {}) {
     }
     if (nonNull === 3) assignedPosts++;
   }
-  assert(assignedPosts >= 5, 'Expected at least 5 full posts assigned, got ' + assignedPosts);
-  assert(alloc.stats.shortageCount > 0 && missingSlots > 0, 'Expected pool shortage guard to leave excess slots null');
+  assert(assignedPosts === alloc.stats.queuePostCount && assignedPosts >= 25, 'Expected ALL active posts fully assigned 3 unique HD photos, got ' + assignedPosts + '/' + alloc.stats.queuePostCount);
+  assert.strictEqual(missingSlots, 0, 'Expected 0 missing photo slots across full queue, got ' + missingSlots);
+  assert.strictEqual(alloc.stats.shortageCount, 0, 'Expected 0 shortage count across full queue, got ' + alloc.stats.shortageCount);
+  assert(alloc.stats.spareUnusedCount >= 5, 'Expected at least 5 spare unused HD photos even in 3-photo mode, got ' + alloc.stats.spareUnusedCount);
 
-  // Render dock & verify shortage banner shows exact guidance
+  // Render dock & verify healthy green zero-duplicate banner + 3 real photos on both head and tail posts
   await ctx.renderPhotoDock();
   const bannerHtml = domNodes.get('ts-photo-pool-banner').innerHTML;
-  assert(bannerHtml.includes('이미지 풀 보충 필요'), 'Shortage banner missing warning: ' + bannerHtml);
-  assert(bannerHtml.includes('잔여 미사용'), 'Shortage banner missing remaining count');
+  assert(bannerHtml.includes('이미지 중복 0건 정상 배정'), 'Expected green healthy pool banner, got: ' + bannerHtml);
+  const headDockHtml = domNodes.get('tistory-photo-dock').innerHTML;
+  assert((headDockHtml.match(/<img /g) || []).length === 3, 'Expected 3 rendered HD photo cards on head post');
 
-  // Verify unassigned post renders shortage warning card instead of duplicate photo
+  // Verify tail post (#28) ALSO has all 3 real HD photos (no shortage!) AND preview shows inline HD images while copy modes strip them
   vm.runInContext(`{
     const q = getActiveQueueItemsForPhotoAllocation();
     currentItem = q[q.length - 1];
   }`, ctx);
   await ctx.renderPhotoDock();
   const tailDockHtml = domNodes.get('tistory-photo-dock').innerHTML;
-  assert(tailDockHtml.includes('이미지 풀 보충 필요') && tailDockHtml.includes('미배정 (중복 차단)'), 'Tail post should show shortage placeholder');
+  assert((tailDockHtml.match(/<img /g) || []).length === 3 && !tailDockHtml.includes('미배정 (중복 차단)'), 'Tail post #28 must render 3 real HD photos, not shortage placeholder');
+  const tailPreviewHtml = vm.runInContext(`buildTistoryArticleHtml(currentItem, 1, 'preview')`, ctx);
+  const tailWysiwygHtml = vm.runInContext(`buildTistoryArticleHtml(currentItem, 1, 'wysiwyg')`, ctx);
+  const tailCopyHtml = vm.runInContext(`buildTistoryArticleHtml(currentItem, 1, 'html')`, ctx);
+  assert((tailPreviewHtml.match(/<img /g) || []).length === 3, 'Preview mode must show 3 inline HD photo previews');
+  assert(!tailWysiwygHtml.includes('ts-photo-preview-guide') && !(tailWysiwygHtml.match(/<img /g) || []).length, 'WYSIWYG copy mode must exclude inline preview guide images');
+  assert(!tailCopyHtml.includes('ts-photo-preview-guide') && !(tailCopyHtml.match(/<img /g) || []).length, 'HTML copy mode must exclude inline preview guide images');
 
-  // B. Verify swapTistoryPhoto when spareUnusedCount === 0 blocks duplicate & warns
+  // B. Verify shortage guard STILL blocks duplicates & warns if pool is ever depleted (isolated shrunk-pool test)
+  vm.runInContext(`{
+    window.__savedPool = TISTORY_FRESH_PHOTO_POOL.slice();
+    const freshOnly = TISTORY_FRESH_PHOTO_POOL.filter(p => !isPhotoPermanentlyBlocked(p.key)).slice(0, 6);
+    TISTORY_FRESH_PHOTO_POOL.length = 0;
+    freshOnly.forEach(p => TISTORY_FRESH_PHOTO_POOL.push(p));
+    const q = getActiveQueueItemsForPhotoAllocation();
+    currentItem = q[q.length - 1];
+  }`, ctx);
+  const depletedAlloc = ctx.allocateUniquePhotosForQueue(3);
+  assert(depletedAlloc.stats.shortageCount > 0 && depletedAlloc.stats.unassignedSlotCount > 0, 'Depleted pool guard must leave excess slots null');
+  await ctx.renderPhotoDock();
+  assert(domNodes.get('ts-photo-pool-banner').innerHTML.includes('이미지 풀 보충 필요'), 'Depleted pool banner should warn');
+  assert(domNodes.get('tistory-photo-dock').innerHTML.includes('미배정 (중복 차단)'), 'Depleted tail post should show shortage placeholder');
   vm.runInContext(`{
     const q = getActiveQueueItemsForPhotoAllocation();
     currentItem = q[0];
   }`, ctx);
-  await ctx.renderPhotoDock();
-  const firstPostBeforeSwap = vm.runInContext(`(() => {
-    const kwN = normalizeKey(currentItem.keyword);
-    return allocateUniquePhotosForQueue(3).assignments.get(kwN).map(p => p && p.key);
-  })()`, ctx);
+  const firstBeforeBlocked = vm.runInContext(`allocateUniquePhotosForQueue(3).assignments.get(normalizeKey(currentItem.keyword)).map(p => p && p.key)`, ctx);
   ctx.swapTistoryPhoto(0);
   assert(ctx.__lastToast.includes('이미지 풀 보충 필요'), 'Swap with 0 spare should warn shortage, got: ' + ctx.__lastToast);
-  const firstPostAfterBlockedSwap = vm.runInContext(`(() => {
-    const kwN = normalizeKey(currentItem.keyword);
-    return allocateUniquePhotosForQueue(3).assignments.get(kwN).map(p => p && p.key);
-  })()`, ctx);
-  assert.deepStrictEqual(firstPostAfterBlockedSwap, firstPostBeforeSwap, 'Swap with 0 spare must not mutate or duplicate');
+  const firstAfterBlocked = vm.runInContext(`allocateUniquePhotosForQueue(3).assignments.get(normalizeKey(currentItem.keyword)).map(p => p && p.key)`, ctx);
+  assert.deepStrictEqual(firstAfterBlocked, firstBeforeBlocked, 'Swap with 0 spare must not mutate or duplicate');
+  vm.runInContext(`{
+    TISTORY_FRESH_PHOTO_POOL.length = 0;
+    window.__savedPool.forEach(p => TISTORY_FRESH_PHOTO_POOL.push(p));
+    currentItem = getActiveQueueItemsForPhotoAllocation()[0];
+  }`, ctx);
 
-  // C. Verify swapTistoryPhoto when spare unused photos exist picks strictly unused photo
+  // C. Verify swapTistoryPhoto on full real HD pool picks strictly unused spare photo without collision
   vm.runInContext(`{
     photoCountMode = 1;
     const q5 = getActiveQueueItemsForPhotoAllocation().slice(0, 5);
