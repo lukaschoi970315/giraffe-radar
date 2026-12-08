@@ -2,7 +2,7 @@
   "schemaVersion": 2,
   "longtailMode": true,
   "recommendedPace": "1일 1포스팅 (주 4~5개 고품질 발행)",
-  "generatedAt": "2026-12-08T08:45:23+09:00",
+  "generatedAt": "2026-12-08T20:48:40+09:00",
   "nowKstDate": "2026-12-08",
   "seasonWindow": "2026년 12월~1월 구글 1페이지 롱테일 윈도우",
   "rssUrl": "https://giraffe-choi.tistory.com/rss",
@@ -42,7 +42,7 @@
   "sourcesSummary": {
     "googleTrendsKrFinanceCount": 0,
     "googleNewsRecentCount": 18,
-    "googleSuggestCount": 73,
+    "googleSuggestCount": 63,
     "daumSuggestCount": 28,
     "liveDiscoveredKept": 2,
     "feedErrors": []
@@ -436,6 +436,72 @@
       "rank": 6
     },
     {
+      "keyword": "중개형ISA3년만기연금저축전환300만원추가세액공제조건",
+      "readableKeyword": "중개형 ISA 3년 만기 연금저축 전환(300만 원 추가 세액공제)",
+      "slug": "isa-3year-maturity-pension-transfer-300m",
+      "category": "📑 세무·절세",
+      "cpcUsd": "$2.10",
+      "cpcTier": "초고단가 S급",
+      "ctrScore": 97,
+      "searchVol": "7,100",
+      "competition": "낮음 (구글 1페이지 롱테일 공략)",
+      "compLevel": "low",
+      "badge": "만기 60일 이내 · 기존 900만 한도 + 300만 추가",
+      "targetAudience": "ISA 3년 만기 도래자·연금 추가 공제 희망자",
+      "searchIntent": "계산·절세전략",
+      "longtailAngle": "만기 해지일로부터 60일 시한과 전환액 10%(최대 300만) 추가 16.5% 환급 vs 손실 종목 처리",
+      "intentType": "계산·절세전략",
+      "isLongtail": true,
+      "hook": "중개형 ISA 의무가입 3년 만기 후 60일 이내 연금저축·IRP로 이체 시 전환금의 10%(최대 300만 원) 추가 세액공제로 49.5만 원 더 돌려받는 조건",
+      "heroPhotoKey": "dividend_stock_calendar_kr",
+      "titles": [
+        "ISA 3년 만기 후 60일 내 연금저축 전환하면 최대 49.5만 원 더 환급받는 계산법",
+        "ISA 만기 해지 vs 연장(풍차돌리기), 연금 900만 원 이미 채운 사람에게 유리한 선택",
+        "ISA 전환 시 주의할 점: 원금 2,000만 원 vs 3,000만 원 중 얼마를 옮겨야 딱 맞을까?",
+        "ISA 계좌 안에 손실 난 ETF·배당주가 섞여 있을 때 만기 정산 손익통산 체크포인트",
+        "만기 해지 60일 넘기면 추가 공제 0원! 증권사 앱에서 비대면 전환 신청하는 순서"
+      ],
+      "commaTags": "ISA만기연금전환, ISA300만원추가세액공제, ISA3년만기60일, ISA연금저축이체, 49만5천원환급, 중개형ISA풍차돌리기",
+      "metaDesc": "중개형 ISA 3년 만기 해지 후 60일 이내 연금계좌 전환 시 추가 세액공제(전환액 10%, 최대 300만 원) 계산과 만기 연장 vs 전환 유불리를 정리했습니다.",
+      "adTriggers": [
+        "ISA 만기 전환",
+        "연금저축 300만 추가공제",
+        "중개형 ISA 비과세",
+        "연금계좌 이체"
+      ],
+      "activeMonths": "all",
+      "peakMonths": [
+        11,
+        12,
+        1,
+        3
+      ],
+      "expiryMonthDay": [
+        12,
+        31
+      ],
+      "evergreen": true,
+      "suggestSeeds": [
+        "ISA 연금저축 전환 300만원",
+        "ISA 3년 만기"
+      ],
+      "source": "curated_catalog",
+      "seoScore": 79,
+      "scoreBreakdown": {
+        "trendScore": 12,
+        "seasonScore": 25,
+        "intentScore": 18,
+        "cpcScore": 14,
+        "seoOpportunityScore": 10
+      },
+      "seasonLabel": "⏰ 12/31 마감 D-23",
+      "trendEvidence": [
+        "구글 자동완성(isa 연금저축 전환)",
+        "최신뉴스 1건"
+      ],
+      "rank": 7
+    },
+    {
       "keyword": "4세대실손전환후후회하는경우와6개월내철회조건",
       "readableKeyword": "4·5세대 실손 전환 후 후회하는 경우와 6개월 내 철회(원복) 조건",
       "slug": "silson-switch-regret-and-6month-cancel-rule",
@@ -494,7 +560,7 @@
       },
       "seasonLabel": "🔥 12월 핵심 시즌",
       "trendEvidence": [],
-      "rank": 7
+      "rank": 8
     },
     {
       "keyword": "전세보증보험HUG공시가126%초과거절시보증금반환대처",
@@ -555,7 +621,7 @@
       },
       "seasonLabel": "🔥 12월 핵심 시즌",
       "trendEvidence": [],
-      "rank": 8
+      "rank": 9
     },
     {
       "keyword": "연말정산월세세액공제집주인동의없이현금영수증신청",
@@ -616,9 +682,9 @@
       "seasonLabel": "🔥 12월 핵심 시즌",
       "trendEvidence": [
         "구글 자동완성(연말정산 월세 집주인)",
-        "최신뉴스 2건"
+        "최신뉴스 3건"
       ],
-      "rank": 9
+      "rank": 10
     },
     {
       "keyword": "고향사랑기부제10만원초과기부시연봉별환급손익계산",
@@ -687,7 +753,7 @@
         "구글 자동완성(고향사랑기부제 10만원 초과)",
         "최신뉴스 4건"
       ],
-      "rank": 10
+      "rank": 11
     },
     {
       "keyword": "미국주식양도소득세250만원손익통산연말매도마감일",
@@ -750,71 +816,6 @@
       "seasonLabel": "⏰ 12/31 마감 D-23",
       "trendEvidence": [
         "구글 자동완성(미국주식 양도세 250만원)"
-      ],
-      "rank": 11
-    },
-    {
-      "keyword": "중개형ISA3년만기연금저축전환300만원추가세액공제조건",
-      "readableKeyword": "중개형 ISA 3년 만기 연금저축 전환(300만 원 추가 세액공제)",
-      "slug": "isa-3year-maturity-pension-transfer-300m",
-      "category": "📑 세무·절세",
-      "cpcUsd": "$2.10",
-      "cpcTier": "초고단가 S급",
-      "ctrScore": 97,
-      "searchVol": "7,100",
-      "competition": "낮음 (구글 1페이지 롱테일 공략)",
-      "compLevel": "low",
-      "badge": "만기 60일 이내 · 기존 900만 한도 + 300만 추가",
-      "targetAudience": "ISA 3년 만기 도래자·연금 추가 공제 희망자",
-      "searchIntent": "계산·절세전략",
-      "longtailAngle": "만기 해지일로부터 60일 시한과 전환액 10%(최대 300만) 추가 16.5% 환급 vs 손실 종목 처리",
-      "intentType": "계산·절세전략",
-      "isLongtail": true,
-      "hook": "중개형 ISA 의무가입 3년 만기 후 60일 이내 연금저축·IRP로 이체 시 전환금의 10%(최대 300만 원) 추가 세액공제로 49.5만 원 더 돌려받는 조건",
-      "heroPhotoKey": "dividend_stock_calendar_kr",
-      "titles": [
-        "ISA 3년 만기 후 60일 내 연금저축 전환하면 최대 49.5만 원 더 환급받는 계산법",
-        "ISA 만기 해지 vs 연장(풍차돌리기), 연금 900만 원 이미 채운 사람에게 유리한 선택",
-        "ISA 전환 시 주의할 점: 원금 2,000만 원 vs 3,000만 원 중 얼마를 옮겨야 딱 맞을까?",
-        "ISA 계좌 안에 손실 난 ETF·배당주가 섞여 있을 때 만기 정산 손익통산 체크포인트",
-        "만기 해지 60일 넘기면 추가 공제 0원! 증권사 앱에서 비대면 전환 신청하는 순서"
-      ],
-      "commaTags": "ISA만기연금전환, ISA300만원추가세액공제, ISA3년만기60일, ISA연금저축이체, 49만5천원환급, 중개형ISA풍차돌리기",
-      "metaDesc": "중개형 ISA 3년 만기 해지 후 60일 이내 연금계좌 전환 시 추가 세액공제(전환액 10%, 최대 300만 원) 계산과 만기 연장 vs 전환 유불리를 정리했습니다.",
-      "adTriggers": [
-        "ISA 만기 전환",
-        "연금저축 300만 추가공제",
-        "중개형 ISA 비과세",
-        "연금계좌 이체"
-      ],
-      "activeMonths": "all",
-      "peakMonths": [
-        11,
-        12,
-        1,
-        3
-      ],
-      "expiryMonthDay": [
-        12,
-        31
-      ],
-      "evergreen": true,
-      "suggestSeeds": [
-        "ISA 연금저축 전환 300만원",
-        "ISA 3년 만기"
-      ],
-      "source": "curated_catalog",
-      "seoScore": 75,
-      "scoreBreakdown": {
-        "trendScore": 8,
-        "seasonScore": 25,
-        "intentScore": 18,
-        "cpcScore": 14,
-        "seoOpportunityScore": 10
-      },
-      "seasonLabel": "⏰ 12/31 마감 D-23",
-      "trendEvidence": [
-        "구글 자동완성(isa 연금저축 전환 방법)"
       ],
       "rank": 12
     },
@@ -1734,26 +1735,6 @@
         "source": "suggest"
       },
       {
-        "keyword": "연말정산 인적공제 부모님 소득",
-        "reason": "대형 포괄 키워드 (구글 1페이지 공략 불리 · 구체적 조건/상황 롱테일 필요)",
-        "source": "suggest"
-      },
-      {
-        "keyword": "의료비 세액공제 실손의료보험금",
-        "reason": "대형 포괄 키워드 (구글 1페이지 공략 불리 · 구체적 조건/상황 롱테일 필요)",
-        "source": "suggest"
-      },
-      {
-        "keyword": "연말정산 부모님 소득 기준",
-        "reason": "대형 포괄 키워드 (구글 1페이지 공략 불리 · 구체적 조건/상황 롱테일 필요)",
-        "source": "suggest"
-      },
-      {
-        "keyword": "연말정산 부모님 소득공제",
-        "reason": "대형 포괄 키워드 (구글 1페이지 공략 불리 · 구체적 조건/상황 롱테일 필요)",
-        "source": "suggest"
-      },
-      {
         "keyword": "의료비 세액공제 실손보험",
         "reason": "대형 포괄 키워드 (구글 1페이지 공략 불리 · 구체적 조건/상황 롱테일 필요)",
         "source": "suggest"
@@ -1765,11 +1746,6 @@
       },
       {
         "keyword": "자동차세 연납 환급 방법",
-        "reason": "대형 포괄 키워드 (구글 1페이지 공략 불리 · 구체적 조건/상황 롱테일 필요)",
-        "source": "suggest"
-      },
-      {
-        "keyword": "의료비 세액공제 실손",
         "reason": "대형 포괄 키워드 (구글 1페이지 공략 불리 · 구체적 조건/상황 롱테일 필요)",
         "source": "suggest"
       }
@@ -1788,11 +1764,6 @@
     ],
     "ambiguousOrUnsafe": [
       {
-        "keyword": "연말정산 부모님 소득 확인",
-        "reason": "검색 의도(조건·비교·계산·환급·신청) 불명확",
-        "source": "suggest"
-      },
-      {
         "keyword": "중도퇴사자 연말정산",
         "reason": "검색 의도(조건·비교·계산·환급·신청) 불명확",
         "source": "suggest"
@@ -1808,22 +1779,12 @@
         "source": "suggest"
       },
       {
-        "keyword": "연말정산 소득있는 부모님 의료비",
-        "reason": "검색 의도(조건·비교·계산·환급·신청) 불명확",
-        "source": "suggest"
-      },
-      {
         "keyword": "isa 만기 연금저축 전환 디시",
         "reason": "비정보성·단발잡음 키워드",
         "source": "suggest"
       },
       {
         "keyword": "퇴사후 의료보험 임의계속가입기간",
-        "reason": "검색 의도(조건·비교·계산·환급·신청) 불명확",
-        "source": "suggest"
-      },
-      {
-        "keyword": "연말정산 부양가족 부모님 소득",
         "reason": "검색 의도(조건·비교·계산·환급·신청) 불명확",
         "source": "suggest"
       },
@@ -1863,12 +1824,12 @@
         "source": "suggest"
       },
       {
-        "keyword": "25년 중도퇴사자 연말정산",
+        "keyword": "연말정산 부모님 소득 확인",
         "reason": "검색 의도(조건·비교·계산·환급·신청) 불명확",
         "source": "suggest"
       },
       {
-        "keyword": "소득있는 부모님 연말정산",
+        "keyword": "25년 중도퇴사자 연말정산",
         "reason": "검색 의도(조건·비교·계산·환급·신청) 불명확",
         "source": "suggest"
       },
@@ -1886,48 +1847,63 @@
         "keyword": "중도퇴사자 연말정산 의무",
         "reason": "검색 의도(조건·비교·계산·환급·신청) 불명확",
         "source": "suggest"
+      },
+      {
+        "keyword": "중도퇴사자 연말정산 5월",
+        "reason": "검색 의도(조건·비교·계산·환급·신청) 불명확",
+        "source": "suggest"
+      },
+      {
+        "keyword": "국민연금 임의계속가입제도",
+        "reason": "검색 의도(조건·비교·계산·환급·신청) 불명확",
+        "source": "suggest"
+      },
+      {
+        "keyword": "건강보험 임의계속가입제도",
+        "reason": "검색 의도(조건·비교·계산·환급·신청) 불명확",
+        "source": "suggest"
       }
     ],
     "duplicateCandidates": [],
     "irrelevantTrends": [
       {
-        "term": "서울중앙지방법원",
+        "term": "현대위아",
         "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
       },
       {
-        "term": "아이온큐",
+        "term": "회사",
         "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
       },
       {
-        "term": "일기예보",
+        "term": "김용림",
         "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
       },
       {
-        "term": "박은빈",
+        "term": "대동",
         "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
       },
       {
-        "term": "경제",
+        "term": "안양 정관장 대 울산 현대모비스",
         "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
       },
       {
-        "term": "반려견",
+        "term": "루이바오",
         "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
       },
       {
-        "term": "tsla",
+        "term": "현대카드",
         "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
       },
       {
-        "term": "잠실종합운동장 잠실야구장",
+        "term": "계약 결혼",
         "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
       },
       {
-        "term": "현대 싼타페",
+        "term": "한강버스",
         "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
       },
       {
-        "term": "오늘의 운세",
+        "term": "박성한",
         "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
       }
     ]
