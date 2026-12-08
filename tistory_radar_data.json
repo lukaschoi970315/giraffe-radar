@@ -2,8 +2,8 @@
   "schemaVersion": 2,
   "longtailMode": true,
   "recommendedPace": "1일 1포스팅 (주 4~5개 고품질 발행)",
-  "generatedAt": "2026-12-08T20:48:40+09:00",
-  "nowKstDate": "2026-12-08",
+  "generatedAt": "2026-12-09T08:46:27+09:00",
+  "nowKstDate": "2026-12-09",
   "seasonWindow": "2026년 12월~1월 구글 1페이지 롱테일 윈도우",
   "rssUrl": "https://giraffe-choi.tistory.com/rss",
   "rssFetchStatus": "ok",
@@ -42,9 +42,9 @@
   "sourcesSummary": {
     "googleTrendsKrFinanceCount": 0,
     "googleNewsRecentCount": 18,
-    "googleSuggestCount": 63,
+    "googleSuggestCount": 73,
     "daumSuggestCount": 28,
-    "liveDiscoveredKept": 2,
+    "liveDiscoveredKept": 3,
     "feedErrors": []
   },
   "keywords": [
@@ -494,7 +494,7 @@
         "cpcScore": 14,
         "seoOpportunityScore": 10
       },
-      "seasonLabel": "⏰ 12/31 마감 D-23",
+      "seasonLabel": "⏰ 12/31 마감 D-22",
       "trendEvidence": [
         "구글 자동완성(isa 연금저축 전환)",
         "최신뉴스 1건"
@@ -682,7 +682,7 @@
       "seasonLabel": "🔥 12월 핵심 시즌",
       "trendEvidence": [
         "구글 자동완성(연말정산 월세 집주인)",
-        "최신뉴스 3건"
+        "최신뉴스 2건"
       ],
       "rank": 10
     },
@@ -748,10 +748,10 @@
         "cpcScore": 9,
         "seoOpportunityScore": 10
       },
-      "seasonLabel": "⏰ 12/31 마감 D-23",
+      "seasonLabel": "⏰ 12/31 마감 D-22",
       "trendEvidence": [
         "구글 자동완성(고향사랑기부제 10만원 초과)",
-        "최신뉴스 4건"
+        "최신뉴스 3건"
       ],
       "rank": 11
     },
@@ -813,7 +813,7 @@
         "cpcScore": 14,
         "seoOpportunityScore": 10
       },
-      "seasonLabel": "⏰ 12/31 마감 D-23",
+      "seasonLabel": "⏰ 12/31 마감 D-22",
       "trendEvidence": [
         "구글 자동완성(미국주식 양도세 250만원)"
       ],
@@ -988,7 +988,7 @@
       },
       "seasonLabel": "🔥 12월 핵심 시즌",
       "trendEvidence": [
-        "구글 자동완성(건강보험 피부양자 2000만원)"
+        "구글 자동완성(임의계속가입자 피부양자)"
       ],
       "rank": 15
     },
@@ -1238,8 +1238,8 @@
       "rank": 19
     },
     {
-      "keyword": "임의계속가입신청방법",
-      "readableKeyword": "임의계속가입 신청방법",
+      "keyword": "임의계속가입제도신청방법",
+      "readableKeyword": "임의계속가입제도 신청방법",
       "slug": "nhis-voluntary-longtail",
       "category": "📱 통신·생활비",
       "cpcUsd": "$1.65",
@@ -1254,20 +1254,20 @@
       "longtailAngle": "구체적 금액·예외 조건으로 1페이지를 노리는 롱테일 주제(상황별 대처)",
       "intentType": "상황별 대처",
       "isLongtail": true,
-      "hook": "'임의계속가입 신청방법' 실제 조건별 계산 예시와 손해 보는 예외 기준, 문제 해결 순서를 정리한 롱테일 초안",
+      "hook": "'임의계속가입제도 신청방법' 실제 조건별 계산 예시와 손해 보는 예외 기준, 문제 해결 순서를 정리한 롱테일 초안",
       "heroPhotoKey": "",
       "titles": [
-        "임의계속가입 신청방법, 내 소득·상황에서 실제로 얼마 차이 날까? 계산 기준",
-        "임의계속가입 신청방법 몰라서 손해 보거나 불리해지는 예외 조건 3가지",
-        "임의계속가입 신청방법 비대면 조회·신청 순서와 꼭 확인할 현실 포인트",
-        "임의계속가입 신청방법 조건별 유불리 비교, 전환·신청 전 체크 기준",
-        "임의계속가입 신청방법 자주 묻는 예외 질문 3가지, 헷갈리는 부분만 정리"
+        "임의계속가입제도 신청방법, 내 소득·상황에서 실제로 얼마 차이 날까? 계산 기준",
+        "임의계속가입제도 신청방법 몰라서 손해 보거나 불리해지는 예외 조건 3가지",
+        "임의계속가입제도 신청방법 비대면 조회·신청 순서와 꼭 확인할 현실 포인트",
+        "임의계속가입제도 신청방법 조건별 유불리 비교, 전환·신청 전 체크 기준",
+        "임의계속가입제도 신청방법 자주 묻는 예외 질문 3가지, 헷갈리는 부분만 정리"
       ],
-      "commaTags": "임의계속가입신청방법, 임의계속가입 신청방법, 임의계속가입신청방법계산, 임의계속가입신청방법예외",
-      "metaDesc": "구체적인 검색 의도에 맞춘 임의계속가입 신청방법 계산 예시, 불리한 예외 조건 및 실전 대처 순서를 정리했습니다.",
+      "commaTags": "임의계속가입제도신청방법, 임의계속가입제도 신청방법, 임의계속가입제도신청방법계산, 임의계속가입제도신청방법예외",
+      "metaDesc": "구체적인 검색 의도에 맞춘 임의계속가입제도 신청방법 계산 예시, 불리한 예외 조건 및 실전 대처 순서를 정리했습니다.",
       "adTriggers": [
-        "임의계속가입 신청방법 계산",
-        "임의계속가입 신청방법 예외",
+        "임의계속가입제도 신청방법 계산",
+        "임의계속가입제도 신청방법 예외",
         "손익 비교"
       ],
       "activeMonths": "all",
@@ -1285,9 +1285,61 @@
       "seasonLabel": "📌 상시 롱테일",
       "trendEvidence": [
         "구글 자동완성(임의계속가입제도)",
-        "다음 자동완성(건강보험 임의계속가입신청방법)"
+        "다음 자동완성(국민연금 임의계속가입제도)"
       ],
       "rank": 20
+    },
+    {
+      "keyword": "임의계속가입자신청",
+      "readableKeyword": "임의계속가입자 신청",
+      "slug": "nhis-voluntary-longtail",
+      "category": "📱 통신·생활비",
+      "cpcUsd": "$1.65",
+      "cpcTier": "고단가 A급",
+      "ctrScore": 95,
+      "searchVol": "4,200",
+      "competition": "낮음 (구글 1페이지 롱테일 실시간 발굴)",
+      "compLevel": "low",
+      "badge": "롱테일 자동완성 발굴",
+      "targetAudience": "은퇴자·부모님 부양 직장인",
+      "searchIntent": "상황별 대처",
+      "longtailAngle": "구체적 금액·예외 조건으로 1페이지를 노리는 롱테일 주제(상황별 대처)",
+      "intentType": "상황별 대처",
+      "isLongtail": true,
+      "hook": "'임의계속가입자 신청' 실제 조건별 계산 예시와 손해 보는 예외 기준, 문제 해결 순서를 정리한 롱테일 초안",
+      "heroPhotoKey": "",
+      "titles": [
+        "임의계속가입자 신청, 내 소득·상황에서 실제로 얼마 차이 날까? 계산 기준",
+        "임의계속가입자 신청 몰라서 손해 보거나 불리해지는 예외 조건 3가지",
+        "임의계속가입자 신청 비대면 조회·신청 순서와 꼭 확인할 현실 포인트",
+        "임의계속가입자 신청 조건별 유불리 비교, 전환·신청 전 체크 기준",
+        "임의계속가입자 신청 자주 묻는 예외 질문 3가지, 헷갈리는 부분만 정리"
+      ],
+      "commaTags": "임의계속가입자신청, 임의계속가입자 신청, 임의계속가입자신청계산, 임의계속가입자신청예외",
+      "metaDesc": "구체적인 검색 의도에 맞춘 임의계속가입자 신청 계산 예시, 불리한 예외 조건 및 실전 대처 순서를 정리했습니다.",
+      "adTriggers": [
+        "임의계속가입자 신청 계산",
+        "임의계속가입자 신청 예외",
+        "손익 비교"
+      ],
+      "activeMonths": "all",
+      "peakMonths": [],
+      "evergreen": true,
+      "source": "live_google_daum_suggest",
+      "seoScore": 72,
+      "scoreBreakdown": {
+        "trendScore": 19,
+        "seasonScore": 15,
+        "intentScore": 18,
+        "cpcScore": 10,
+        "seoOpportunityScore": 10
+      },
+      "seasonLabel": "📌 상시 롱테일",
+      "trendEvidence": [
+        "구글 자동완성(임의계속가입제도)",
+        "다음 자동완성(건강보험료 임의계속가입)"
+      ],
+      "rank": 21
     },
     {
       "keyword": "의료비세액공제실손보험수령액차감누락가산세기준",
@@ -1353,7 +1405,7 @@
       "trendEvidence": [
         "구글 자동완성(의료비 세액공제 실손보험)"
       ],
-      "rank": 21
+      "rank": 22
     },
     {
       "keyword": "국민연금조기수령30%감액vs정상수령손익분기나이계산",
@@ -1412,7 +1464,7 @@
       },
       "seasonLabel": "📌 상시 롱테일",
       "trendEvidence": [],
-      "rank": 22
+      "rank": 23
     },
     {
       "keyword": "운전자보험변호사선임비용경찰조사단계특약중복가입불리조건",
@@ -1472,7 +1524,7 @@
       },
       "seasonLabel": "📌 상시 롱테일",
       "trendEvidence": [],
-      "rank": 23
+      "rank": 24
     },
     {
       "keyword": "주택연금공시가12억초과가입예외와집값상승시상속손익계산",
@@ -1531,7 +1583,7 @@
       },
       "seasonLabel": "📌 상시 롱테일",
       "trendEvidence": [],
-      "rank": 24
+      "rank": 25
     },
     {
       "keyword": "실업급여자발적퇴사예외인정사유와주40시간기준일액모의계산",
@@ -1590,7 +1642,7 @@
       },
       "seasonLabel": "📌 상시 롱테일",
       "trendEvidence": [],
-      "rank": 25
+      "rank": 26
     },
     {
       "keyword": "건강보험본인부담상한제소득분위별환급액과실손보험중복차감주의",
@@ -1648,7 +1700,7 @@
       },
       "seasonLabel": "📌 상시 롱테일",
       "trendEvidence": [],
-      "rank": 26
+      "rank": 27
     },
     {
       "keyword": "계약갱신청구권전월세5%인상전환율계산과집주인실거주거절대응",
@@ -1711,7 +1763,7 @@
       "trendEvidence": [
         "구글 자동완성(연말정산 월세 집주인)"
       ],
-      "rank": 27
+      "rank": 28
     }
   ],
   "droppedAudit": {
@@ -1735,6 +1787,26 @@
         "source": "suggest"
       },
       {
+        "keyword": "연말정산 인적공제 부모님 소득",
+        "reason": "대형 포괄 키워드 (구글 1페이지 공략 불리 · 구체적 조건/상황 롱테일 필요)",
+        "source": "suggest"
+      },
+      {
+        "keyword": "의료비 세액공제 실손의료보험금",
+        "reason": "대형 포괄 키워드 (구글 1페이지 공략 불리 · 구체적 조건/상황 롱테일 필요)",
+        "source": "suggest"
+      },
+      {
+        "keyword": "연말정산 부모님 소득 기준",
+        "reason": "대형 포괄 키워드 (구글 1페이지 공략 불리 · 구체적 조건/상황 롱테일 필요)",
+        "source": "suggest"
+      },
+      {
+        "keyword": "연말정산 부모님 소득공제",
+        "reason": "대형 포괄 키워드 (구글 1페이지 공략 불리 · 구체적 조건/상황 롱테일 필요)",
+        "source": "suggest"
+      },
+      {
         "keyword": "의료비 세액공제 실손보험",
         "reason": "대형 포괄 키워드 (구글 1페이지 공략 불리 · 구체적 조건/상황 롱테일 필요)",
         "source": "suggest"
@@ -1748,21 +1820,31 @@
         "keyword": "자동차세 연납 환급 방법",
         "reason": "대형 포괄 키워드 (구글 1페이지 공략 불리 · 구체적 조건/상황 롱테일 필요)",
         "source": "suggest"
+      },
+      {
+        "keyword": "의료비 세액공제 실손",
+        "reason": "대형 포괄 키워드 (구글 1페이지 공략 불리 · 구체적 조건/상황 롱테일 필요)",
+        "source": "suggest"
       }
     ],
     "staleOrExpired": [
       {
         "keyword": "프리랜서종합소득세5월단순경비율기준경비율세금차이",
         "readableKeyword": "프리랜서 5월 종합소득세 단순경비율 vs 기준경비율 세금 차이",
-        "reason": "시즌 마감일(5/31) 경과 191일"
+        "reason": "시즌 마감일(5/31) 경과 192일"
       },
       {
         "keyword": "여름철에어컨전기요금누진세450kWh구간돌파시요금폭탄계산",
         "readableKeyword": "여름철 에어컨 전기요금 누진세 450kWh 돌파 시 요금 계산",
-        "reason": "시즌 마감일(8/31) 경과 99일"
+        "reason": "시즌 마감일(8/31) 경과 100일"
       }
     ],
     "ambiguousOrUnsafe": [
+      {
+        "keyword": "연말정산 부모님 소득 확인",
+        "reason": "검색 의도(조건·비교·계산·환급·신청) 불명확",
+        "source": "suggest"
+      },
       {
         "keyword": "중도퇴사자 연말정산",
         "reason": "검색 의도(조건·비교·계산·환급·신청) 불명확",
@@ -1774,7 +1856,7 @@
         "source": "suggest"
       },
       {
-        "keyword": "임의계속가입자",
+        "keyword": "연말정산 소득있는 부모님 의료비",
         "reason": "검색 의도(조건·비교·계산·환급·신청) 불명확",
         "source": "suggest"
       },
@@ -1785,6 +1867,11 @@
       },
       {
         "keyword": "퇴사후 의료보험 임의계속가입기간",
+        "reason": "검색 의도(조건·비교·계산·환급·신청) 불명확",
+        "source": "suggest"
+      },
+      {
+        "keyword": "연말정산 부양가족 부모님 소득",
         "reason": "검색 의도(조건·비교·계산·환급·신청) 불명확",
         "source": "suggest"
       },
@@ -1824,12 +1911,12 @@
         "source": "suggest"
       },
       {
-        "keyword": "연말정산 부모님 소득 확인",
+        "keyword": "25년 중도퇴사자 연말정산",
         "reason": "검색 의도(조건·비교·계산·환급·신청) 불명확",
         "source": "suggest"
       },
       {
-        "keyword": "25년 중도퇴사자 연말정산",
+        "keyword": "소득있는 부모님 연말정산",
         "reason": "검색 의도(조건·비교·계산·환급·신청) 불명확",
         "source": "suggest"
       },
@@ -1852,58 +1939,48 @@
         "keyword": "중도퇴사자 연말정산 5월",
         "reason": "검색 의도(조건·비교·계산·환급·신청) 불명확",
         "source": "suggest"
-      },
-      {
-        "keyword": "국민연금 임의계속가입제도",
-        "reason": "검색 의도(조건·비교·계산·환급·신청) 불명확",
-        "source": "suggest"
-      },
-      {
-        "keyword": "건강보험 임의계속가입제도",
-        "reason": "검색 의도(조건·비교·계산·환급·신청) 불명확",
-        "source": "suggest"
       }
     ],
     "duplicateCandidates": [],
     "irrelevantTrends": [
       {
-        "term": "현대위아",
+        "term": "노화",
         "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
       },
       {
-        "term": "회사",
+        "term": "김재환",
         "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
       },
       {
-        "term": "김용림",
+        "term": "ลำดับของ แมนยู พบ แอร์เบ ไลพ์ซิช",
         "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
       },
       {
-        "term": "대동",
+        "term": "히밥",
         "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
       },
       {
-        "term": "안양 정관장 대 울산 현대모비스",
+        "term": "김치찌개",
         "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
       },
       {
-        "term": "루이바오",
+        "term": "fc barcelona vs man city standings",
         "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
       },
       {
-        "term": "현대카드",
+        "term": "한화 이글스",
         "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
       },
       {
-        "term": "계약 결혼",
+        "term": "성리",
         "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
       },
       {
-        "term": "한강버스",
+        "term": "lpba 당구",
         "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
       },
       {
-        "term": "박성한",
+        "term": "중대범죄수사청",
         "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
       }
     ]
