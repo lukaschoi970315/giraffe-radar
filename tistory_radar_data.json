@@ -2,8 +2,8 @@
   "schemaVersion": 2,
   "longtailMode": true,
   "recommendedPace": "1일 1포스팅 (주 4~5개 고품질 발행)",
-  "generatedAt": "2026-12-09T21:21:23+09:00",
-  "nowKstDate": "2026-12-09",
+  "generatedAt": "2026-12-10T08:48:16+09:00",
+  "nowKstDate": "2026-12-10",
   "seasonWindow": "2026년 12월~1월 구글 1페이지 롱테일 윈도우",
   "rssUrl": "https://giraffe-choi.tistory.com/rss",
   "rssFetchStatus": "ok",
@@ -41,7 +41,7 @@
   },
   "sourcesSummary": {
     "googleTrendsKrFinanceCount": 0,
-    "googleNewsRecentCount": 18,
+    "googleNewsRecentCount": 17,
     "googleSuggestCount": 73,
     "daumSuggestCount": 28,
     "liveDiscoveredKept": 2,
@@ -494,7 +494,7 @@
         "cpcScore": 14,
         "seoOpportunityScore": 10
       },
-      "seasonLabel": "⏰ 12/31 마감 D-22",
+      "seasonLabel": "⏰ 12/31 마감 D-21",
       "trendEvidence": [
         "구글 자동완성(isa 연금저축 전환)",
         "최신뉴스 1건"
@@ -682,7 +682,7 @@
       "seasonLabel": "🔥 12월 핵심 시즌",
       "trendEvidence": [
         "구글 자동완성(연말정산 월세 집주인)",
-        "최신뉴스 3건"
+        "최신뉴스 2건"
       ],
       "rank": 10
     },
@@ -748,10 +748,10 @@
         "cpcScore": 9,
         "seoOpportunityScore": 10
       },
-      "seasonLabel": "⏰ 12/31 마감 D-22",
+      "seasonLabel": "⏰ 12/31 마감 D-21",
       "trendEvidence": [
         "구글 자동완성(고향사랑기부제 10만원 초과)",
-        "최신뉴스 3건"
+        "최신뉴스 1건"
       ],
       "rank": 11
     },
@@ -813,7 +813,7 @@
         "cpcScore": 14,
         "seoOpportunityScore": 10
       },
-      "seasonLabel": "⏰ 12/31 마감 D-22",
+      "seasonLabel": "⏰ 12/31 마감 D-21",
       "trendEvidence": [
         "구글 자동완성(미국주식 양도세 250만원)"
       ],
@@ -1779,12 +1779,12 @@
       {
         "keyword": "프리랜서종합소득세5월단순경비율기준경비율세금차이",
         "readableKeyword": "프리랜서 5월 종합소득세 단순경비율 vs 기준경비율 세금 차이",
-        "reason": "시즌 마감일(5/31) 경과 192일"
+        "reason": "시즌 마감일(5/31) 경과 193일"
       },
       {
         "keyword": "여름철에어컨전기요금누진세450kWh구간돌파시요금폭탄계산",
         "readableKeyword": "여름철 에어컨 전기요금 누진세 450kWh 돌파 시 요금 계산",
-        "reason": "시즌 마감일(8/31) 경과 100일"
+        "reason": "시즌 마감일(8/31) 경과 101일"
       }
     ],
     "ambiguousOrUnsafe": [
@@ -1805,11 +1805,6 @@
       },
       {
         "keyword": "임의계속가입자",
-        "reason": "검색 의도(조건·비교·계산·환급·신청) 불명확",
-        "source": "suggest"
-      },
-      {
-        "keyword": "중도퇴사자 연말정산 지급명세서 제출",
         "reason": "검색 의도(조건·비교·계산·환급·신청) 불명확",
         "source": "suggest"
       },
@@ -1844,11 +1839,6 @@
         "source": "suggest"
       },
       {
-        "keyword": "중도퇴사자 연말정산 부양가족",
-        "reason": "검색 의도(조건·비교·계산·환급·신청) 불명확",
-        "source": "suggest"
-      },
-      {
         "keyword": "중도퇴사자 연말정산 신고기간",
         "reason": "검색 의도(조건·비교·계산·환급·신청) 불명확",
         "source": "suggest"
@@ -1860,16 +1850,6 @@
       },
       {
         "keyword": "연말정산 월세 집주인 변경",
-        "reason": "검색 의도(조건·비교·계산·환급·신청) 불명확",
-        "source": "suggest"
-      },
-      {
-        "keyword": "중도퇴사자 연말정산 홈택스",
-        "reason": "검색 의도(조건·비교·계산·환급·신청) 불명확",
-        "source": "suggest"
-      },
-      {
-        "keyword": "중도퇴사자 연말정산 소득세",
         "reason": "검색 의도(조건·비교·계산·환급·신청) 불명확",
         "source": "suggest"
       },
@@ -1887,48 +1867,68 @@
         "keyword": "25년 중도퇴사자 연말정산",
         "reason": "검색 의도(조건·비교·계산·환급·신청) 불명확",
         "source": "suggest"
+      },
+      {
+        "keyword": "소득있는 부모님 연말정산",
+        "reason": "검색 의도(조건·비교·계산·환급·신청) 불명확",
+        "source": "suggest"
+      },
+      {
+        "keyword": "중도퇴사자 연말정산 시기",
+        "reason": "검색 의도(조건·비교·계산·환급·신청) 불명확",
+        "source": "suggest"
+      },
+      {
+        "keyword": "중도퇴사자 연말정산 기간",
+        "reason": "검색 의도(조건·비교·계산·환급·신청) 불명확",
+        "source": "suggest"
+      },
+      {
+        "keyword": "중도퇴사자 연말정산 의무",
+        "reason": "검색 의도(조건·비교·계산·환급·신청) 불명확",
+        "source": "suggest"
       }
     ],
     "duplicateCandidates": [],
     "irrelevantTrends": [
       {
-        "term": "태안군",
+        "term": "klasemen arsenal vs real madrid",
         "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
       },
       {
-        "term": "일본 엔",
+        "term": "뮤즈",
         "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
       },
       {
-        "term": "광주fc",
+        "term": "나스닥 100",
         "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
       },
       {
-        "term": "기상",
+        "term": "미스터트롯",
         "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
       },
       {
-        "term": "민희진",
+        "term": "블리자드 엔터테인먼트",
         "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
       },
       {
-        "term": "반도체 슈퍼사이클",
+        "term": "s&p 500",
         "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
       },
       {
-        "term": "icc cwc qualifiers playoff",
+        "term": "天氣",
         "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
       },
       {
-        "term": "왕 즈이",
+        "term": "주차",
         "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
       },
       {
-        "term": "래미안원베일리",
+        "term": "송혜교",
         "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
       },
       {
-        "term": "조희대 대법원장 탄핵소추안 발의 배경과 국회 표결 일정은 어떻게 돼?",
+        "term": "논술",
         "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
       }
     ]
