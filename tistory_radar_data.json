@@ -2,7 +2,7 @@
   "schemaVersion": 2,
   "longtailMode": true,
   "recommendedPace": "1일 1포스팅 (주 4~5개 고품질 발행)",
-  "generatedAt": "2026-12-10T08:48:16+09:00",
+  "generatedAt": "2026-12-10T21:24:42+09:00",
   "nowKstDate": "2026-12-10",
   "seasonWindow": "2026년 12월~1월 구글 1페이지 롱테일 윈도우",
   "rssUrl": "https://giraffe-choi.tistory.com/rss",
@@ -16,19 +16,20 @@
     "seoOpportunityScore": "0-10점 (신규 블로그 구글 1페이지 롱테일 경쟁우위·계산표/예외기준 적합도)"
   },
   "excludedCount": {
-    "rssArchived": 8,
+    "rssArchived": 9,
     "manualExcluded": 0,
-    "total": 8,
-    "usedPhotosArchived": 13
+    "total": 9,
+    "usedPhotosArchived": 14
   },
   "usedPhotosSummary": {
-    "count": 13,
+    "count": 14,
     "photoKeys": [
       "confirmed_date_lease_kr",
       "deposit_protection_bankbook",
       "mortgage_prepayment_fee_kr",
       "newborn_housing_loan_kr",
       "nhis_refund_mobile_kr",
+      "nps_retro_pay_pension_kr",
       "parking_cma_bankbook_kr",
       "ts_auto_insurance_direct",
       "ts_mvno_usim_smartphone",
@@ -40,77 +41,14 @@
     ]
   },
   "sourcesSummary": {
-    "googleTrendsKrFinanceCount": 0,
-    "googleNewsRecentCount": 17,
+    "googleTrendsKrFinanceCount": 1,
+    "googleNewsRecentCount": 18,
     "googleSuggestCount": 73,
     "daumSuggestCount": 28,
     "liveDiscoveredKept": 2,
     "feedErrors": []
   },
   "keywords": [
-    {
-      "keyword": "IRP중도해지기타소득세165%미공제납입금환급",
-      "readableKeyword": "IRP 중도해지 기타소득세 16.5%와 미공제 납입금 환급법",
-      "slug": "irp-early-cancel-165-tax-nondeducted-refund",
-      "category": "🏦 대출·금융",
-      "cpcUsd": "$2.45",
-      "cpcTier": "초고단가 S급",
-      "ctrScore": 98,
-      "searchVol": "7,800",
-      "competition": "낮음 (구글 1페이지 롱테일 공략)",
-      "compLevel": "low",
-      "badge": "세액공제 안 받은 금액 16.5% 비과세 환급",
-      "targetAudience": "급전 필요·IRP 해지 고민 가입자",
-      "searchIntent": "중도해지·손해방지",
-      "longtailAngle": "해지 시 원금·수익 전액에 16.5% 부과되는 함정과 미공제 원금 세금 돌려받는 방법",
-      "intentType": "중도해지·손해방지",
-      "isLongtail": true,
-      "hook": "개인형 IRP 중도해지 시 세액공제 받은 납입액+운용수익에 붙는 16.5% 기타소득세 손실 계산과 공제 한도 초과·미공제분 과세제외확인서 제출 환급법",
-      "heroPhotoKey": "nps_retro_pay_pension_kr",
-      "titles": [
-        "IRP 중도해지하면 원금까지 16.5% 세금 떼인다? 공제 안 받은 돈 지키는 방법",
-        "연봉 5,500만 이하 16.5% 공제받았다 해지할 때와 초과자(13.2%) 손해액 실제 비교",
-        "퇴직금 들어있는 IRP 계좌 깨지 않고 부득이한 사유(무주택 전세·요양) 인출 쓰는 법",
-        "이미 해지했는데 미공제 납입금까지 16.5% 떼였다면 홈택스 과세제외확인서 신청",
-        "IRP 일부 인출 불가 vs 연금저축펀드 미공제금 무세금 인출 구조 차이 비교"
-      ],
-      "commaTags": "IRP중도해지세금, IRP기타소득세16.5, 미공제납입금확인서, 퇴직금IRP일부인출, 연금계좌해지불이익, IRP무주택전세인출",
-      "metaDesc": "IRP 계좌 중도해지 시 부과되는 16.5% 기타소득세의 실제 손실 계산과 세액공제 받지 않은 납입금 세금 면제(과세제외확인서) 절차, 부득이한 인출 조건을 정리했습니다.",
-      "adTriggers": [
-        "IRP 중도해지 세금",
-        "과세제외확인서 발급",
-        "연금저축 일부인출",
-        "퇴직금 IRP 운용"
-      ],
-      "activeMonths": "all",
-      "peakMonths": [
-        11,
-        12,
-        1,
-        2
-      ],
-      "expiryMonthDay": null,
-      "evergreen": true,
-      "suggestSeeds": [
-        "IRP 중도해지 세금",
-        "IRP 미공제 납입금"
-      ],
-      "source": "curated_catalog",
-      "seoScore": 86,
-      "scoreBreakdown": {
-        "trendScore": 19,
-        "seasonScore": 24,
-        "intentScore": 16,
-        "cpcScore": 17,
-        "seoOpportunityScore": 10
-      },
-      "seasonLabel": "🔥 12월 핵심 시즌",
-      "trendEvidence": [
-        "구글 자동완성(irp 중도해지)",
-        "다음 자동완성(irp 중도해지)"
-      ],
-      "rank": 1
-    },
     {
       "keyword": "연말정산부모님인적공제소득100만원연금계산",
       "readableKeyword": "연말정산 부모님 인적공제(소득 100만 원·국민연금 계산)",
@@ -165,9 +103,9 @@
         "부양가족 소득 100만원"
       ],
       "source": "curated_catalog",
-      "seoScore": 86,
+      "seoScore": 90,
       "scoreBreakdown": {
-        "trendScore": 19,
+        "trendScore": 23,
         "seasonScore": 24,
         "intentScore": 18,
         "cpcScore": 15,
@@ -176,9 +114,10 @@
       "seasonLabel": "🔥 12월 핵심 시즌",
       "trendEvidence": [
         "구글 자동완성(연말정산 부모님 소득 확인 방법)",
-        "다음 자동완성(연말정산 부모님 소득 확인)"
+        "다음 자동완성(연말정산 부모님 소득 확인)",
+        "Google Trends KR(국민연금)"
       ],
-      "rank": 2
+      "rank": 1
     },
     {
       "keyword": "퇴직후건강보험임의계속가입신청기한과지역가입자보험료비교",
@@ -241,7 +180,7 @@
         "구글 자동완성(임의계속가입제도)",
         "다음 자동완성(건강보험 임의계속가입제도)"
       ],
-      "rank": 3
+      "rank": 2
     },
     {
       "keyword": "자동차세1월연납할인율vs파킹통장금리실제손익과중도매도환급",
@@ -308,7 +247,7 @@
         "구글 자동완성(자동차세 연납 환급)",
         "다음 자동완성(자동차세 연납 환급)"
       ],
-      "rank": 4
+      "rank": 3
     },
     {
       "keyword": "청년도약계좌특별중도해지사유vs일반해지비과세추징손익",
@@ -370,7 +309,7 @@
         "구글 자동완성(청년도약계좌 특별중도해지)",
         "다음 자동완성(청년도약계좌 특별중도해지)"
       ],
-      "rank": 5
+      "rank": 4
     },
     {
       "keyword": "중도퇴사자이직자연말정산원천징수영수증합산안하면불이익",
@@ -433,7 +372,7 @@
         "구글 자동완성(중도퇴사자 연말정산)",
         "다음 자동완성(중도퇴사자 연말정산 방법)"
       ],
-      "rank": 6
+      "rank": 5
     },
     {
       "keyword": "중개형ISA3년만기연금저축전환300만원추가세액공제조건",
@@ -499,7 +438,7 @@
         "구글 자동완성(isa 연금저축 전환)",
         "최신뉴스 1건"
       ],
-      "rank": 7
+      "rank": 6
     },
     {
       "keyword": "4세대실손전환후후회하는경우와6개월내철회조건",
@@ -560,6 +499,59 @@
       },
       "seasonLabel": "🔥 12월 핵심 시즌",
       "trendEvidence": [],
+      "rank": 7
+    },
+    {
+      "keyword": "국민연금임의계속가입자격",
+      "readableKeyword": "국민연금 임의계속가입자격",
+      "slug": "national-pension-nhis-voluntary-longtail",
+      "category": "🏦 대출·금융",
+      "cpcUsd": "$2.05",
+      "cpcTier": "초고단가 S급",
+      "ctrScore": 95,
+      "searchVol": "4,200",
+      "competition": "낮음 (구글 1페이지 롱테일 실시간 발굴)",
+      "compLevel": "low",
+      "badge": "롱테일 자동완성 발굴",
+      "targetAudience": "은퇴자·부모님 부양 직장인",
+      "searchIntent": "상황별 대처",
+      "longtailAngle": "구체적 금액·예외 조건으로 1페이지를 노리는 롱테일 주제(상황별 대처)",
+      "intentType": "상황별 대처",
+      "isLongtail": true,
+      "hook": "'국민연금 임의계속가입자격' 실제 조건별 계산 예시와 손해 보는 예외 기준, 문제 해결 순서를 정리한 롱테일 초안",
+      "heroPhotoKey": "",
+      "titles": [
+        "국민연금 임의계속가입자격, 내 소득·상황에서 실제로 얼마 차이 날까? 계산 기준",
+        "국민연금 임의계속가입자격 몰라서 손해 보거나 불리해지는 예외 조건 3가지",
+        "국민연금 임의계속가입자격 비대면 조회·신청 순서와 꼭 확인할 현실 포인트",
+        "국민연금 임의계속가입자격 조건별 유불리 비교, 전환·신청 전 체크 기준",
+        "국민연금 임의계속가입자격 자주 묻는 예외 질문 3가지, 헷갈리는 부분만 정리"
+      ],
+      "commaTags": "국민연금임의계속가입자격, 국민연금 임의계속가입자격, 국민연금임의계속가입자격계산, 국민연금임의계속가입자격예외",
+      "metaDesc": "구체적인 검색 의도에 맞춘 국민연금 임의계속가입자격 계산 예시, 불리한 예외 조건 및 실전 대처 순서를 정리했습니다.",
+      "adTriggers": [
+        "국민연금 임의계속가입자격 계산",
+        "국민연금 임의계속가입자격 예외",
+        "손익 비교"
+      ],
+      "activeMonths": "all",
+      "peakMonths": [],
+      "evergreen": true,
+      "source": "live_google_daum_suggest",
+      "seoScore": 79,
+      "scoreBreakdown": {
+        "trendScore": 23,
+        "seasonScore": 15,
+        "intentScore": 18,
+        "cpcScore": 13,
+        "seoOpportunityScore": 10
+      },
+      "seasonLabel": "📌 상시 롱테일",
+      "trendEvidence": [
+        "구글 자동완성(임의계속가입제도)",
+        "다음 자동완성(국민연금 임의계속가입제도)",
+        "Google Trends KR(국민연금)"
+      ],
       "rank": 8
     },
     {
@@ -682,7 +674,7 @@
       "seasonLabel": "🔥 12월 핵심 시즌",
       "trendEvidence": [
         "구글 자동완성(연말정산 월세 집주인)",
-        "최신뉴스 2건"
+        "최신뉴스 1건"
       ],
       "rank": 10
     },
@@ -880,58 +872,6 @@
       "rank": 13
     },
     {
-      "keyword": "국민연금임의계속가입자격",
-      "readableKeyword": "국민연금 임의계속가입자격",
-      "slug": "national-pension-nhis-voluntary-longtail",
-      "category": "🏦 대출·금융",
-      "cpcUsd": "$2.05",
-      "cpcTier": "초고단가 S급",
-      "ctrScore": 95,
-      "searchVol": "4,200",
-      "competition": "낮음 (구글 1페이지 롱테일 실시간 발굴)",
-      "compLevel": "low",
-      "badge": "롱테일 자동완성 발굴",
-      "targetAudience": "은퇴자·부모님 부양 직장인",
-      "searchIntent": "상황별 대처",
-      "longtailAngle": "구체적 금액·예외 조건으로 1페이지를 노리는 롱테일 주제(상황별 대처)",
-      "intentType": "상황별 대처",
-      "isLongtail": true,
-      "hook": "'국민연금 임의계속가입자격' 실제 조건별 계산 예시와 손해 보는 예외 기준, 문제 해결 순서를 정리한 롱테일 초안",
-      "heroPhotoKey": "",
-      "titles": [
-        "국민연금 임의계속가입자격, 내 소득·상황에서 실제로 얼마 차이 날까? 계산 기준",
-        "국민연금 임의계속가입자격 몰라서 손해 보거나 불리해지는 예외 조건 3가지",
-        "국민연금 임의계속가입자격 비대면 조회·신청 순서와 꼭 확인할 현실 포인트",
-        "국민연금 임의계속가입자격 조건별 유불리 비교, 전환·신청 전 체크 기준",
-        "국민연금 임의계속가입자격 자주 묻는 예외 질문 3가지, 헷갈리는 부분만 정리"
-      ],
-      "commaTags": "국민연금임의계속가입자격, 국민연금 임의계속가입자격, 국민연금임의계속가입자격계산, 국민연금임의계속가입자격예외",
-      "metaDesc": "구체적인 검색 의도에 맞춘 국민연금 임의계속가입자격 계산 예시, 불리한 예외 조건 및 실전 대처 순서를 정리했습니다.",
-      "adTriggers": [
-        "국민연금 임의계속가입자격 계산",
-        "국민연금 임의계속가입자격 예외",
-        "손익 비교"
-      ],
-      "activeMonths": "all",
-      "peakMonths": [],
-      "evergreen": true,
-      "source": "live_google_daum_suggest",
-      "seoScore": 75,
-      "scoreBreakdown": {
-        "trendScore": 19,
-        "seasonScore": 15,
-        "intentScore": 18,
-        "cpcScore": 13,
-        "seoOpportunityScore": 10
-      },
-      "seasonLabel": "📌 상시 롱테일",
-      "trendEvidence": [
-        "구글 자동완성(임의계속가입제도)",
-        "다음 자동완성(국민연금 임의계속가입제도)"
-      ],
-      "rank": 14
-    },
-    {
       "keyword": "건강보험피부양자탈락기준소득2000만원재산54억예외계산",
       "readableKeyword": "건보 피부양자 탈락 기준(소득 2,000만·재산 5.4억 예외 계산)",
       "slug": "nhis-dependent-drop-income-20m-asset-540m",
@@ -990,7 +930,7 @@
       "trendEvidence": [
         "구글 자동완성(건강보험 피부양자 2000만원)"
       ],
-      "rank": 15
+      "rank": 14
     },
     {
       "keyword": "신용카드체크카드소득공제연봉별황금비율계산",
@@ -1055,7 +995,7 @@
       },
       "seasonLabel": "🔥 12월 핵심 시즌",
       "trendEvidence": [],
-      "rank": 16
+      "rank": 15
     },
     {
       "keyword": "노란우산공제폐업외중도해지기타소득세165%손해계산",
@@ -1114,7 +1054,7 @@
       },
       "seasonLabel": "🔥 12월 핵심 시즌",
       "trendEvidence": [],
-      "rank": 17
+      "rank": 16
     },
     {
       "keyword": "청년주택드림청약통장기존청약전환시납입인정회차손해여부",
@@ -1175,7 +1115,7 @@
       },
       "seasonLabel": "📅 1월 시즌 임박",
       "trendEvidence": [],
-      "rank": 18
+      "rank": 17
     },
     {
       "keyword": "인터넷3년약정만기재약정vs통신사이동위약금현금사은품손익",
@@ -1235,6 +1175,67 @@
       },
       "seasonLabel": "📌 상시 롱테일",
       "trendEvidence": [],
+      "rank": 18
+    },
+    {
+      "keyword": "국민연금조기수령30%감액vs정상수령손익분기나이계산",
+      "readableKeyword": "국민연금 조기수령(30% 감액) vs 정상수령 손익분기 나이 계산",
+      "slug": "nps-early-pension-30pct-cut-breakeven-age",
+      "category": "🏦 대출·금융",
+      "cpcUsd": "$2.00",
+      "cpcTier": "초고단가 S급",
+      "ctrScore": 96,
+      "searchVol": "6,900",
+      "competition": "낮음 (구글 1페이지 롱테일 공략)",
+      "compLevel": "low",
+      "badge": "5년 당기면 30% 평생 감액 · 건보 피부양자 변수",
+      "targetAudience": "만 58~63세 조기노령연금 고민 은퇴자",
+      "searchIntent": "비교·손익분기",
+      "longtailAngle": "월 100만 원 기준 5년 조기(70만 원) vs 정상(100만 원) 누적액 역전 나이(약 76~77세)와 건보료 변수",
+      "intentType": "비교·손익분기",
+      "isLongtail": true,
+      "hook": "국민연금을 1년 일찍 받을 때마다 6%(최대 5년 30%) 영구 감액될 때 정상수령과 누적 총액이 같아지는 손익분기 나이 및 건강보험 피부양자 기준 계산",
+      "heroPhotoKey": "nps_retro_pay_pension_kr",
+      "titles": [
+        "국민연금 5년 조기수령(30% 감액) vs 정상수령, 몇 살 넘게 살아야 본전 역전될까?",
+        "건보료 피부양자 유지 때문에 일부러 국민연금 조기수령하는 사람이 유리한 실제 기준",
+        "조기수령 신청 후 다시 일자리 구해 월 소득 생기면 연금 지급이 정지되는 금액선",
+        "내 곁에 국민연금 앱에서 조기·정상·연기(연 7.2% 증액) 수령액 1분 비교하기",
+        "국민연금 조기수령 후 취소(반납·가입 연장)가 가능한 예외 조건과 1회 제한 기준"
+      ],
+      "commaTags": "국민연금조기수령손익분기, 조기노령연금30감액, 국민연금정상수령나이, 국민연금피부양자탈락, 재직자연금정지, 국민연금연기수령",
+      "metaDesc": "국민연금 최대 5년 조기수령 시(30% 감액) 누적 수령액이 정상수령에 추월당하는 손익분기 나이 계산표와 건보료 피부양자·취업 정지 기준을 정리했습니다.",
+      "adTriggers": [
+        "국민연금 조기수령 계산",
+        "은퇴 노후연금 비교",
+        "국민연금 피부양자",
+        "연기수령 장단점"
+      ],
+      "activeMonths": "all",
+      "peakMonths": [
+        3,
+        6,
+        9
+      ],
+      "expiryMonthDay": null,
+      "evergreen": true,
+      "suggestSeeds": [
+        "국민연금 조기수령 손익",
+        "국민연금 30% 감액"
+      ],
+      "source": "curated_catalog",
+      "seoScore": 72,
+      "scoreBreakdown": {
+        "trendScore": 14,
+        "seasonScore": 15,
+        "intentScore": 20,
+        "cpcScore": 13,
+        "seoOpportunityScore": 10
+      },
+      "seasonLabel": "📌 상시 롱테일",
+      "trendEvidence": [
+        "Google Trends KR(국민연금)"
+      ],
       "rank": 19
     },
     {
@@ -1356,65 +1357,6 @@
       "rank": 21
     },
     {
-      "keyword": "국민연금조기수령30%감액vs정상수령손익분기나이계산",
-      "readableKeyword": "국민연금 조기수령(30% 감액) vs 정상수령 손익분기 나이 계산",
-      "slug": "nps-early-pension-30pct-cut-breakeven-age",
-      "category": "🏦 대출·금융",
-      "cpcUsd": "$2.00",
-      "cpcTier": "초고단가 S급",
-      "ctrScore": 96,
-      "searchVol": "6,900",
-      "competition": "낮음 (구글 1페이지 롱테일 공략)",
-      "compLevel": "low",
-      "badge": "5년 당기면 30% 평생 감액 · 건보 피부양자 변수",
-      "targetAudience": "만 58~63세 조기노령연금 고민 은퇴자",
-      "searchIntent": "비교·손익분기",
-      "longtailAngle": "월 100만 원 기준 5년 조기(70만 원) vs 정상(100만 원) 누적액 역전 나이(약 76~77세)와 건보료 변수",
-      "intentType": "비교·손익분기",
-      "isLongtail": true,
-      "hook": "국민연금을 1년 일찍 받을 때마다 6%(최대 5년 30%) 영구 감액될 때 정상수령과 누적 총액이 같아지는 손익분기 나이 및 건강보험 피부양자 기준 계산",
-      "heroPhotoKey": "nps_retro_pay_pension_kr",
-      "titles": [
-        "국민연금 5년 조기수령(30% 감액) vs 정상수령, 몇 살 넘게 살아야 본전 역전될까?",
-        "건보료 피부양자 유지 때문에 일부러 국민연금 조기수령하는 사람이 유리한 실제 기준",
-        "조기수령 신청 후 다시 일자리 구해 월 소득 생기면 연금 지급이 정지되는 금액선",
-        "내 곁에 국민연금 앱에서 조기·정상·연기(연 7.2% 증액) 수령액 1분 비교하기",
-        "국민연금 조기수령 후 취소(반납·가입 연장)가 가능한 예외 조건과 1회 제한 기준"
-      ],
-      "commaTags": "국민연금조기수령손익분기, 조기노령연금30감액, 국민연금정상수령나이, 국민연금피부양자탈락, 재직자연금정지, 국민연금연기수령",
-      "metaDesc": "국민연금 최대 5년 조기수령 시(30% 감액) 누적 수령액이 정상수령에 추월당하는 손익분기 나이 계산표와 건보료 피부양자·취업 정지 기준을 정리했습니다.",
-      "adTriggers": [
-        "국민연금 조기수령 계산",
-        "은퇴 노후연금 비교",
-        "국민연금 피부양자",
-        "연기수령 장단점"
-      ],
-      "activeMonths": "all",
-      "peakMonths": [
-        3,
-        6,
-        9
-      ],
-      "expiryMonthDay": null,
-      "evergreen": true,
-      "suggestSeeds": [
-        "국민연금 조기수령 손익",
-        "국민연금 30% 감액"
-      ],
-      "source": "curated_catalog",
-      "seoScore": 68,
-      "scoreBreakdown": {
-        "trendScore": 10,
-        "seasonScore": 15,
-        "intentScore": 20,
-        "cpcScore": 13,
-        "seoOpportunityScore": 10
-      },
-      "seasonLabel": "📌 상시 롱테일",
-      "trendEvidence": [],
-      "rank": 22
-    },
-    {
       "keyword": "운전자보험변호사선임비용경찰조사단계특약중복가입불리조건",
       "readableKeyword": "운전자보험 변호사선임비용 경찰조사 단계 특약·중복가입 불리 조건",
       "slug": "driver-insurance-police-stage-overlap-trap",
@@ -1472,7 +1414,7 @@
       },
       "seasonLabel": "📌 상시 롱테일",
       "trendEvidence": [],
-      "rank": 23
+      "rank": 22
     },
     {
       "keyword": "주택연금공시가12억초과가입예외와집값상승시상속손익계산",
@@ -1531,7 +1473,7 @@
       },
       "seasonLabel": "📌 상시 롱테일",
       "trendEvidence": [],
-      "rank": 24
+      "rank": 23
     },
     {
       "keyword": "실업급여자발적퇴사예외인정사유와주40시간기준일액모의계산",
@@ -1590,7 +1532,7 @@
       },
       "seasonLabel": "📌 상시 롱테일",
       "trendEvidence": [],
-      "rank": 25
+      "rank": 24
     },
     {
       "keyword": "건강보험본인부담상한제소득분위별환급액과실손보험중복차감주의",
@@ -1648,7 +1590,7 @@
       },
       "seasonLabel": "📌 상시 롱테일",
       "trendEvidence": [],
-      "rank": 26
+      "rank": 25
     },
     {
       "keyword": "계약갱신청구권전월세5%인상전환율계산과집주인실거주거절대응",
@@ -1711,11 +1653,17 @@
       "trendEvidence": [
         "구글 자동완성(연말정산 월세 집주인)"
       ],
-      "rank": 27
+      "rank": 26
     }
   ],
   "droppedAudit": {
     "alreadyPublishedOrExcluded": [
+      {
+        "keyword": "IRP중도해지기타소득세165%미공제납입금환급",
+        "readableKeyword": "IRP 중도해지 기타소득세 16.5%와 미공제 납입금 환급법",
+        "matchType": "title_match",
+        "matchedRef": "IRP 중도해지하면 원금까지 16.5% 세금 떼인다? 공제 안 받은 돈 지키는 방법"
+      },
       {
         "keyword": "알뜰폰번호이동프로모션종료후요금폭탄피하는유지기간계산",
         "readableKeyword": "알뜰폰 번호이동 프로모션 종료 후 요금 폭탄 피하는 유지기간 계산",
@@ -1892,43 +1840,39 @@
     "duplicateCandidates": [],
     "irrelevantTrends": [
       {
-        "term": "klasemen arsenal vs real madrid",
+        "term": "신동",
         "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
       },
       {
-        "term": "뮤즈",
+        "term": "비니 시우스 주니오르",
         "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
       },
       {
-        "term": "나스닥 100",
+        "term": "5월 5일",
         "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
       },
       {
-        "term": "미스터트롯",
+        "term": "kbl",
         "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
       },
       {
-        "term": "블리자드 엔터테인먼트",
+        "term": "류현진",
         "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
       },
       {
-        "term": "s&p 500",
+        "term": "김미애",
         "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
       },
       {
-        "term": "天氣",
+        "term": "디에이치 반포124",
         "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
       },
       {
-        "term": "주차",
+        "term": "a24",
         "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
       },
       {
-        "term": "송혜교",
-        "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
-      },
-      {
-        "term": "논술",
+        "term": "트로트",
         "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
       }
     ]

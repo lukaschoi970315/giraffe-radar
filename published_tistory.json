@@ -2,8 +2,34 @@
   "schemaVersion": 2,
   "blogUrl": "https://giraffe-choi.tistory.com",
   "rssUrl": "https://giraffe-choi.tistory.com/rss",
-  "updatedAt": "2026-12-07T20:44:38+09:00",
+  "updatedAt": "2026-12-10T21:24:42+09:00",
   "rssPosts": [
+    {
+      "url": "https://giraffe-choi.tistory.com/47",
+      "title": "IRP 중도해지하면 원금까지 16.5% 세금 떼인다? 공제 안 받은 돈 지키는 방법",
+      "date": "Thu, 10 Dec 2026 11:38:17 +0900",
+      "category": "대출·금융",
+      "charLen": 3881,
+      "normKey": "irp중도해지하면원금까지165세금떼인다공제안받은돈지키는방법",
+      "coreTokens": [
+        "irp",
+        "공제",
+        "떼인다",
+        "받은",
+        "세금",
+        "원금",
+        "중도해지",
+        "지키"
+      ],
+      "clusters": [
+        "irp_early_termination_tax"
+      ],
+      "source": "tistory_rss",
+      "firstSeenAt": "2026-12-10T21:24:42+09:00",
+      "usedPhotos": [
+        "nps_retro_pay_pension_kr"
+      ]
+    },
     {
       "url": "https://giraffe-choi.tistory.com/46",
       "title": "알뜰폰 '7개월 월 1천 원' vs '평생 월 1.5만 원', 2년 총요금 계산하면 어느 쪽이 더 쌀까?",
@@ -199,6 +225,15 @@
   ],
   "manualExcluded": [],
   "usedPhotos": [
+    {
+      "photoKey": "nps_retro_pay_pension_kr",
+      "photoUrl": "photos/nps_retro_pay_pension_kr.jpg",
+      "postKeyword": "irp중도해지하면원금까지165세금떼인다공제안받은돈지키는방법",
+      "postTitle": "IRP 중도해지하면 원금까지 16.5% 세금 떼인다? 공제 안 받은 돈 지키는 방법",
+      "postUrl": "https://giraffe-choi.tistory.com/47",
+      "source": "tistory_rss",
+      "recordedAt": "2026-12-10T21:24:42+09:00"
+    },
     {
       "photoKey": "ts_mvno_usim_smartphone",
       "photoUrl": "photos/ts_mvno_usim_smartphone.jpg",
