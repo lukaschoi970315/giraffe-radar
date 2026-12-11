@@ -2,7 +2,7 @@
   "schemaVersion": 2,
   "longtailMode": true,
   "recommendedPace": "1일 1포스팅 (주 4~5개 고품질 발행)",
-  "generatedAt": "2026-12-11T08:56:01+09:00",
+  "generatedAt": "2026-12-11T21:12:20+09:00",
   "nowKstDate": "2026-12-11",
   "seasonWindow": "2026년 12월~1월 구글 1페이지 롱테일 윈도우",
   "rssUrl": "https://giraffe-choi.tistory.com/rss",
@@ -42,8 +42,8 @@
   },
   "sourcesSummary": {
     "googleTrendsKrFinanceCount": 0,
-    "googleNewsRecentCount": 20,
-    "googleSuggestCount": 72,
+    "googleNewsRecentCount": 19,
+    "googleSuggestCount": 73,
     "daumSuggestCount": 28,
     "liveDiscoveredKept": 2,
     "feedErrors": []
@@ -497,7 +497,7 @@
       },
       "seasonLabel": "⏰ 12/31 마감 D-20",
       "trendEvidence": [
-        "구글 자동완성(isa 연금저축 전환 방법)",
+        "구글 자동완성(isa 연금저축 전환)",
         "최신뉴스 1건"
       ],
       "rank": 7
@@ -1838,43 +1838,43 @@
     "duplicateCandidates": [],
     "irrelevantTrends": [
       {
-        "term": "코요태",
+        "term": "강호동",
         "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
       },
       {
-        "term": "철도",
+        "term": "kbl",
         "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
       },
       {
-        "term": "백화점",
+        "term": "천천히 강렬하게",
         "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
       },
       {
-        "term": "나스닥 100",
+        "term": "차승원",
         "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
       },
       {
-        "term": "김지수",
+        "term": "서울 sk 대 부산 kcc",
         "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
       },
       {
-        "term": "대기업",
+        "term": "birkenstock",
         "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
       },
       {
-        "term": "서장훈의 이웃집 백만장자",
+        "term": "삼성 갤럭시 폴드",
         "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
       },
       {
-        "term": "vix",
+        "term": "박시후",
         "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
       },
       {
-        "term": "어벤져스: 둠스데이",
+        "term": "문성고",
         "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
       },
       {
-        "term": "연차",
+        "term": "박상원",
         "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
       }
     ]
