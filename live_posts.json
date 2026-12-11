@@ -1,16 +1,22 @@
 {
   "ok": true,
-  "totalCount": 110,
+  "totalCount": 111,
   "posts": [
     {
+      "logNo": "224512883419",
+      "date": "55분 전",
+      "title": "예금자보호한도 1억 시대! 통장에 원금 딱 1억 넣으면 이자는 보호 못 받는 이유",
+      "url": "https://blog.naver.com/giraffemoneyroad/224512883419"
+    },
+    {
       "logNo": "224512631324",
-      "date": "33분 전",
+      "date": "5시간 전",
       "title": "겨울 실내 들어갈 때마다 안경 김서림, 비누·뜨거운 물로 닦으면 코팅 다 벗겨집니다",
       "url": "https://blog.naver.com/giraffemoneyroad/224512631324"
     },
     {
       "logNo": "224511521621",
-      "date": "22시간 전",
+      "date": "2026. 12. 10.",
       "title": "인덕션 상판 하얀 얼룩과 탄자국, 초록 수세미로 문질렀다가 후회하는 이유",
       "url": "https://blog.naver.com/giraffemoneyroad/224511521621"
     },
