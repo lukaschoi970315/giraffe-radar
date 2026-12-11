@@ -2,8 +2,8 @@
   "schemaVersion": 2,
   "longtailMode": true,
   "recommendedPace": "1일 1포스팅 (주 4~5개 고품질 발행)",
-  "generatedAt": "2026-12-11T21:12:20+09:00",
-  "nowKstDate": "2026-12-11",
+  "generatedAt": "2026-12-12T08:51:43+09:00",
+  "nowKstDate": "2026-12-12",
   "seasonWindow": "2026년 12월~1월 구글 1페이지 롱테일 윈도우",
   "rssUrl": "https://giraffe-choi.tistory.com/rss",
   "rssFetchStatus": "ok",
@@ -42,7 +42,7 @@
   },
   "sourcesSummary": {
     "googleTrendsKrFinanceCount": 0,
-    "googleNewsRecentCount": 19,
+    "googleNewsRecentCount": 18,
     "googleSuggestCount": 73,
     "daumSuggestCount": 28,
     "liveDiscoveredKept": 2,
@@ -495,9 +495,9 @@
         "cpcScore": 14,
         "seoOpportunityScore": 10
       },
-      "seasonLabel": "⏰ 12/31 마감 D-20",
+      "seasonLabel": "⏰ 12/31 마감 D-19",
       "trendEvidence": [
-        "구글 자동완성(isa 연금저축 전환)",
+        "구글 자동완성(isa 연금저축 전환 방법)",
         "최신뉴스 1건"
       ],
       "rank": 7
@@ -688,7 +688,7 @@
         "cpcScore": 9,
         "seoOpportunityScore": 10
       },
-      "seasonLabel": "⏰ 12/31 마감 D-20",
+      "seasonLabel": "⏰ 12/31 마감 D-19",
       "trendEvidence": [
         "구글 자동완성(고향사랑기부제 10만원 초과)",
         "최신뉴스 1건"
@@ -753,7 +753,7 @@
         "cpcScore": 14,
         "seoOpportunityScore": 10
       },
-      "seasonLabel": "⏰ 12/31 마감 D-20",
+      "seasonLabel": "⏰ 12/31 마감 D-19",
       "trendEvidence": [
         "구글 자동완성(미국주식 양도세 250만원)"
       ],
@@ -1725,12 +1725,12 @@
       {
         "keyword": "프리랜서종합소득세5월단순경비율기준경비율세금차이",
         "readableKeyword": "프리랜서 5월 종합소득세 단순경비율 vs 기준경비율 세금 차이",
-        "reason": "시즌 마감일(5/31) 경과 194일"
+        "reason": "시즌 마감일(5/31) 경과 195일"
       },
       {
         "keyword": "여름철에어컨전기요금누진세450kWh구간돌파시요금폭탄계산",
         "readableKeyword": "여름철 에어컨 전기요금 누진세 450kWh 돌파 시 요금 계산",
-        "reason": "시즌 마감일(8/31) 경과 102일"
+        "reason": "시즌 마감일(8/31) 경과 103일"
       }
     ],
     "ambiguousOrUnsafe": [
@@ -1838,43 +1838,43 @@
     "duplicateCandidates": [],
     "irrelevantTrends": [
       {
-        "term": "강호동",
+        "term": "vix",
         "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
       },
       {
-        "term": "kbl",
+        "term": "나스닥 100",
         "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
       },
       {
-        "term": "천천히 강렬하게",
+        "term": "상급종합병원",
         "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
       },
       {
-        "term": "차승원",
+        "term": "압구정 현대아파트",
         "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
       },
       {
-        "term": "서울 sk 대 부산 kcc",
+        "term": "mu",
         "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
       },
       {
-        "term": "birkenstock",
+        "term": "필라델피아 반도체 지수",
         "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
       },
       {
-        "term": "삼성 갤럭시 폴드",
+        "term": "gpt 6.3",
         "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
       },
       {
-        "term": "박시후",
+        "term": "심진화",
         "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
       },
       {
-        "term": "문성고",
+        "term": "이영애",
         "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
       },
       {
-        "term": "박상원",
+        "term": "청도군",
         "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
       }
     ]
