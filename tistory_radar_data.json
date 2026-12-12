@@ -2,7 +2,7 @@
   "schemaVersion": 2,
   "longtailMode": true,
   "recommendedPace": "1일 1포스팅 (주 4~5개 고품질 발행)",
-  "generatedAt": "2026-12-12T08:51:43+09:00",
+  "generatedAt": "2026-12-12T20:53:28+09:00",
   "nowKstDate": "2026-12-12",
   "seasonWindow": "2026년 12월~1월 구글 1페이지 롱테일 윈도우",
   "rssUrl": "https://giraffe-choi.tistory.com/rss",
@@ -42,7 +42,7 @@
   },
   "sourcesSummary": {
     "googleTrendsKrFinanceCount": 0,
-    "googleNewsRecentCount": 18,
+    "googleNewsRecentCount": 20,
     "googleSuggestCount": 73,
     "daumSuggestCount": 28,
     "liveDiscoveredKept": 2,
@@ -497,7 +497,7 @@
       },
       "seasonLabel": "⏰ 12/31 마감 D-19",
       "trendEvidence": [
-        "구글 자동완성(isa 연금저축 전환 방법)",
+        "구글 자동완성(isa 연금저축 전환)",
         "최신뉴스 1건"
       ],
       "rank": 7
@@ -1838,43 +1838,43 @@
     "duplicateCandidates": [],
     "irrelevantTrends": [
       {
-        "term": "vix",
+        "term": "하루",
         "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
       },
       {
-        "term": "나스닥 100",
+        "term": "도경완",
         "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
       },
       {
-        "term": "상급종합병원",
+        "term": "메이플 자유전직",
         "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
       },
       {
-        "term": "압구정 현대아파트",
+        "term": "icc cwc qualifiers playoff",
         "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
       },
       {
-        "term": "mu",
+        "term": "박현호",
         "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
       },
       {
-        "term": "필라델피아 반도체 지수",
+        "term": "풀무원",
         "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
       },
       {
-        "term": "gpt 6.3",
+        "term": "프랑스",
         "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
       },
       {
-        "term": "심진화",
+        "term": "이지호",
         "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
       },
       {
-        "term": "이영애",
+        "term": "인벤",
         "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
       },
       {
-        "term": "청도군",
+        "term": "광주",
         "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
       }
     ]
