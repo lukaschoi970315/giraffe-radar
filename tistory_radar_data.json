@@ -2,8 +2,8 @@
   "schemaVersion": 2,
   "longtailMode": true,
   "recommendedPace": "1일 1포스팅 (주 4~5개 고품질 발행)",
-  "generatedAt": "2026-12-12T20:53:28+09:00",
-  "nowKstDate": "2026-12-12",
+  "generatedAt": "2026-12-13T08:49:50+09:00",
+  "nowKstDate": "2026-12-13",
   "seasonWindow": "2026년 12월~1월 구글 1페이지 롱테일 윈도우",
   "rssUrl": "https://giraffe-choi.tistory.com/rss",
   "rssFetchStatus": "ok",
@@ -42,7 +42,7 @@
   },
   "sourcesSummary": {
     "googleTrendsKrFinanceCount": 0,
-    "googleNewsRecentCount": 20,
+    "googleNewsRecentCount": 19,
     "googleSuggestCount": 73,
     "daumSuggestCount": 28,
     "liveDiscoveredKept": 2,
@@ -495,7 +495,7 @@
         "cpcScore": 14,
         "seoOpportunityScore": 10
       },
-      "seasonLabel": "⏰ 12/31 마감 D-19",
+      "seasonLabel": "⏰ 12/31 마감 D-18",
       "trendEvidence": [
         "구글 자동완성(isa 연금저축 전환)",
         "최신뉴스 1건"
@@ -688,7 +688,7 @@
         "cpcScore": 9,
         "seoOpportunityScore": 10
       },
-      "seasonLabel": "⏰ 12/31 마감 D-19",
+      "seasonLabel": "⏰ 12/31 마감 D-18",
       "trendEvidence": [
         "구글 자동완성(고향사랑기부제 10만원 초과)",
         "최신뉴스 1건"
@@ -753,7 +753,7 @@
         "cpcScore": 14,
         "seoOpportunityScore": 10
       },
-      "seasonLabel": "⏰ 12/31 마감 D-19",
+      "seasonLabel": "⏰ 12/31 마감 D-18",
       "trendEvidence": [
         "구글 자동완성(미국주식 양도세 250만원)"
       ],
@@ -1725,12 +1725,12 @@
       {
         "keyword": "프리랜서종합소득세5월단순경비율기준경비율세금차이",
         "readableKeyword": "프리랜서 5월 종합소득세 단순경비율 vs 기준경비율 세금 차이",
-        "reason": "시즌 마감일(5/31) 경과 195일"
+        "reason": "시즌 마감일(5/31) 경과 196일"
       },
       {
         "keyword": "여름철에어컨전기요금누진세450kWh구간돌파시요금폭탄계산",
         "readableKeyword": "여름철 에어컨 전기요금 누진세 450kWh 돌파 시 요금 계산",
-        "reason": "시즌 마감일(8/31) 경과 103일"
+        "reason": "시즌 마감일(8/31) 경과 104일"
       }
     ],
     "ambiguousOrUnsafe": [
@@ -1838,43 +1838,43 @@
     "duplicateCandidates": [],
     "irrelevantTrends": [
       {
-        "term": "하루",
+        "term": "홍역",
         "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
       },
       {
-        "term": "도경완",
+        "term": "코디 폰세",
         "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
       },
       {
-        "term": "메이플 자유전직",
+        "term": "레알 베티스 대 라싱 산탄데르 순위",
         "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
       },
       {
-        "term": "icc cwc qualifiers playoff",
+        "term": "나는 solo, 그 후 사랑은 계속된다",
         "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
       },
       {
-        "term": "박현호",
+        "term": "징역형",
         "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
       },
       {
-        "term": "풀무원",
+        "term": "서울경제",
         "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
       },
       {
-        "term": "프랑스",
+        "term": "체포",
         "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
       },
       {
-        "term": "이지호",
+        "term": "메이저 리그 베이스볼",
         "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
       },
       {
-        "term": "인벤",
+        "term": "thứ hạng của man city gặp chelsea",
         "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
       },
       {
-        "term": "광주",
+        "term": "погода",
         "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
       }
     ]
