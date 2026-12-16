@@ -2,8 +2,8 @@
   "schemaVersion": 2,
   "longtailMode": true,
   "recommendedPace": "1일 1포스팅 (주 4~5개 고품질 발행)",
-  "generatedAt": "2026-12-16T20:31:45+09:00",
-  "nowKstDate": "2026-12-16",
+  "generatedAt": "2026-12-17T08:18:54+09:00",
+  "nowKstDate": "2026-12-17",
   "seasonWindow": "2026년 12월~1월 구글 1페이지 롱테일 윈도우",
   "rssUrl": "https://giraffe-choi.tistory.com/rss",
   "rssFetchStatus": "ok",
@@ -43,7 +43,7 @@
   "sourcesSummary": {
     "googleTrendsKrFinanceCount": 0,
     "googleNewsRecentCount": 12,
-    "googleSuggestCount": 73,
+    "googleSuggestCount": 72,
     "daumSuggestCount": 28,
     "liveDiscoveredKept": 2,
     "feedErrors": []
@@ -374,6 +374,68 @@
       "rank": 5
     },
     {
+      "keyword": "미국주식양도소득세250만원손익통산연말매도마감일",
+      "readableKeyword": "미국주식 양도세 250만 원 손익통산 연말 매도 마감일(T+1)",
+      "slug": "us-stock-tax-250m-loss-harvest-deadline",
+      "category": "📑 세무·절세",
+      "cpcUsd": "$2.20",
+      "cpcTier": "초고단가 S급",
+      "ctrScore": 98,
+      "searchVol": "9,500",
+      "competition": "낮음 (구글 1페이지 롱테일 공략)",
+      "compLevel": "low",
+      "badge": "12/31 결제 마감 · 미국 T+1일 결제 적용",
+      "targetAudience": "해외주식 수익 250만 원 초과 투자자",
+      "searchIntent": "계산·절세전략",
+      "longtailAngle": "한국 시간 기준 12월 마지막 매도 체결 시한과 손실 종목 매도-재매수 22% 절세액 계산",
+      "intentType": "계산·절세전략",
+      "isLongtail": true,
+      "hook": "미국주식 T+1일 결제 주기 적용 시 12월 31일 안에 체결되어야 하는 정확한 매도 마감일과 250만 원 기본공제·손실 상계 22% 절세 금액 계산",
+      "heroPhotoKey": "ts_us_stock_capital_gain_tax",
+      "titles": [
+        "미국주식 양도세 250만 원 공제 맞추는 12월 마지막 매도일(한국시간·T+1 결제)",
+        "수익 1,000만 원 + 손실 종목 -400만 원 손익통산하면 5월 세금 얼마 줄어들까?",
+        "양도세 아끼려다 배보다 배꼽? 손절 후 재매수 시 환전·거래수수료 손익분기 계산",
+        "증권사 두 곳에 계좌 나눠 쓸 때 양도소득세 250만 원 공제 한 번만 받는 주의사항",
+        "연간 250만 원 미만 수익인데도 5월 홈택스 양도세 확정신고를 해야 유리한 경우"
+      ],
+      "commaTags": "미국주식양도세마감일, 해외주식250만원공제, 미국주식손익통산, 해외주식T1결제, 양도세22퍼센트절세, 해외주식5월신고",
+      "metaDesc": "미국주식 T+1 결제일 기준 12월 연내 결제 마감 시한과 손익통산 매도·재매수 절세 금액(22%) 및 수수료 손익분기 계산을 구체적 금액 예시로 정리했습니다.",
+      "adTriggers": [
+        "해외주식 양도세 계산",
+        "미국주식 손익통산",
+        "증권사 수수료 비교",
+        "해외주식 절세"
+      ],
+      "activeMonths": "all",
+      "peakMonths": [
+        5,
+        11,
+        12
+      ],
+      "expiryMonthDay": [
+        12,
+        31
+      ],
+      "evergreen": true,
+      "suggestSeeds": [
+        "미국주식 양도세 250만원",
+        "해외주식 연말 매도일"
+      ],
+      "source": "curated_catalog",
+      "seoScore": 79,
+      "scoreBreakdown": {
+        "trendScore": 12,
+        "seasonScore": 25,
+        "intentScore": 18,
+        "cpcScore": 14,
+        "seoOpportunityScore": 10
+      },
+      "seasonLabel": "⏰ 12/31 마감 D-14",
+      "trendEvidence": [],
+      "rank": 6
+    },
+    {
       "keyword": "4세대실손전환후후회하는경우와6개월내철회조건",
       "readableKeyword": "4·5세대 실손 전환 후 후회하는 경우와 6개월 내 철회(원복) 조건",
       "slug": "silson-switch-regret-and-6month-cancel-rule",
@@ -432,7 +494,7 @@
       },
       "seasonLabel": "🔥 12월 핵심 시즌",
       "trendEvidence": [],
-      "rank": 6
+      "rank": 7
     },
     {
       "keyword": "전세보증보험HUG공시가126%초과거절시보증금반환대처",
@@ -493,7 +555,70 @@
       },
       "seasonLabel": "🔥 12월 핵심 시즌",
       "trendEvidence": [],
-      "rank": 7
+      "rank": 8
+    },
+    {
+      "keyword": "연말정산월세세액공제집주인동의없이현금영수증신청",
+      "readableKeyword": "월세 세액공제 집주인 동의 없이 현금영수증 신청",
+      "slug": "yearend-rent-tax-credit-no-landlord-consent",
+      "category": "📑 세무·절세",
+      "cpcUsd": "$2.05",
+      "cpcTier": "초고단가 S급",
+      "ctrScore": 98,
+      "searchVol": "9,200",
+      "competition": "낮음 (구글 1페이지 롱테일 공략)",
+      "compLevel": "low",
+      "badge": "총급여 8천만 이하 · 집주인 동의 불필요",
+      "targetAudience": "총급여 8천만 이하 무주택 월세 직장인",
+      "searchIntent": "예외·신청절차",
+      "longtailAngle": "특약 거부하는 집주인 눈치 안 보고 홈택스 현금영수증으로 공제·이사 후 경정청구하는 법",
+      "intentType": "예외·신청절차",
+      "isLongtail": true,
+      "hook": "총급여 8,000만 원 이하 무주택자가 임대인 동의 없이 홈택스 주택임차료 현금영수증으로 15~17% 세액공제받는 순서와 소득 8천 초과 시 대안 비교",
+      "heroPhotoKey": "monthly_rent_tax_credit_kr",
+      "titles": [
+        "집주인 동의 없어도 되는 월세 세액공제, 홈택스 현금영수증 신청 후 불이익 없을까?",
+        "총급여 5,500만·8,000만 원 구간별 월세 세액공제 실제 환급액 비교(17% vs 15%)",
+        "월세 세액공제 vs 현금영수증 소득공제, 연봉 8천만 원 초과자는 어떻게 해야 유리할까?",
+        "임대인이 '월세 공제 금지' 특약 넣었어도 효력 있을까? 이사 후 5년 내 경정청구",
+        "고시원·주거용 오피스텔·부모님 집 월세는 공제될까? 전입신고일 예외 기준"
+      ],
+      "commaTags": "월세세액공제집주인동의, 주택임차료현금영수증, 총급여8천만원월세, 월세경정청구5년, 무주택월세공제, 오피스텔월세세액공제",
+      "metaDesc": "임대인 동의 없이 신청하는 홈택스 월세 현금영수증 절차와 총급여 5,500만·8,000만 원 구간별 환급액(17%·15%), 이사 후 5년 내 경정청구 전략을 정리했습니다.",
+      "adTriggers": [
+        "월세 현금영수증 신고",
+        "무주택 월세 환급",
+        "월세 경정청구",
+        "총급여 8천만 공제"
+      ],
+      "activeMonths": "all",
+      "peakMonths": [
+        12,
+        1,
+        2,
+        5
+      ],
+      "expiryMonthDay": null,
+      "evergreen": true,
+      "suggestSeeds": [
+        "월세 세액공제 집주인 동의",
+        "월세 현금영수증 신청"
+      ],
+      "source": "curated_catalog",
+      "seoScore": 77,
+      "scoreBreakdown": {
+        "trendScore": 12,
+        "seasonScore": 24,
+        "intentScore": 18,
+        "cpcScore": 13,
+        "seoOpportunityScore": 10
+      },
+      "seasonLabel": "🔥 12월 핵심 시즌",
+      "trendEvidence": [
+        "구글 자동완성(연말정산 월세 집주인)",
+        "최신뉴스 1건"
+      ],
+      "rank": 9
     },
     {
       "keyword": "고향사랑기부제10만원초과기부시연봉별환급손익계산",
@@ -557,76 +682,12 @@
         "cpcScore": 9,
         "seoOpportunityScore": 10
       },
-      "seasonLabel": "⏰ 12/31 마감 D-15",
+      "seasonLabel": "⏰ 12/31 마감 D-14",
       "trendEvidence": [
         "구글 자동완성(고향사랑기부제 10만원 초과)",
-        "최신뉴스 1건"
+        "최신뉴스 2건"
       ],
-      "rank": 8
-    },
-    {
-      "keyword": "미국주식양도소득세250만원손익통산연말매도마감일",
-      "readableKeyword": "미국주식 양도세 250만 원 손익통산 연말 매도 마감일(T+1)",
-      "slug": "us-stock-tax-250m-loss-harvest-deadline",
-      "category": "📑 세무·절세",
-      "cpcUsd": "$2.20",
-      "cpcTier": "초고단가 S급",
-      "ctrScore": 98,
-      "searchVol": "9,500",
-      "competition": "낮음 (구글 1페이지 롱테일 공략)",
-      "compLevel": "low",
-      "badge": "12/31 결제 마감 · 미국 T+1일 결제 적용",
-      "targetAudience": "해외주식 수익 250만 원 초과 투자자",
-      "searchIntent": "계산·절세전략",
-      "longtailAngle": "한국 시간 기준 12월 마지막 매도 체결 시한과 손실 종목 매도-재매수 22% 절세액 계산",
-      "intentType": "계산·절세전략",
-      "isLongtail": true,
-      "hook": "미국주식 T+1일 결제 주기 적용 시 12월 31일 안에 체결되어야 하는 정확한 매도 마감일과 250만 원 기본공제·손실 상계 22% 절세 금액 계산",
-      "heroPhotoKey": "ts_us_stock_capital_gain_tax",
-      "titles": [
-        "미국주식 양도세 250만 원 공제 맞추는 12월 마지막 매도일(한국시간·T+1 결제)",
-        "수익 1,000만 원 + 손실 종목 -400만 원 손익통산하면 5월 세금 얼마 줄어들까?",
-        "양도세 아끼려다 배보다 배꼽? 손절 후 재매수 시 환전·거래수수료 손익분기 계산",
-        "증권사 두 곳에 계좌 나눠 쓸 때 양도소득세 250만 원 공제 한 번만 받는 주의사항",
-        "연간 250만 원 미만 수익인데도 5월 홈택스 양도세 확정신고를 해야 유리한 경우"
-      ],
-      "commaTags": "미국주식양도세마감일, 해외주식250만원공제, 미국주식손익통산, 해외주식T1결제, 양도세22퍼센트절세, 해외주식5월신고",
-      "metaDesc": "미국주식 T+1 결제일 기준 12월 연내 결제 마감 시한과 손익통산 매도·재매수 절세 금액(22%) 및 수수료 손익분기 계산을 구체적 금액 예시로 정리했습니다.",
-      "adTriggers": [
-        "해외주식 양도세 계산",
-        "미국주식 손익통산",
-        "증권사 수수료 비교",
-        "해외주식 절세"
-      ],
-      "activeMonths": "all",
-      "peakMonths": [
-        5,
-        11,
-        12
-      ],
-      "expiryMonthDay": [
-        12,
-        31
-      ],
-      "evergreen": true,
-      "suggestSeeds": [
-        "미국주식 양도세 250만원",
-        "해외주식 연말 매도일"
-      ],
-      "source": "curated_catalog",
-      "seoScore": 75,
-      "scoreBreakdown": {
-        "trendScore": 8,
-        "seasonScore": 25,
-        "intentScore": 18,
-        "cpcScore": 14,
-        "seoOpportunityScore": 10
-      },
-      "seasonLabel": "⏰ 12/31 마감 D-15",
-      "trendEvidence": [
-        "구글 자동완성(미국주식 양도세 250만원)"
-      ],
-      "rank": 9
+      "rank": 10
     },
     {
       "keyword": "중개형ISA3년만기연금저축전환300만원추가세액공제조건",
@@ -687,11 +748,11 @@
         "cpcScore": 14,
         "seoOpportunityScore": 10
       },
-      "seasonLabel": "⏰ 12/31 마감 D-15",
+      "seasonLabel": "⏰ 12/31 마감 D-14",
       "trendEvidence": [
         "구글 자동완성(isa 연금저축 전환)"
       ],
-      "rank": 10
+      "rank": 11
     },
     {
       "keyword": "임금피크제직전DC형전환시점퇴직금손해계산기준",
@@ -751,7 +812,7 @@
       },
       "seasonLabel": "🔥 12월 핵심 시즌",
       "trendEvidence": [],
-      "rank": 11
+      "rank": 12
     },
     {
       "keyword": "국민연금임의계속가입자격",
@@ -803,7 +864,7 @@
         "구글 자동완성(임의계속가입제도)",
         "다음 자동완성(국민연금 임의계속가입제도)"
       ],
-      "rank": 12
+      "rank": 13
     },
     {
       "keyword": "건강보험피부양자탈락기준소득2000만원재산54억예외계산",
@@ -863,68 +924,6 @@
       "seasonLabel": "🔥 12월 핵심 시즌",
       "trendEvidence": [
         "구글 자동완성(건강보험 피부양자 2000만원)"
-      ],
-      "rank": 13
-    },
-    {
-      "keyword": "연말정산월세세액공제집주인동의없이현금영수증신청",
-      "readableKeyword": "월세 세액공제 집주인 동의 없이 현금영수증 신청",
-      "slug": "yearend-rent-tax-credit-no-landlord-consent",
-      "category": "📑 세무·절세",
-      "cpcUsd": "$2.05",
-      "cpcTier": "초고단가 S급",
-      "ctrScore": 98,
-      "searchVol": "9,200",
-      "competition": "낮음 (구글 1페이지 롱테일 공략)",
-      "compLevel": "low",
-      "badge": "총급여 8천만 이하 · 집주인 동의 불필요",
-      "targetAudience": "총급여 8천만 이하 무주택 월세 직장인",
-      "searchIntent": "예외·신청절차",
-      "longtailAngle": "특약 거부하는 집주인 눈치 안 보고 홈택스 현금영수증으로 공제·이사 후 경정청구하는 법",
-      "intentType": "예외·신청절차",
-      "isLongtail": true,
-      "hook": "총급여 8,000만 원 이하 무주택자가 임대인 동의 없이 홈택스 주택임차료 현금영수증으로 15~17% 세액공제받는 순서와 소득 8천 초과 시 대안 비교",
-      "heroPhotoKey": "monthly_rent_tax_credit_kr",
-      "titles": [
-        "집주인 동의 없어도 되는 월세 세액공제, 홈택스 현금영수증 신청 후 불이익 없을까?",
-        "총급여 5,500만·8,000만 원 구간별 월세 세액공제 실제 환급액 비교(17% vs 15%)",
-        "월세 세액공제 vs 현금영수증 소득공제, 연봉 8천만 원 초과자는 어떻게 해야 유리할까?",
-        "임대인이 '월세 공제 금지' 특약 넣었어도 효력 있을까? 이사 후 5년 내 경정청구",
-        "고시원·주거용 오피스텔·부모님 집 월세는 공제될까? 전입신고일 예외 기준"
-      ],
-      "commaTags": "월세세액공제집주인동의, 주택임차료현금영수증, 총급여8천만원월세, 월세경정청구5년, 무주택월세공제, 오피스텔월세세액공제",
-      "metaDesc": "임대인 동의 없이 신청하는 홈택스 월세 현금영수증 절차와 총급여 5,500만·8,000만 원 구간별 환급액(17%·15%), 이사 후 5년 내 경정청구 전략을 정리했습니다.",
-      "adTriggers": [
-        "월세 현금영수증 신고",
-        "무주택 월세 환급",
-        "월세 경정청구",
-        "총급여 8천만 공제"
-      ],
-      "activeMonths": "all",
-      "peakMonths": [
-        12,
-        1,
-        2,
-        5
-      ],
-      "expiryMonthDay": null,
-      "evergreen": true,
-      "suggestSeeds": [
-        "월세 세액공제 집주인 동의",
-        "월세 현금영수증 신청"
-      ],
-      "source": "curated_catalog",
-      "seoScore": 73,
-      "scoreBreakdown": {
-        "trendScore": 8,
-        "seasonScore": 24,
-        "intentScore": 18,
-        "cpcScore": 13,
-        "seoOpportunityScore": 10
-      },
-      "seasonLabel": "🔥 12월 핵심 시즌",
-      "trendEvidence": [
-        "구글 자동완성(연말정산 월세 집주인)"
       ],
       "rank": 14
     },
@@ -1174,8 +1173,8 @@
       "rank": 18
     },
     {
-      "keyword": "임의계속가입신청방법",
-      "readableKeyword": "임의계속가입 신청방법",
+      "keyword": "임의계속가입제도신청방법",
+      "readableKeyword": "임의계속가입제도 신청방법",
       "slug": "nhis-voluntary-longtail",
       "category": "📱 통신·생활비",
       "cpcUsd": "$1.65",
@@ -1190,20 +1189,20 @@
       "longtailAngle": "구체적 금액·예외 조건으로 1페이지를 노리는 롱테일 주제(상황별 대처)",
       "intentType": "상황별 대처",
       "isLongtail": true,
-      "hook": "'임의계속가입 신청방법' 실제 조건별 계산 예시와 손해 보는 예외 기준, 문제 해결 순서를 정리한 롱테일 초안",
+      "hook": "'임의계속가입제도 신청방법' 실제 조건별 계산 예시와 손해 보는 예외 기준, 문제 해결 순서를 정리한 롱테일 초안",
       "heroPhotoKey": "",
       "titles": [
-        "임의계속가입 신청방법, 내 소득·상황에서 실제로 얼마 차이 날까? 계산 기준",
-        "임의계속가입 신청방법 몰라서 손해 보거나 불리해지는 예외 조건 3가지",
-        "임의계속가입 신청방법 비대면 조회·신청 순서와 꼭 확인할 현실 포인트",
-        "임의계속가입 신청방법 조건별 유불리 비교, 전환·신청 전 체크 기준",
-        "임의계속가입 신청방법 자주 묻는 예외 질문 3가지, 헷갈리는 부분만 정리"
+        "임의계속가입제도 신청방법, 내 소득·상황에서 실제로 얼마 차이 날까? 계산 기준",
+        "임의계속가입제도 신청방법 몰라서 손해 보거나 불리해지는 예외 조건 3가지",
+        "임의계속가입제도 신청방법 비대면 조회·신청 순서와 꼭 확인할 현실 포인트",
+        "임의계속가입제도 신청방법 조건별 유불리 비교, 전환·신청 전 체크 기준",
+        "임의계속가입제도 신청방법 자주 묻는 예외 질문 3가지, 헷갈리는 부분만 정리"
       ],
-      "commaTags": "임의계속가입신청방법, 임의계속가입 신청방법, 임의계속가입신청방법계산, 임의계속가입신청방법예외",
-      "metaDesc": "구체적인 검색 의도에 맞춘 임의계속가입 신청방법 계산 예시, 불리한 예외 조건 및 실전 대처 순서를 정리했습니다.",
+      "commaTags": "임의계속가입제도신청방법, 임의계속가입제도 신청방법, 임의계속가입제도신청방법계산, 임의계속가입제도신청방법예외",
+      "metaDesc": "구체적인 검색 의도에 맞춘 임의계속가입제도 신청방법 계산 예시, 불리한 예외 조건 및 실전 대처 순서를 정리했습니다.",
       "adTriggers": [
-        "임의계속가입 신청방법 계산",
-        "임의계속가입 신청방법 예외",
+        "임의계속가입제도 신청방법 계산",
+        "임의계속가입제도 신청방법 예외",
         "손익 비교"
       ],
       "activeMonths": "all",
@@ -1221,7 +1220,7 @@
       "seasonLabel": "📌 상시 롱테일",
       "trendEvidence": [
         "구글 자동완성(임의계속가입제도)",
-        "다음 자동완성(건강보험 임의계속가입신청방법)"
+        "다음 자동완성(국민연금 임의계속가입제도)"
       ],
       "rank": 19
     },
@@ -1721,12 +1720,12 @@
       {
         "keyword": "프리랜서종합소득세5월단순경비율기준경비율세금차이",
         "readableKeyword": "프리랜서 5월 종합소득세 단순경비율 vs 기준경비율 세금 차이",
-        "reason": "시즌 마감일(5/31) 경과 199일"
+        "reason": "시즌 마감일(5/31) 경과 200일"
       },
       {
         "keyword": "여름철에어컨전기요금누진세450kWh구간돌파시요금폭탄계산",
         "readableKeyword": "여름철 에어컨 전기요금 누진세 450kWh 돌파 시 요금 계산",
-        "reason": "시즌 마감일(8/31) 경과 107일"
+        "reason": "시즌 마감일(8/31) 경과 108일"
       }
     ],
     "ambiguousOrUnsafe": [
@@ -1796,11 +1795,6 @@
         "source": "suggest"
       },
       {
-        "keyword": "미국주식 양도세 250만원",
-        "reason": "검색 의도(조건·비교·계산·환급·신청) 불명확",
-        "source": "suggest"
-      },
-      {
         "keyword": "isa 연금저축 전환 디시",
         "reason": "비정보성·단발잡음 키워드",
         "source": "suggest"
@@ -1829,48 +1823,53 @@
         "keyword": "중도퇴사자 연말정산 의무",
         "reason": "검색 의도(조건·비교·계산·환급·신청) 불명확",
         "source": "suggest"
+      },
+      {
+        "keyword": "중도퇴사자 연말정산 5월",
+        "reason": "검색 의도(조건·비교·계산·환급·신청) 불명확",
+        "source": "suggest"
       }
     ],
     "duplicateCandidates": [],
     "irrelevantTrends": [
       {
-        "term": "한강 벨트",
+        "term": "필라델피아 반도체 지수",
         "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
       },
       {
-        "term": "스파이더맨",
+        "term": "비야 디",
         "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
       },
       {
-        "term": "신현송",
+        "term": "셀트리온",
         "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
       },
       {
-        "term": "부산 kcc 대 안양 정관장",
+        "term": "오커스",
         "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
       },
       {
-        "term": "배구",
+        "term": "weather",
         "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
       },
       {
-        "term": "persija jakarta vs madura united",
+        "term": "변호사",
         "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
       },
       {
-        "term": "강백호",
+        "term": "arosa vs atlético",
         "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
       },
       {
-        "term": "한준호 행정안전부 장관 임명 강행과 여야 대치 상황에 대한 최신 소식을 알려줘",
+        "term": "맥도날드",
         "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
       },
       {
-        "term": "밍크고래",
+        "term": "한화솔루션",
         "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
       },
       {
-        "term": "노종면",
+        "term": "คริสตัลพาเลซ พบ ซันเดอร์แลนด์",
         "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
       }
     ]
