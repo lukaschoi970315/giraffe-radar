@@ -2,7 +2,7 @@
   "schemaVersion": 2,
   "longtailMode": true,
   "recommendedPace": "1일 1포스팅 (주 4~5개 고품질 발행)",
-  "generatedAt": "2026-12-18T08:18:30+09:00",
+  "generatedAt": "2026-12-18T20:24:38+09:00",
   "nowKstDate": "2026-12-18",
   "seasonWindow": "2026년 12월~1월 구글 1페이지 롱테일 윈도우",
   "rssUrl": "https://giraffe-choi.tistory.com/rss",
@@ -42,15 +42,11 @@
   },
   "sourcesSummary": {
     "googleTrendsKrFinanceCount": 0,
-    "googleNewsRecentCount": 0,
-    "googleSuggestCount": 63,
+    "googleNewsRecentCount": 14,
+    "googleSuggestCount": 73,
     "daumSuggestCount": 28,
     "liveDiscoveredKept": 2,
-    "feedErrors": [
-      "google_news:The read operation timed out",
-      "google_news:HTTP Error 503: Service Unavailable",
-      "google_news:The read operation timed out"
-    ]
+    "feedErrors": []
   },
   "keywords": [
     {
@@ -440,6 +436,72 @@
       "rank": 6
     },
     {
+      "keyword": "중개형ISA3년만기연금저축전환300만원추가세액공제조건",
+      "readableKeyword": "중개형 ISA 3년 만기 연금저축 전환(300만 원 추가 세액공제)",
+      "slug": "isa-3year-maturity-pension-transfer-300m",
+      "category": "📑 세무·절세",
+      "cpcUsd": "$2.10",
+      "cpcTier": "초고단가 S급",
+      "ctrScore": 97,
+      "searchVol": "7,100",
+      "competition": "낮음 (구글 1페이지 롱테일 공략)",
+      "compLevel": "low",
+      "badge": "만기 60일 이내 · 기존 900만 한도 + 300만 추가",
+      "targetAudience": "ISA 3년 만기 도래자·연금 추가 공제 희망자",
+      "searchIntent": "계산·절세전략",
+      "longtailAngle": "만기 해지일로부터 60일 시한과 전환액 10%(최대 300만) 추가 16.5% 환급 vs 손실 종목 처리",
+      "intentType": "계산·절세전략",
+      "isLongtail": true,
+      "hook": "중개형 ISA 의무가입 3년 만기 후 60일 이내 연금저축·IRP로 이체 시 전환금의 10%(최대 300만 원) 추가 세액공제로 49.5만 원 더 돌려받는 조건",
+      "heroPhotoKey": "dividend_stock_calendar_kr",
+      "titles": [
+        "ISA 3년 만기 후 60일 내 연금저축 전환하면 최대 49.5만 원 더 환급받는 계산법",
+        "ISA 만기 해지 vs 연장(풍차돌리기), 연금 900만 원 이미 채운 사람에게 유리한 선택",
+        "ISA 전환 시 주의할 점: 원금 2,000만 원 vs 3,000만 원 중 얼마를 옮겨야 딱 맞을까?",
+        "ISA 계좌 안에 손실 난 ETF·배당주가 섞여 있을 때 만기 정산 손익통산 체크포인트",
+        "만기 해지 60일 넘기면 추가 공제 0원! 증권사 앱에서 비대면 전환 신청하는 순서"
+      ],
+      "commaTags": "ISA만기연금전환, ISA300만원추가세액공제, ISA3년만기60일, ISA연금저축이체, 49만5천원환급, 중개형ISA풍차돌리기",
+      "metaDesc": "중개형 ISA 3년 만기 해지 후 60일 이내 연금계좌 전환 시 추가 세액공제(전환액 10%, 최대 300만 원) 계산과 만기 연장 vs 전환 유불리를 정리했습니다.",
+      "adTriggers": [
+        "ISA 만기 전환",
+        "연금저축 300만 추가공제",
+        "중개형 ISA 비과세",
+        "연금계좌 이체"
+      ],
+      "activeMonths": "all",
+      "peakMonths": [
+        11,
+        12,
+        1,
+        3
+      ],
+      "expiryMonthDay": [
+        12,
+        31
+      ],
+      "evergreen": true,
+      "suggestSeeds": [
+        "ISA 연금저축 전환 300만원",
+        "ISA 3년 만기"
+      ],
+      "source": "curated_catalog",
+      "seoScore": 79,
+      "scoreBreakdown": {
+        "trendScore": 12,
+        "seasonScore": 25,
+        "intentScore": 18,
+        "cpcScore": 14,
+        "seoOpportunityScore": 10
+      },
+      "seasonLabel": "⏰ 12/31 마감 D-13",
+      "trendEvidence": [
+        "구글 자동완성(isa 연금저축 전환)",
+        "최신뉴스 1건"
+      ],
+      "rank": 7
+    },
+    {
       "keyword": "4세대실손전환후후회하는경우와6개월내철회조건",
       "readableKeyword": "4·5세대 실손 전환 후 후회하는 경우와 6개월 내 철회(원복) 조건",
       "slug": "silson-switch-regret-and-6month-cancel-rule",
@@ -498,7 +560,7 @@
       },
       "seasonLabel": "🔥 12월 핵심 시즌",
       "trendEvidence": [],
-      "rank": 7
+      "rank": 8
     },
     {
       "keyword": "전세보증보험HUG공시가126%초과거절시보증금반환대처",
@@ -559,7 +621,76 @@
       },
       "seasonLabel": "🔥 12월 핵심 시즌",
       "trendEvidence": [],
-      "rank": 8
+      "rank": 9
+    },
+    {
+      "keyword": "고향사랑기부제10만원초과기부시연봉별환급손익계산",
+      "readableKeyword": "고향사랑기부제 10만 원 vs 20만 원 연봉별 실제 손익 계산",
+      "slug": "hometown-donation-100k-200k-salary-calc",
+      "category": "📑 세무·절세",
+      "cpcUsd": "$1.60",
+      "cpcTier": "고단가 A급",
+      "ctrScore": 96,
+      "searchVol": "6,400",
+      "competition": "낮음 (구글 1페이지 롱테일 공략)",
+      "compLevel": "low",
+      "badge": "12/31 마감 · 결정세액 0원 시 0원 환급 주의",
+      "targetAudience": "연말 세액공제 찾는 직장인(결정세액 확인)",
+      "searchIntent": "계산·환급",
+      "longtailAngle": "10만 원(100%) vs 20만 원(44% 적용 구간) 실제 순수 이득 및 결정세액 부족자 주의 기준",
+      "intentType": "계산·환급",
+      "isLongtail": true,
+      "hook": "연말정산 마감 전 고향사랑기부제 10만 원(100% 공제+3만 답례품)과 10만 초과~20만 원(44% 공제) 구간별 실제 환급 손익 및 결정세액 0원자 불리 조건",
+      "heroPhotoKey": "ts_yearend_parent_consent_3",
+      "titles": [
+        "고향사랑기부제 10만 원 vs 20만 원, 실제 내 통장 순이익 얼마 차이 날까?",
+        "고향사랑기부금 냈는데 환급금 0원인 사람 특징! 결정세액 10만 원 미만 확인법",
+        "주민등록상 거주지에는 기부 금지! 직장·고향 헷갈려 취소되는 실수 피하기",
+        "12월 31일 몇 시까지 결제해야 올해분 인정될까? 포인트·답례품 유효기간 기준",
+        "결정세액 이미 다 채운 신입사원·저연봉자가 고향사랑기부 대신 챙길 항목"
+      ],
+      "commaTags": "고향사랑기부제20만원, 고향사랑기부제44퍼센트, 결정세액부족주의, 10만원세액공제, 고향사랑e음마감, 연말정산결정세액",
+      "metaDesc": "고향사랑기부제 10만 원 전액 공제와 20만 원(초과분 44% 특례) 구간의 실제 손익 계산 및 결정세액이 적어 오히려 손해 보는 경우를 수치로 정리했습니다.",
+      "adTriggers": [
+        "고향사랑기부제 세액공제",
+        "결정세액 조회",
+        "연말정산 추가 환급",
+        "고향사랑e음 신청"
+      ],
+      "activeMonths": [
+        10,
+        11,
+        12,
+        1
+      ],
+      "peakMonths": [
+        11,
+        12
+      ],
+      "expiryMonthDay": [
+        12,
+        31
+      ],
+      "evergreen": true,
+      "suggestSeeds": [
+        "고향사랑기부제 20만원",
+        "고향사랑기부제 손익"
+      ],
+      "source": "curated_catalog",
+      "seoScore": 76,
+      "scoreBreakdown": {
+        "trendScore": 12,
+        "seasonScore": 25,
+        "intentScore": 20,
+        "cpcScore": 9,
+        "seoOpportunityScore": 10
+      },
+      "seasonLabel": "⏰ 12/31 마감 D-13",
+      "trendEvidence": [
+        "구글 자동완성(고향사랑기부제 10만원 초과)",
+        "최신뉴스 2건"
+      ],
+      "rank": 10
     },
     {
       "keyword": "미국주식양도소득세250만원손익통산연말매도마감일",
@@ -623,72 +754,7 @@
       "trendEvidence": [
         "구글 자동완성(미국주식 양도세 250만원)"
       ],
-      "rank": 9
-    },
-    {
-      "keyword": "중개형ISA3년만기연금저축전환300만원추가세액공제조건",
-      "readableKeyword": "중개형 ISA 3년 만기 연금저축 전환(300만 원 추가 세액공제)",
-      "slug": "isa-3year-maturity-pension-transfer-300m",
-      "category": "📑 세무·절세",
-      "cpcUsd": "$2.10",
-      "cpcTier": "초고단가 S급",
-      "ctrScore": 97,
-      "searchVol": "7,100",
-      "competition": "낮음 (구글 1페이지 롱테일 공략)",
-      "compLevel": "low",
-      "badge": "만기 60일 이내 · 기존 900만 한도 + 300만 추가",
-      "targetAudience": "ISA 3년 만기 도래자·연금 추가 공제 희망자",
-      "searchIntent": "계산·절세전략",
-      "longtailAngle": "만기 해지일로부터 60일 시한과 전환액 10%(최대 300만) 추가 16.5% 환급 vs 손실 종목 처리",
-      "intentType": "계산·절세전략",
-      "isLongtail": true,
-      "hook": "중개형 ISA 의무가입 3년 만기 후 60일 이내 연금저축·IRP로 이체 시 전환금의 10%(최대 300만 원) 추가 세액공제로 49.5만 원 더 돌려받는 조건",
-      "heroPhotoKey": "dividend_stock_calendar_kr",
-      "titles": [
-        "ISA 3년 만기 후 60일 내 연금저축 전환하면 최대 49.5만 원 더 환급받는 계산법",
-        "ISA 만기 해지 vs 연장(풍차돌리기), 연금 900만 원 이미 채운 사람에게 유리한 선택",
-        "ISA 전환 시 주의할 점: 원금 2,000만 원 vs 3,000만 원 중 얼마를 옮겨야 딱 맞을까?",
-        "ISA 계좌 안에 손실 난 ETF·배당주가 섞여 있을 때 만기 정산 손익통산 체크포인트",
-        "만기 해지 60일 넘기면 추가 공제 0원! 증권사 앱에서 비대면 전환 신청하는 순서"
-      ],
-      "commaTags": "ISA만기연금전환, ISA300만원추가세액공제, ISA3년만기60일, ISA연금저축이체, 49만5천원환급, 중개형ISA풍차돌리기",
-      "metaDesc": "중개형 ISA 3년 만기 해지 후 60일 이내 연금계좌 전환 시 추가 세액공제(전환액 10%, 최대 300만 원) 계산과 만기 연장 vs 전환 유불리를 정리했습니다.",
-      "adTriggers": [
-        "ISA 만기 전환",
-        "연금저축 300만 추가공제",
-        "중개형 ISA 비과세",
-        "연금계좌 이체"
-      ],
-      "activeMonths": "all",
-      "peakMonths": [
-        11,
-        12,
-        1,
-        3
-      ],
-      "expiryMonthDay": [
-        12,
-        31
-      ],
-      "evergreen": true,
-      "suggestSeeds": [
-        "ISA 연금저축 전환 300만원",
-        "ISA 3년 만기"
-      ],
-      "source": "curated_catalog",
-      "seoScore": 75,
-      "scoreBreakdown": {
-        "trendScore": 8,
-        "seasonScore": 25,
-        "intentScore": 18,
-        "cpcScore": 14,
-        "seoOpportunityScore": 10
-      },
-      "seasonLabel": "⏰ 12/31 마감 D-13",
-      "trendEvidence": [
-        "구글 자동완성(isa 연금저축 전환)"
-      ],
-      "rank": 10
+      "rank": 11
     },
     {
       "keyword": "임금피크제직전DC형전환시점퇴직금손해계산기준",
@@ -748,7 +814,7 @@
       },
       "seasonLabel": "🔥 12월 핵심 시즌",
       "trendEvidence": [],
-      "rank": 11
+      "rank": 12
     },
     {
       "keyword": "국민연금임의계속가입자격",
@@ -800,7 +866,7 @@
         "구글 자동완성(임의계속가입제도)",
         "다음 자동완성(국민연금 임의계속가입제도)"
       ],
-      "rank": 12
+      "rank": 13
     },
     {
       "keyword": "연말정산월세세액공제집주인동의없이현금영수증신청",
@@ -862,7 +928,7 @@
       "trendEvidence": [
         "구글 자동완성(연말정산 월세 집주인)"
       ],
-      "rank": 13
+      "rank": 14
     },
     {
       "keyword": "신용카드체크카드소득공제연봉별황금비율계산",
@@ -927,74 +993,6 @@
       },
       "seasonLabel": "🔥 12월 핵심 시즌",
       "trendEvidence": [],
-      "rank": 14
-    },
-    {
-      "keyword": "고향사랑기부제10만원초과기부시연봉별환급손익계산",
-      "readableKeyword": "고향사랑기부제 10만 원 vs 20만 원 연봉별 실제 손익 계산",
-      "slug": "hometown-donation-100k-200k-salary-calc",
-      "category": "📑 세무·절세",
-      "cpcUsd": "$1.60",
-      "cpcTier": "고단가 A급",
-      "ctrScore": 96,
-      "searchVol": "6,400",
-      "competition": "낮음 (구글 1페이지 롱테일 공략)",
-      "compLevel": "low",
-      "badge": "12/31 마감 · 결정세액 0원 시 0원 환급 주의",
-      "targetAudience": "연말 세액공제 찾는 직장인(결정세액 확인)",
-      "searchIntent": "계산·환급",
-      "longtailAngle": "10만 원(100%) vs 20만 원(44% 적용 구간) 실제 순수 이득 및 결정세액 부족자 주의 기준",
-      "intentType": "계산·환급",
-      "isLongtail": true,
-      "hook": "연말정산 마감 전 고향사랑기부제 10만 원(100% 공제+3만 답례품)과 10만 초과~20만 원(44% 공제) 구간별 실제 환급 손익 및 결정세액 0원자 불리 조건",
-      "heroPhotoKey": "ts_yearend_parent_consent_3",
-      "titles": [
-        "고향사랑기부제 10만 원 vs 20만 원, 실제 내 통장 순이익 얼마 차이 날까?",
-        "고향사랑기부금 냈는데 환급금 0원인 사람 특징! 결정세액 10만 원 미만 확인법",
-        "주민등록상 거주지에는 기부 금지! 직장·고향 헷갈려 취소되는 실수 피하기",
-        "12월 31일 몇 시까지 결제해야 올해분 인정될까? 포인트·답례품 유효기간 기준",
-        "결정세액 이미 다 채운 신입사원·저연봉자가 고향사랑기부 대신 챙길 항목"
-      ],
-      "commaTags": "고향사랑기부제20만원, 고향사랑기부제44퍼센트, 결정세액부족주의, 10만원세액공제, 고향사랑e음마감, 연말정산결정세액",
-      "metaDesc": "고향사랑기부제 10만 원 전액 공제와 20만 원(초과분 44% 특례) 구간의 실제 손익 계산 및 결정세액이 적어 오히려 손해 보는 경우를 수치로 정리했습니다.",
-      "adTriggers": [
-        "고향사랑기부제 세액공제",
-        "결정세액 조회",
-        "연말정산 추가 환급",
-        "고향사랑e음 신청"
-      ],
-      "activeMonths": [
-        10,
-        11,
-        12,
-        1
-      ],
-      "peakMonths": [
-        11,
-        12
-      ],
-      "expiryMonthDay": [
-        12,
-        31
-      ],
-      "evergreen": true,
-      "suggestSeeds": [
-        "고향사랑기부제 20만원",
-        "고향사랑기부제 손익"
-      ],
-      "source": "curated_catalog",
-      "seoScore": 72,
-      "scoreBreakdown": {
-        "trendScore": 8,
-        "seasonScore": 25,
-        "intentScore": 20,
-        "cpcScore": 9,
-        "seoOpportunityScore": 10
-      },
-      "seasonLabel": "⏰ 12/31 마감 D-13",
-      "trendEvidence": [
-        "구글 자동완성(고향사랑기부제 10만원 초과)"
-      ],
       "rank": 15
     },
     {
@@ -1686,6 +1684,11 @@
         "source": "suggest"
       },
       {
+        "keyword": "의료비 세액공제 실손의료보험금",
+        "reason": "대형 포괄 키워드 (구글 1페이지 공략 불리 · 구체적 조건/상황 롱테일 필요)",
+        "source": "suggest"
+      },
+      {
         "keyword": "연말정산 부모님 소득 기준",
         "reason": "대형 포괄 키워드 (구글 1페이지 공략 불리 · 구체적 조건/상황 롱테일 필요)",
         "source": "suggest"
@@ -1707,6 +1710,11 @@
       },
       {
         "keyword": "자동차세 연납 환급 방법",
+        "reason": "대형 포괄 키워드 (구글 1페이지 공략 불리 · 구체적 조건/상황 롱테일 필요)",
+        "source": "suggest"
+      },
+      {
+        "keyword": "의료비 세액공제 실손",
         "reason": "대형 포괄 키워드 (구글 1페이지 공략 불리 · 구체적 조건/상황 롱테일 필요)",
         "source": "suggest"
       }
@@ -1745,8 +1753,18 @@
         "source": "suggest"
       },
       {
+        "keyword": "중도퇴사자 연말정산 지급명세서 제출",
+        "reason": "검색 의도(조건·비교·계산·환급·신청) 불명확",
+        "source": "suggest"
+      },
+      {
         "keyword": "연말정산 소득있는 부모님 의료비",
         "reason": "검색 의도(조건·비교·계산·환급·신청) 불명확",
+        "source": "suggest"
+      },
+      {
+        "keyword": "isa 만기 연금저축 전환 디시",
+        "reason": "비정보성·단발잡음 키워드",
         "source": "suggest"
       },
       {
@@ -1775,6 +1793,11 @@
         "source": "suggest"
       },
       {
+        "keyword": "중도퇴사자 연말정산 부양가족",
+        "reason": "검색 의도(조건·비교·계산·환급·신청) 불명확",
+        "source": "suggest"
+      },
+      {
         "keyword": "중도퇴사자 연말정산 신고기간",
         "reason": "검색 의도(조건·비교·계산·환급·신청) 불명확",
         "source": "suggest"
@@ -1790,81 +1813,66 @@
         "source": "suggest"
       },
       {
+        "keyword": "중도퇴사자 연말정산 홈택스",
+        "reason": "검색 의도(조건·비교·계산·환급·신청) 불명확",
+        "source": "suggest"
+      },
+      {
+        "keyword": "중도퇴사자 연말정산 소득세",
+        "reason": "검색 의도(조건·비교·계산·환급·신청) 불명확",
+        "source": "suggest"
+      },
+      {
         "keyword": "미국주식 양도세 250만원",
         "reason": "검색 의도(조건·비교·계산·환급·신청) 불명확",
         "source": "suggest"
       },
       {
-        "keyword": "25년 중도퇴사자 연말정산",
-        "reason": "검색 의도(조건·비교·계산·환급·신청) 불명확",
-        "source": "suggest"
-      },
-      {
-        "keyword": "소득있는 부모님 연말정산",
-        "reason": "검색 의도(조건·비교·계산·환급·신청) 불명확",
-        "source": "suggest"
-      },
-      {
-        "keyword": "중도퇴사자 연말정산 시기",
-        "reason": "검색 의도(조건·비교·계산·환급·신청) 불명확",
-        "source": "suggest"
-      },
-      {
-        "keyword": "중도퇴사자 연말정산 기간",
-        "reason": "검색 의도(조건·비교·계산·환급·신청) 불명확",
-        "source": "suggest"
-      },
-      {
-        "keyword": "중도퇴사자 연말정산 의무",
-        "reason": "검색 의도(조건·비교·계산·환급·신청) 불명확",
-        "source": "suggest"
-      },
-      {
-        "keyword": "중도퇴사자 연말정산 5월",
-        "reason": "검색 의도(조건·비교·계산·환급·신청) 불명확",
+        "keyword": "isa 연금저축 전환 디시",
+        "reason": "비정보성·단발잡음 키워드",
         "source": "suggest"
       }
     ],
     "duplicateCandidates": [],
     "irrelevantTrends": [
       {
-        "term": "영일만",
+        "term": "kbs",
         "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
       },
       {
-        "term": "필라델피아 반도체 지수",
+        "term": "박동원",
         "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
       },
       {
-        "term": "대한민국의 합동참모의장",
+        "term": "천천히 강렬하게",
         "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
       },
       {
-        "term": "나스닥 100",
+        "term": "남희석",
         "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
       },
       {
-        "term": "tqqq",
+        "term": "임은정",
         "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
       },
       {
-        "term": "대한민국 축구 국가대표팀",
+        "term": "가요대축제",
         "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
       },
       {
-        "term": "건설업",
+        "term": "2호선",
         "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
       },
       {
-        "term": "nvda",
+        "term": "토지거래허가제",
         "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
       },
       {
-        "term": "축구",
+        "term": "백정현",
         "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
       },
       {
-        "term": "정상빈",
+        "term": "설날",
         "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
       }
     ]
