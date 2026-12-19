@@ -2,8 +2,8 @@
   "schemaVersion": 2,
   "longtailMode": true,
   "recommendedPace": "1일 1포스팅 (주 4~5개 고품질 발행)",
-  "generatedAt": "2026-12-19T20:16:32+09:00",
-  "nowKstDate": "2026-12-19",
+  "generatedAt": "2026-12-20T08:13:57+09:00",
+  "nowKstDate": "2026-12-20",
   "seasonWindow": "2026년 12월~1월 구글 1페이지 롱테일 윈도우",
   "rssUrl": "https://giraffe-choi.tistory.com/rss",
   "rssFetchStatus": "ok",
@@ -494,7 +494,7 @@
         "cpcScore": 14,
         "seoOpportunityScore": 10
       },
-      "seasonLabel": "⏰ 12/31 마감 D-12",
+      "seasonLabel": "⏰ 12/31 마감 D-11",
       "trendEvidence": [
         "구글 자동완성(isa 연금저축 전환)",
         "최신뉴스 1건"
@@ -752,7 +752,7 @@
         "cpcScore": 9,
         "seoOpportunityScore": 10
       },
-      "seasonLabel": "⏰ 12/31 마감 D-12",
+      "seasonLabel": "⏰ 12/31 마감 D-11",
       "trendEvidence": [
         "구글 자동완성(고향사랑기부제 10만원 초과)",
         "최신뉴스 2건"
@@ -817,7 +817,7 @@
         "cpcScore": 14,
         "seoOpportunityScore": 10
       },
-      "seasonLabel": "⏰ 12/31 마감 D-12",
+      "seasonLabel": "⏰ 12/31 마감 D-11",
       "trendEvidence": [
         "구글 자동완성(미국주식 양도세 250만원)"
       ],
@@ -1725,12 +1725,12 @@
       {
         "keyword": "프리랜서종합소득세5월단순경비율기준경비율세금차이",
         "readableKeyword": "프리랜서 5월 종합소득세 단순경비율 vs 기준경비율 세금 차이",
-        "reason": "시즌 마감일(5/31) 경과 202일"
+        "reason": "시즌 마감일(5/31) 경과 203일"
       },
       {
         "keyword": "여름철에어컨전기요금누진세450kWh구간돌파시요금폭탄계산",
         "readableKeyword": "여름철 에어컨 전기요금 누진세 450kWh 돌파 시 요금 계산",
-        "reason": "시즌 마감일(8/31) 경과 110일"
+        "reason": "시즌 마감일(8/31) 경과 111일"
       }
     ],
     "ambiguousOrUnsafe": [
@@ -1838,43 +1838,43 @@
     "duplicateCandidates": [],
     "irrelevantTrends": [
       {
-        "term": "이선민",
+        "term": "엔비디아",
         "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
       },
       {
-        "term": "장재인",
+        "term": "유럽 의회",
         "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
       },
       {
-        "term": "김정현 아나운서",
+        "term": "김혜윤",
         "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
       },
       {
-        "term": "구성환",
+        "term": "롯데 자이언츠",
         "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
       },
       {
-        "term": "민혜연",
+        "term": "왕즈이",
         "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
       },
       {
-        "term": "sri lanka national cricket team vs india national cricket team match scorecard",
+        "term": "ลำดับของ ลิเวอร์พูล พบ สเปอร์ส",
         "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
       },
       {
-        "term": "sri lanka vs india",
+        "term": "마인츠 05 대 1. fc 쾰른",
         "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
       },
       {
-        "term": "리센느",
+        "term": "1255회 로또 1등 당첨 번호와 자동·수동 당첨자 현황 및 1등 배출점 정보 알려줘",
         "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
       },
       {
-        "term": "수원 kt 대 창원 lg",
+        "term": "부동산",
         "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
       },
       {
-        "term": "메르스",
+        "term": "라이언 와이스",
         "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
       }
     ]
