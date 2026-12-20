@@ -2,7 +2,7 @@
   "schemaVersion": 2,
   "longtailMode": true,
   "recommendedPace": "1일 1포스팅 (주 4~5개 고품질 발행)",
-  "generatedAt": "2026-12-20T08:13:57+09:00",
+  "generatedAt": "2026-12-20T20:15:36+09:00",
   "nowKstDate": "2026-12-20",
   "seasonWindow": "2026년 12월~1월 구글 1페이지 롱테일 윈도우",
   "rssUrl": "https://giraffe-choi.tistory.com/rss",
@@ -41,8 +41,8 @@
     ]
   },
   "sourcesSummary": {
-    "googleTrendsKrFinanceCount": 0,
-    "googleNewsRecentCount": 12,
+    "googleTrendsKrFinanceCount": 1,
+    "googleNewsRecentCount": 15,
     "googleSuggestCount": 73,
     "daumSuggestCount": 28,
     "liveDiscoveredKept": 2,
@@ -103,9 +103,9 @@
         "부양가족 소득 100만원"
       ],
       "source": "curated_catalog",
-      "seoScore": 86,
+      "seoScore": 90,
       "scoreBreakdown": {
-        "trendScore": 19,
+        "trendScore": 23,
         "seasonScore": 24,
         "intentScore": 18,
         "cpcScore": 15,
@@ -114,7 +114,8 @@
       "seasonLabel": "🔥 12월 핵심 시즌",
       "trendEvidence": [
         "구글 자동완성(연말정산 부모님 소득 확인 방법)",
-        "다음 자동완성(연말정산 부모님 소득 확인)"
+        "다음 자동완성(연말정산 부모님 소득 확인)",
+        "Google Trends KR(국민연금공단)"
       ],
       "rank": 1
     },
@@ -563,6 +564,59 @@
       "rank": 8
     },
     {
+      "keyword": "국민연금임의계속가입자격",
+      "readableKeyword": "국민연금 임의계속가입자격",
+      "slug": "national-pension-nhis-voluntary-longtail",
+      "category": "🏦 대출·금융",
+      "cpcUsd": "$2.05",
+      "cpcTier": "초고단가 S급",
+      "ctrScore": 95,
+      "searchVol": "4,200",
+      "competition": "낮음 (구글 1페이지 롱테일 실시간 발굴)",
+      "compLevel": "low",
+      "badge": "롱테일 자동완성 발굴",
+      "targetAudience": "은퇴자·부모님 부양 직장인",
+      "searchIntent": "상황별 대처",
+      "longtailAngle": "구체적 금액·예외 조건으로 1페이지를 노리는 롱테일 주제(상황별 대처)",
+      "intentType": "상황별 대처",
+      "isLongtail": true,
+      "hook": "'국민연금 임의계속가입자격' 실제 조건별 계산 예시와 손해 보는 예외 기준, 문제 해결 순서를 정리한 롱테일 초안",
+      "heroPhotoKey": "",
+      "titles": [
+        "국민연금 임의계속가입자격, 내 소득·상황에서 실제로 얼마 차이 날까? 계산 기준",
+        "국민연금 임의계속가입자격 몰라서 손해 보거나 불리해지는 예외 조건 3가지",
+        "국민연금 임의계속가입자격 비대면 조회·신청 순서와 꼭 확인할 현실 포인트",
+        "국민연금 임의계속가입자격 조건별 유불리 비교, 전환·신청 전 체크 기준",
+        "국민연금 임의계속가입자격 자주 묻는 예외 질문 3가지, 헷갈리는 부분만 정리"
+      ],
+      "commaTags": "국민연금임의계속가입자격, 국민연금 임의계속가입자격, 국민연금임의계속가입자격계산, 국민연금임의계속가입자격예외",
+      "metaDesc": "구체적인 검색 의도에 맞춘 국민연금 임의계속가입자격 계산 예시, 불리한 예외 조건 및 실전 대처 순서를 정리했습니다.",
+      "adTriggers": [
+        "국민연금 임의계속가입자격 계산",
+        "국민연금 임의계속가입자격 예외",
+        "손익 비교"
+      ],
+      "activeMonths": "all",
+      "peakMonths": [],
+      "evergreen": true,
+      "source": "live_google_daum_suggest",
+      "seoScore": 79,
+      "scoreBreakdown": {
+        "trendScore": 23,
+        "seasonScore": 15,
+        "intentScore": 18,
+        "cpcScore": 13,
+        "seoOpportunityScore": 10
+      },
+      "seasonLabel": "📌 상시 롱테일",
+      "trendEvidence": [
+        "구글 자동완성(임의계속가입제도)",
+        "다음 자동완성(국민연금 임의계속가입제도)",
+        "Google Trends KR(국민연금공단)"
+      ],
+      "rank": 9
+    },
+    {
       "keyword": "전세보증보험HUG공시가126%초과거절시보증금반환대처",
       "readableKeyword": "전세보증보험(HUG) 공시가 126% 초과 거절 시 대처·특약",
       "slug": "hug-jeonse-126pct-rejection-protection-guide",
@@ -621,7 +675,7 @@
       },
       "seasonLabel": "🔥 12월 핵심 시즌",
       "trendEvidence": [],
-      "rank": 9
+      "rank": 10
     },
     {
       "keyword": "신용카드체크카드소득공제연봉별황금비율계산",
@@ -688,7 +742,7 @@
       "trendEvidence": [
         "최신뉴스 1건"
       ],
-      "rank": 10
+      "rank": 11
     },
     {
       "keyword": "고향사랑기부제10만원초과기부시연봉별환급손익계산",
@@ -757,7 +811,7 @@
         "구글 자동완성(고향사랑기부제 10만원 초과)",
         "최신뉴스 2건"
       ],
-      "rank": 11
+      "rank": 12
     },
     {
       "keyword": "미국주식양도소득세250만원손익통산연말매도마감일",
@@ -821,7 +875,7 @@
       "trendEvidence": [
         "구글 자동완성(미국주식 양도세 250만원)"
       ],
-      "rank": 12
+      "rank": 13
     },
     {
       "keyword": "임금피크제직전DC형전환시점퇴직금손해계산기준",
@@ -881,58 +935,6 @@
       },
       "seasonLabel": "🔥 12월 핵심 시즌",
       "trendEvidence": [],
-      "rank": 13
-    },
-    {
-      "keyword": "국민연금임의계속가입자격",
-      "readableKeyword": "국민연금 임의계속가입자격",
-      "slug": "national-pension-nhis-voluntary-longtail",
-      "category": "🏦 대출·금융",
-      "cpcUsd": "$2.05",
-      "cpcTier": "초고단가 S급",
-      "ctrScore": 95,
-      "searchVol": "4,200",
-      "competition": "낮음 (구글 1페이지 롱테일 실시간 발굴)",
-      "compLevel": "low",
-      "badge": "롱테일 자동완성 발굴",
-      "targetAudience": "은퇴자·부모님 부양 직장인",
-      "searchIntent": "상황별 대처",
-      "longtailAngle": "구체적 금액·예외 조건으로 1페이지를 노리는 롱테일 주제(상황별 대처)",
-      "intentType": "상황별 대처",
-      "isLongtail": true,
-      "hook": "'국민연금 임의계속가입자격' 실제 조건별 계산 예시와 손해 보는 예외 기준, 문제 해결 순서를 정리한 롱테일 초안",
-      "heroPhotoKey": "",
-      "titles": [
-        "국민연금 임의계속가입자격, 내 소득·상황에서 실제로 얼마 차이 날까? 계산 기준",
-        "국민연금 임의계속가입자격 몰라서 손해 보거나 불리해지는 예외 조건 3가지",
-        "국민연금 임의계속가입자격 비대면 조회·신청 순서와 꼭 확인할 현실 포인트",
-        "국민연금 임의계속가입자격 조건별 유불리 비교, 전환·신청 전 체크 기준",
-        "국민연금 임의계속가입자격 자주 묻는 예외 질문 3가지, 헷갈리는 부분만 정리"
-      ],
-      "commaTags": "국민연금임의계속가입자격, 국민연금 임의계속가입자격, 국민연금임의계속가입자격계산, 국민연금임의계속가입자격예외",
-      "metaDesc": "구체적인 검색 의도에 맞춘 국민연금 임의계속가입자격 계산 예시, 불리한 예외 조건 및 실전 대처 순서를 정리했습니다.",
-      "adTriggers": [
-        "국민연금 임의계속가입자격 계산",
-        "국민연금 임의계속가입자격 예외",
-        "손익 비교"
-      ],
-      "activeMonths": "all",
-      "peakMonths": [],
-      "evergreen": true,
-      "source": "live_google_daum_suggest",
-      "seoScore": 75,
-      "scoreBreakdown": {
-        "trendScore": 19,
-        "seasonScore": 15,
-        "intentScore": 18,
-        "cpcScore": 13,
-        "seoOpportunityScore": 10
-      },
-      "seasonLabel": "📌 상시 롱테일",
-      "trendEvidence": [
-        "구글 자동완성(임의계속가입제도)",
-        "다음 자동완성(국민연금 임의계속가입제도)"
-      ],
       "rank": 14
     },
     {
@@ -1178,6 +1180,67 @@
       "rank": 18
     },
     {
+      "keyword": "국민연금조기수령30%감액vs정상수령손익분기나이계산",
+      "readableKeyword": "국민연금 조기수령(30% 감액) vs 정상수령 손익분기 나이 계산",
+      "slug": "nps-early-pension-30pct-cut-breakeven-age",
+      "category": "🏦 대출·금융",
+      "cpcUsd": "$2.00",
+      "cpcTier": "초고단가 S급",
+      "ctrScore": 96,
+      "searchVol": "6,900",
+      "competition": "낮음 (구글 1페이지 롱테일 공략)",
+      "compLevel": "low",
+      "badge": "5년 당기면 30% 평생 감액 · 건보 피부양자 변수",
+      "targetAudience": "만 58~63세 조기노령연금 고민 은퇴자",
+      "searchIntent": "비교·손익분기",
+      "longtailAngle": "월 100만 원 기준 5년 조기(70만 원) vs 정상(100만 원) 누적액 역전 나이(약 76~77세)와 건보료 변수",
+      "intentType": "비교·손익분기",
+      "isLongtail": true,
+      "hook": "국민연금을 1년 일찍 받을 때마다 6%(최대 5년 30%) 영구 감액될 때 정상수령과 누적 총액이 같아지는 손익분기 나이 및 건강보험 피부양자 기준 계산",
+      "heroPhotoKey": "nps_retro_pay_pension_kr",
+      "titles": [
+        "국민연금 5년 조기수령(30% 감액) vs 정상수령, 몇 살 넘게 살아야 본전 역전될까?",
+        "건보료 피부양자 유지 때문에 일부러 국민연금 조기수령하는 사람이 유리한 실제 기준",
+        "조기수령 신청 후 다시 일자리 구해 월 소득 생기면 연금 지급이 정지되는 금액선",
+        "내 곁에 국민연금 앱에서 조기·정상·연기(연 7.2% 증액) 수령액 1분 비교하기",
+        "국민연금 조기수령 후 취소(반납·가입 연장)가 가능한 예외 조건과 1회 제한 기준"
+      ],
+      "commaTags": "국민연금조기수령손익분기, 조기노령연금30감액, 국민연금정상수령나이, 국민연금피부양자탈락, 재직자연금정지, 국민연금연기수령",
+      "metaDesc": "국민연금 최대 5년 조기수령 시(30% 감액) 누적 수령액이 정상수령에 추월당하는 손익분기 나이 계산표와 건보료 피부양자·취업 정지 기준을 정리했습니다.",
+      "adTriggers": [
+        "국민연금 조기수령 계산",
+        "은퇴 노후연금 비교",
+        "국민연금 피부양자",
+        "연기수령 장단점"
+      ],
+      "activeMonths": "all",
+      "peakMonths": [
+        3,
+        6,
+        9
+      ],
+      "expiryMonthDay": null,
+      "evergreen": true,
+      "suggestSeeds": [
+        "국민연금 조기수령 손익",
+        "국민연금 30% 감액"
+      ],
+      "source": "curated_catalog",
+      "seoScore": 72,
+      "scoreBreakdown": {
+        "trendScore": 14,
+        "seasonScore": 15,
+        "intentScore": 20,
+        "cpcScore": 13,
+        "seoOpportunityScore": 10
+      },
+      "seasonLabel": "📌 상시 롱테일",
+      "trendEvidence": [
+        "Google Trends KR(국민연금공단)"
+      ],
+      "rank": 19
+    },
+    {
       "keyword": "임의계속가입신청방법",
       "readableKeyword": "임의계속가입 신청방법",
       "slug": "nhis-voluntary-longtail",
@@ -1227,7 +1290,7 @@
         "구글 자동완성(임의계속가입제도)",
         "다음 자동완성(건강보험 임의계속가입신청방법)"
       ],
-      "rank": 19
+      "rank": 20
     },
     {
       "keyword": "의료비세액공제실손보험수령액차감누락가산세기준",
@@ -1293,65 +1356,6 @@
       "trendEvidence": [
         "구글 자동완성(의료비 세액공제 실손보험)"
       ],
-      "rank": 20
-    },
-    {
-      "keyword": "국민연금조기수령30%감액vs정상수령손익분기나이계산",
-      "readableKeyword": "국민연금 조기수령(30% 감액) vs 정상수령 손익분기 나이 계산",
-      "slug": "nps-early-pension-30pct-cut-breakeven-age",
-      "category": "🏦 대출·금융",
-      "cpcUsd": "$2.00",
-      "cpcTier": "초고단가 S급",
-      "ctrScore": 96,
-      "searchVol": "6,900",
-      "competition": "낮음 (구글 1페이지 롱테일 공략)",
-      "compLevel": "low",
-      "badge": "5년 당기면 30% 평생 감액 · 건보 피부양자 변수",
-      "targetAudience": "만 58~63세 조기노령연금 고민 은퇴자",
-      "searchIntent": "비교·손익분기",
-      "longtailAngle": "월 100만 원 기준 5년 조기(70만 원) vs 정상(100만 원) 누적액 역전 나이(약 76~77세)와 건보료 변수",
-      "intentType": "비교·손익분기",
-      "isLongtail": true,
-      "hook": "국민연금을 1년 일찍 받을 때마다 6%(최대 5년 30%) 영구 감액될 때 정상수령과 누적 총액이 같아지는 손익분기 나이 및 건강보험 피부양자 기준 계산",
-      "heroPhotoKey": "nps_retro_pay_pension_kr",
-      "titles": [
-        "국민연금 5년 조기수령(30% 감액) vs 정상수령, 몇 살 넘게 살아야 본전 역전될까?",
-        "건보료 피부양자 유지 때문에 일부러 국민연금 조기수령하는 사람이 유리한 실제 기준",
-        "조기수령 신청 후 다시 일자리 구해 월 소득 생기면 연금 지급이 정지되는 금액선",
-        "내 곁에 국민연금 앱에서 조기·정상·연기(연 7.2% 증액) 수령액 1분 비교하기",
-        "국민연금 조기수령 후 취소(반납·가입 연장)가 가능한 예외 조건과 1회 제한 기준"
-      ],
-      "commaTags": "국민연금조기수령손익분기, 조기노령연금30감액, 국민연금정상수령나이, 국민연금피부양자탈락, 재직자연금정지, 국민연금연기수령",
-      "metaDesc": "국민연금 최대 5년 조기수령 시(30% 감액) 누적 수령액이 정상수령에 추월당하는 손익분기 나이 계산표와 건보료 피부양자·취업 정지 기준을 정리했습니다.",
-      "adTriggers": [
-        "국민연금 조기수령 계산",
-        "은퇴 노후연금 비교",
-        "국민연금 피부양자",
-        "연기수령 장단점"
-      ],
-      "activeMonths": "all",
-      "peakMonths": [
-        3,
-        6,
-        9
-      ],
-      "expiryMonthDay": null,
-      "evergreen": true,
-      "suggestSeeds": [
-        "국민연금 조기수령 손익",
-        "국민연금 30% 감액"
-      ],
-      "source": "curated_catalog",
-      "seoScore": 68,
-      "scoreBreakdown": {
-        "trendScore": 10,
-        "seasonScore": 15,
-        "intentScore": 20,
-        "cpcScore": 13,
-        "seoOpportunityScore": 10
-      },
-      "seasonLabel": "📌 상시 롱테일",
-      "trendEvidence": [],
       "rank": 21
     },
     {
@@ -1838,43 +1842,39 @@
     "duplicateCandidates": [],
     "irrelevantTrends": [
       {
-        "term": "엔비디아",
+        "term": "조정석",
         "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
       },
       {
-        "term": "유럽 의회",
+        "term": "치지직",
         "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
       },
       {
-        "term": "김혜윤",
+        "term": "프로골퍼",
         "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
       },
       {
-        "term": "롯데 자이언츠",
+        "term": "갬빗",
         "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
       },
       {
-        "term": "왕즈이",
+        "term": "sydney sweeney",
         "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
       },
       {
-        "term": "ลำดับของ ลิเวอร์พูล พบ สเปอร์ส",
+        "term": "대한민국 국회",
         "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
       },
       {
-        "term": "마인츠 05 대 1. fc 쾰른",
+        "term": "england vs south africa",
         "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
       },
       {
-        "term": "1255회 로또 1등 당첨 번호와 자동·수동 당첨자 현황 및 1등 배출점 정보 알려줘",
+        "term": "함서희",
         "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
       },
       {
-        "term": "부동산",
-        "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
-      },
-      {
-        "term": "라이언 와이스",
+        "term": "arema fc vs persib bandung",
         "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
       }
     ]
