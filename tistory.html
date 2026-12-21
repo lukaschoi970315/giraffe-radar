@@ -1186,7 +1186,145 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   }
   .header-live-pill { display: none; }
 }
-  </style>
+  
+/* === DUAL-TRACK STRATEGY (GOOGLE SEO LONG-TAIL + TISTORY HOME STORY FEED) & GSC TRACKER === */
+.track-switcher-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 7px 11px;
+  background: linear-gradient(90deg, #eff6ff 0%, #fff7ed 100%);
+  border: 1px solid #dbeafe;
+  border-radius: 9px;
+}
+.track-switcher-pills {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.track-pill {
+  border: 1px solid var(--border-mid);
+  background: #ffffff;
+  color: var(--text-body);
+  font-size: 11.5px;
+  font-weight: 800;
+  padding: 5px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.track-pill:hover {
+  border-color: var(--ts-orange);
+}
+.track-pill.active-seo {
+  background: #1d4ed8;
+  color: #ffffff;
+  border-color: #1d4ed8;
+  box-shadow: 0 2px 6px rgba(29, 78, 216, 0.25);
+}
+.track-pill.active-home {
+  background: #ea580c;
+  color: #ffffff;
+  border-color: #ea580c;
+  box-shadow: 0 2px 6px rgba(234, 88, 12, 0.25);
+}
+.track-hint-text {
+  font-size: 11.5px;
+  color: #334155;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.track-badge-seo {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 800;
+  background: #eff6ff;
+  color: #1d4ed8;
+  border: 1px solid #bfdbfe;
+  white-space: nowrap;
+}
+.track-badge-home {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 800;
+  background: #fff7ed;
+  color: #c2410c;
+  border: 1px solid #fed7aa;
+  white-space: nowrap;
+}
+.angle-filter-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+.angle-pill {
+  border: 1px solid var(--border-mid);
+  background: #ffffff;
+  color: var(--text-body);
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.angle-pill.active {
+  background: #0f172a;
+  color: #ffffff;
+  border-color: #0f172a;
+}
+.gsc-status-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.gsc-state-btn {
+  border: 1px solid var(--border-mid);
+  background: #ffffff;
+  color: #334155;
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 5px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.gsc-state-btn.active-none { background: #f1f5f9; border-color: #94a3b8; color: #334155; }
+.gsc-state-btn.active-requested { background: #eff6ff; border-color: #3b82f6; color: #1d4ed8; }
+.gsc-state-btn.active-indexed { background: #ecfdf5; border-color: #10b981; color: #047857; }
+.gsc-state-btn.active-needsfix { background: #fff1f2; border-color: #f43f5e; color: #be123c; }
+.schedule-mix-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 8px 11px;
+  background: #f8fafc;
+  border: 1px solid var(--border-light);
+  border-radius: 9px;
+  margin-top: 4px;
+}
+.sidebar-cat-bar { flex-wrap: wrap !important; row-gap: 5px; }
+</style>
 </head>
 <body>
   <!-- TOP HEADER -->
@@ -1226,7 +1364,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
       <div class="header-actions">
         <button type="button" class="btn-outline btn-xs" onclick="openSettingsModal()">⚙️ 내 티스토리·광고 설정</button>
         <button type="button" id="btn-sync-header" class="btn-outline btn-xs" onclick="syncLiveNaverPosts(false)">🔄 동기화</button>
-        <a href="studio.html" class="btn-naver-switch" title="네이버 블로그 스튜디오로 이동">🟢 네이버 PRO ↗</a>
+        <a href="https://lukaschoi970315.github.io/giraffe-radar/studio.html" target="_blank" rel="noopener noreferrer" class="btn-naver-switch" title="네이버 블로그 스튜디오로 이동">🟢 네이버 PRO ↗</a>
       </div>
     </div>
   </header>
@@ -1259,6 +1397,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
           <button type="button" class="sb-cat-chip" onclick="setSidebarCategory('🛡️ 보험·환급', this)">보험·환급</button>
           <button type="button" class="sb-cat-chip" onclick="setSidebarCategory('📑 세무·절세', this)">세무·절세</button>
           <button type="button" class="sb-cat-chip" onclick="setSidebarCategory('📱 통신·생활비', this)">통신·절약</button>
+          <button type="button" class="sb-cat-chip" style="border-color:#fdba74; color:#9a3412;" onclick="setSidebarCategory('HOME_STORY', this)">🏠 홈피드·후기</button>
         </div>
       </div>
 
@@ -1302,6 +1441,21 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
               <button type="button" id="plan-pill-1" class="plan-pill active" onclick="switchPlan(1)">스타일 A · 친근한 경험담형</button>
               <button type="button" id="plan-pill-2" class="plan-pill" onclick="switchPlan(2)">스타일 B · 꼼꼼 비교노트형</button>
               <button type="button" id="plan-pill-3" class="plan-pill" onclick="switchPlan(3)">스타일 C · 실전 해결가이드형</button>
+            </div>
+          </div>
+
+          <div class="track-switcher-bar" role="group" aria-label="운영 트랙 전환 (구글 SEO vs 티스토리 홈 피드)">
+            <div class="track-switcher-pills">
+              <button type="button" id="track-pill-seo" class="track-pill active-seo" onclick="setChannelTrack('seo')">
+                🔍 트랙 A · 구글 SEO 롱테일 (예외·계산·오류)
+              </button>
+              <button type="button" id="track-pill-home" class="track-pill" onclick="setChannelTrack('home')">
+                🏠 트랙 B · 티스토리 홈·스토리 (직장·리빙 후기)
+              </button>
+            </div>
+            <div class="track-hint-text">
+              <span id="track-live-hint">구글 서치콘솔 색인·공식사이트 사각지대(예외조건·계산비교·신청오류) 집중 모드</span>
+              <button type="button" class="btn-outline btn-xs" style="border-color:#93c5fd; color:#1d4ed8;" onclick="openGscInspectorTab()">🔎 GSC 색인 점검</button>
             </div>
           </div>
 
@@ -1451,8 +1605,8 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
         <div class="app-view-scroll">
           <div class="hero-card">
             <div class="hero-top-row">
-              <h1 class="hero-title">🎯 구글 1페이지 공략 · 금융 롱테일 문제해결 레이더</h1>
-              <span id="radar-season-badge" class="cpc-badge-tag">대형 키워드 배제 · 상황/조건 롱테일 100점 SEO 정렬</span>
+              <h1 class="hero-title">🎯 듀얼 트랙 레이더 · 구글 롱테일 SEO × 티스토리 홈 경험담</h1>
+              <span id="radar-season-badge" class="cpc-badge-tag">공식사이트 사각지대(예외·계산·오류) + 홈피드(직장·리빙) 믹스</span>
             </div>
 
             <form class="finder-form-grid" onsubmit="event.preventDefault(); runHighCpcDiscovery();">
@@ -1471,6 +1625,14 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
             </form>
 
             <div id="quick-seed-row" class="quick-seed-row"></div>
+            <div class="angle-filter-bar" role="group" aria-label="롱테일 공략 각도 필터">
+              <span style="font-size:11.5px; font-weight:800; color:#475569;">공략 각도:</span>
+              <button type="button" class="angle-pill active" onclick="setRadarAngleFilter('ALL', this)">전체</button>
+              <button type="button" class="angle-pill" onclick="setRadarAngleFilter('exception', this)">⚠️ 특정 예외 조건</button>
+              <button type="button" class="angle-pill" onclick="setRadarAngleFilter('calc', this)">🧮 실제 계산 비교</button>
+              <button type="button" class="angle-pill" onclick="setRadarAngleFilter('error', this)">🛠️ 신청 오류·막힘 해결</button>
+              <button type="button" class="angle-pill" style="border-color:#fdba74; color:#9a3412;" onclick="setRadarAngleFilter('home', this)">🏠 티스토리 홈 경험담 (직장·리빙)</button>
+            </div>
 
             <div id="discovered-cpc-box" style="display:none; border-top:1px solid var(--border-light); padding-top:10px;">
               <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
@@ -1488,6 +1650,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
               <button type="button" class="cat-pill" onclick="setRadarCategory('🛡️ 보험·환급', this)">🛡️ 보험·환급</button>
               <button type="button" class="cat-pill" onclick="setRadarCategory('📑 세무·절세', this)">📑 세무·절세</button>
               <button type="button" class="cat-pill" onclick="setRadarCategory('📱 통신·생활비', this)">📱 통신·생활비</button>
+              <button type="button" class="cat-pill" style="border-color:#fdba74; color:#9a3412;" onclick="setRadarCategory('HOME_STORY', this)">🏠 홈피드·후기</button>
             </div>
             <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
               <input id="radar-search-input" type="search" class="finder-input" style="padding:6px 10px; width:170px;" placeholder="키워드 검색..." oninput="renderRadarGrid()" />
@@ -1557,7 +1720,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
           <div class="hero-card" style="border-left: 4px solid var(--ts-orange);">
             <div class="hero-top-row">
               <h2 class="hero-title">🛡️ 티스토리 × 구글 애드센스 광고 제한·계정 정지 방지 센터</h2>
-              <span id="safety-progress-badge" class="naver-status-pill exclusive">필수 점검 0/6 완료</span>
+              <span id="safety-progress-badge" class="naver-status-pill exclusive">필수 점검 0/7 완료</span>
             </div>
             <p style="font-size:13px; color:var(--text-body); line-height:1.6;">
               티스토리 애드센스는 <b>① 티스토리 자체 금지 광고 규제(2026.12.01 앵커광고 규제 재적용)</b>와 <b>② 구글 애드센스 무효 트래픽·콘텐츠 정책</b> 두 가지만 정확히 지키면 계정 정지 없이 안전하게 장기 고수익을 올릴 수 있습니다. 아래 6가지 설정을 먼저 체크해 두세요!
@@ -1566,7 +1729,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 
           <div class="converter-grid">
             <div class="hero-card">
-              <h3 style="font-size:15px; font-weight:800;">✅ [필수] 티스토리·애드센스 정지 방지 6대 설정 체크리스트</h3>
+              <h3 style="font-size:15px; font-weight:800;">✅ [필수] 티스토리·애드센스 정지 방지 & GSC 색인 7대 설정 체크리스트</h3>
               <p style="font-size:12px; color:var(--text-muted);">체크 상태는 브라우저에 자동 저장됩니다. <b>애드센스 → 광고 → 내 사이트 수정(연필 아이콘) → 오버레이 형식</b>에서 확인하세요.</p>
               <div id="safety-checklist-box" style="display:flex; flex-direction:column; gap:8px;"></div>
             </div>
@@ -1635,6 +1798,14 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
                 <option value="48">48시간 간격 (격일 1포스팅 · 여유 페이스)</option>
               </select>
               <button type="button" class="btn-ts btn-xs" onclick="copyTistoryScheduleText()">📅 발행 계획표 복사</button>
+            </div>
+            <div class="schedule-mix-bar">
+              <span style="font-size:12px; color:#334155;"><b>📌 듀얼 트랙 권장 믹스:</b> 주 4~5개 발행 시 <b>구글 SEO 롱테일 3~4편</b>(예외·계산·오류 + GSC 색인 점검) + <b>티스토리 홈 경험담 1편</b>(직장·자기계발 / 리빙·스타일)</span>
+              <div style="display:flex; gap:5px; flex-wrap:wrap;">
+                <button type="button" id="sched-mode-mix" class="angle-pill active" onclick="setScheduleTrackMode('mix')">🔀 권장 믹스 (3:1)</button>
+                <button type="button" id="sched-mode-seo" class="angle-pill" onclick="setScheduleTrackMode('seo')">🔍 구글 SEO만</button>
+                <button type="button" id="sched-mode-home" class="angle-pill" onclick="setScheduleTrackMode('home')">🏠 홈피드 경험담만</button>
+              </div>
             </div>
           </div>
 
@@ -3211,6 +3382,209 @@ const SAFETY_CHECK_ITEMS = [
     id: 'search_console',
     title: '[SEO·수익 기본] 구글 서치콘솔 & 네이버 서치어드바이저 사이트맵·RSS 등록',
     desc: '티스토리 주소 뒤에 /rss 와 /sitemap.xml 을 양대 검색엔진에 등록하고 주소를 [문자(슬러그)]로 설정해 구글 유입을 극대화하세요.'
+  },
+  {
+    id: 'gsc_indexing_routine',
+    title: '[구글 SEO 핵심] 발행 직후 GSC URL 검사·색인 요청 & 7일 후 미색인 보강',
+    desc: '티스토리 홈 탭 노출에 연연하지 말고, 글 발행 직후 구글 서치콘솔에서 URL 검사 → 색인 생성 요청을 누르고 7일 뒤에도 미색인이면 예외조건·계산표·실제 오류 해결 사례를 보강하세요.'
+  }
+];
+
+const TS_STORAGE_TRACK = 'giraffe_ts_channel_track_v1';
+const TS_STORAGE_GSC = 'giraffe_ts_gsc_status_v1';
+
+const TISTORY_HOME_STORY_SEEDS = [
+  {
+    keyword: "고정비통신비직접줄여본실전후기",
+    readableKeyword: "고정비·통신비 직접 줄여본 한 달 실전 후기",
+    slug: "fixed-cost-telecom-bill-cut-real-review",
+    category: "📱 통신·생활비",
+    track: "home",
+    homeTab: "리빙·스타일",
+    cpcUsd: "$1.85",
+    cpcTier: "홈피드·생활비 A급",
+    ctrScore: 93,
+    searchVol: "4,600",
+    competition: "낮음 (티스토리 홈 리빙·스타일 + 검색 동시 공략)",
+    compLevel: "low",
+    badge: "🏠 티스토리 홈 · 리빙·스타일 추천",
+    targetAudience: "매달 통신비·구독료가 새는 직장인·1인 가구",
+    searchIntent: "실전후기·경험담",
+    longtailAngle: "알뜰폰 번호이동·결합할인·자동이체 구독 정리로 한 달 고정비를 직접 줄여본 전후 비교 후기",
+    intentType: "실전후기·경험담",
+    isLongtail: true,
+    hook: "매달 자동이체로 빠져나가던 통신비와 안 쓰는 구독 서비스를 하루 날 잡고 정리해 실제 월 고정비를 줄인 현실 기록",
+    titles: [
+      "매달 새던 통신비·구독료, 직접 정리해 보니 한 달 고정비가 이렇게 줄었습니다",
+      "알뜰폰 갈아타기와 결합할인 재점검, 직접 해보고 느낀 장단점과 실수담",
+      "직장인 고정비 다이어트 실전 후기: 통신비·보험·구독료 30분 점검 기록",
+      "통신비 아끼려다 위약금 낼 뻔한 사연과 안전하게 갈아탄 순서 정리",
+      "가계부 대신 자동이체 내역만 훑어봤는데 매달 몇만 원이 굳었던 경험"
+    ],
+    commaTags: "고정비줄이기후기, 통신비절약실전, 알뜰폰번호이동후기, 구독료정리, 생활비절약루틴, 리빙스타일",
+    metaDesc: "매달 빠져나가는 통신비와 구독료 등 고정비를 직접 점검하고 줄여본 한 달 실전 후기입니다. 위약금·결합할인 함정을 피한 실제 정리 순서를 담았습니다.",
+    adTriggers: ["알뜰폰 요금제 비교", "통신비 할인 카드", "고정비 절약", "결합할인 조회"],
+    evergreen: true
+  },
+  {
+    keyword: "직장인놓치기쉬운환급실수담",
+    readableKeyword: "직장인이 놓치기 쉬운 연말정산·환급 실수담 4가지",
+    slug: "office-worker-tax-refund-mistakes-story",
+    category: "📑 세무·절세",
+    track: "home",
+    homeTab: "직장·자기계발",
+    cpcUsd: "$2.20",
+    cpcTier: "홈피드·절세 S급",
+    ctrScore: 95,
+    searchVol: "6,200",
+    competition: "낮음 (티스토리 홈 직장·자기계발 + 검색 동시 공략)",
+    compLevel: "low",
+    badge: "🏠 티스토리 홈 · 직장·자기계발 추천",
+    targetAudience: "연말정산·경정청구에서 매번 토해내는 직장인",
+    searchIntent: "실수담·예외방지",
+    longtailAngle: "부양가족 중복공제·월세 세액공제 누락·안경/의료비 누락 등 직장인이 직접 겪는 환급 실수담과 복구 방법",
+    intentType: "실수담·예외방지",
+    isLongtail: true,
+    hook: "매년 간소화 서비스만 믿고 제출했다가 뒤늦게 놓친 공제 항목을 발견해 경정청구로 돌려받은 직장인 실전 실수담",
+    titles: [
+      "간소화 서비스만 믿고 넘겼다가 놓쳤던 직장인 환급 실수담 4가지",
+      "연말정산 끝나고 뒤늦게 알았다: 직장인이 자주 놓치는 공제 누락과 되찾는 법",
+      "부양가족 중복·월세 누락까지, 직장인 절세하면서 직접 겪은 뼈아픈 실수 기록",
+      "남들은 13월의 월급 받는데 나만 토해냈던 이유와 다음 해 바꾼 루틴",
+      "놓친 환급금 5년 안에 다시 챙긴 경정청구 실전 경험과 주의할 점"
+    ],
+    commaTags: "직장인연말정산실수, 환급누락후기, 경정청구경험담, 직장인절세루틴, 세액공제체크, 직장자기계발",
+    metaDesc: "연말정산 간소화 자료만 믿고 제출했다가 놓치기 쉬운 직장인 환급 실수 4가지와 경정청구로 되찾는 실전 경험을 정리했습니다.",
+    adTriggers: ["연말정산 경정청구", "월세 세액공제", "직장인 절세", "환급금 조회"],
+    evergreen: true
+  },
+  {
+    keyword: "자동차보험갱신30분비교절약후기",
+    readableKeyword: "자동차보험 갱신 전 30분 비교해서 보험료 아낀 실전 기록",
+    slug: "car-insurance-renewal-30min-compare-story",
+    category: "🛡️ 보험·환급",
+    track: "home",
+    homeTab: "리빙·스타일",
+    cpcUsd: "$2.65",
+    cpcTier: "홈피드·보험 S급",
+    ctrScore: 96,
+    searchVol: "7,100",
+    competition: "낮음 (티스토리 홈 리빙·스타일 + 고단가 보험)",
+    compLevel: "low",
+    badge: "🏠 티스토리 홈 · 리빙·스타일 추천",
+    targetAudience: "매년 자동 갱신만 누르던 자차 보유 직장인",
+    searchIntent: "실전후기·계산비교",
+    longtailAngle: "기존 보험사 자동 갱신 견적과 다이렉트 특약(마일리지·안전운전·블랙박스) 직접 조합 비교로 보험료를 아낀 기록",
+    intentType: "실전후기·계산비교",
+    isLongtail: true,
+    hook: "귀찮아서 매년 그대로 연장하던 자동차보험을 갱신 2주 전에 딱 30분만 비교해 보고 특약 사진 등록까지 마친 현실 후기",
+    titles: [
+      "자동차보험 갱신 전 딱 30분만 비교해 봤더니 보험료가 이만큼 차이 났습니다",
+      "귀찮아서 자동 연장하던 자동차보험, 직접 특약 챙겨 가입해 본 실전 기록",
+      "마일리지·티맵 안전운전 특약 사진 등록하다 막혔던 부분과 해결 경험",
+      "같은 보장인데 보험사마다 수십만 원 차이? 갱신 전 직접 비교한 체크리스트",
+      "자동차보험료 아끼려다 놓치면 안 되는 대물배상·자차 한도 실전 기준"
+    ],
+    commaTags: "자동차보험갱신후기, 다이렉트보험비교경험, 마일리지특약환급, 보험료절약기록, 운전생활비",
+    metaDesc: "자동차보험 만기 전 30분 동안 다이렉트 견적과 마일리지·안전운전 특약을 직접 비교해 보험료를 절약한 실전 기록과 등록 오류 해결 팁입니다.",
+    adTriggers: ["다이렉트 자동차보험 비교", "마일리지 특약 환급", "자동차보험 갱신", "운전자보험 특약"],
+    evergreen: true
+  },
+  {
+    keyword: "실손보험청구서류누락보완경험담",
+    readableKeyword: "실손보험 청구 서류 누락·보완 요청 겪고 해결한 실전 기록",
+    slug: "silson-claim-missing-docs-fix-story",
+    category: "🛡️ 보험·환급",
+    track: "home",
+    homeTab: "리빙·스타일",
+    cpcUsd: "$2.35",
+    cpcTier: "홈피드·오류해결 S급",
+    ctrScore: 94,
+    searchVol: "5,400",
+    competition: "낮음 (신청 오류 해결 + 실전 경험담)",
+    compLevel: "low",
+    badge: "🏠 티스토리 홈 · 리빙·스타일 추천",
+    targetAudience: "병원비 실비 청구하다 서류 반려·보완 요청을 받은 가입자",
+    searchIntent: "오류해결·경험담",
+    longtailAngle: "영수증만 올렸다가 진료비 세부내역서·질병분류코드 누락으로 보완 요청을 받고 모바일로 해결한 실전 기록",
+    intentType: "오류해결·경험담",
+    isLongtail: true,
+    hook: "모바일 앱으로 실손보험 청구하면 3분이면 끝날 줄 알았는데, 서류 보완 문자를 받고 병원 재방문 없이 해결한 과정",
+    titles: [
+      "실손보험 모바일 청구했다가 서류 보완 문자 받은 이유와 병원 안 가고 해결한 법",
+      "영수증만 올리면 끝인 줄 알았던 실비 청구, 직접 겪은 반려 사유 3가지",
+      "진료비 세부내역서·질병코드 누락으로 막혔을 때 실손보험 보완 제출 실전 후기",
+      "도수치료·비급여 검사 실비 청구 시 심사 지연 피하는 서류 준비 경험담",
+      "실손보험 앱 청구 오류 날 때 당황하지 않고 5분 만에 다시 접수한 기록"
+    ],
+    commaTags: "실손보험청구후기, 실비서류보완, 진료비세부내역서, 보험청구오류해결, 병원비환급경험",
+    metaDesc: "실손보험 모바일 청구 과정에서 서류 누락으로 보완 요청을 받았을 때 병원 재방문 없이 해결한 실전 경험과 필수 서류 체크리스트입니다.",
+    adTriggers: ["실손보험 청구 서류", "진료비 세부내역서", "실비보험 환급", "비급여 청구"],
+    evergreen: true
+  },
+  {
+    keyword: "직장인월급통장쪼개기절세루틴후기",
+    readableKeyword: "직장인 월급 통장 쪼개기·절세 루틴 6개월 실천 후기",
+    slug: "salary-account-split-tax-saving-routine-6m",
+    category: "🏦 대출·금융",
+    track: "home",
+    homeTab: "직장·자기계발",
+    cpcUsd: "$2.15",
+    cpcTier: "홈피드·금융 A급",
+    ctrScore: 92,
+    searchVol: "5,100",
+    competition: "낮음 (티스토리 홈 직장·자기계발 정조준)",
+    compLevel: "low",
+    badge: "🏠 티스토리 홈 · 직장·자기계발 추천",
+    targetAudience: "월급이 스쳐 지나가는 직장인·재테크 입문자",
+    searchIntent: "실전후기·루틴",
+    longtailAngle: "급여·고정비·비상금 CMA·ISA/연금저축 4개 통장 자동이체 루틴을 6개월 굴려본 현실 장단점",
+    intentType: "실전후기·루틴",
+    isLongtail: true,
+    hook: "복잡한 가계부 앱은 매번 2주 만에 포기했지만, 월급날 자동이체 4개로 통장을 쪼개고 나니 저축과 절세가 자동으로 굴러간 6개월 기록",
+    titles: [
+      "가계부 3번 포기한 직장인이 월급 통장 쪼개기 6개월 만에 정착한 현실 루틴",
+      "월급날 자동이체 4개만 걸어뒀더니 비상금과 절세 계좌가 같이 쌓인 후기",
+      "ISA·연금저축·CMA, 직장인이 무리하지 않고 굴리는 현실적인 통장 배분 기록",
+      "통장 쪼개기 실패했던 이유와 카드값 분리로 바꾼 뒤 달라진 한 달 현금흐름",
+      "바쁜 직장인을 위한 월 10분 금융 점검 루틴: 고정비·이자·세액공제 한 번에"
+    ],
+    commaTags: "월급통장쪼개기후기, 직장인재테크루틴, 절세계좌관리, CMA비상금, 직장자기계발",
+    metaDesc: "가계부 작성에 실패하던 직장인이 월급 통장 쪼개기와 ISA·연금저축 절세 자동이체 루틴을 6개월간 실천하며 느낀 현실 변화와 팁입니다.",
+    adTriggers: ["파킹통장 금리 비교", "ISA 계좌 절세", "연금저축 세액공제", "직장인 자산관리"],
+    evergreen: true
+  },
+  {
+    keyword: "대환대출비교앱직접써본장단점후기",
+    readableKeyword: "대출 갈아타기 비교 앱 직접 조회해 본 현실 후기와 주의점",
+    slug: "loan-refinance-compare-app-real-review",
+    category: "🏦 대출·금융",
+    track: "home",
+    homeTab: "직장·자기계발",
+    cpcUsd: "$2.95",
+    cpcTier: "홈피드·초고단가 S급",
+    ctrScore: 95,
+    searchVol: "6,800",
+    competition: "낮음 (고단가 금융 + 실전 후기)",
+    compLevel: "low",
+    badge: "🏠 티스토리 홈 · 직장·자기계발 추천",
+    targetAudience: "기존 대출 이자가 부담되어 갈아타기를 고민 중인 직장인",
+    searchIntent: "실전후기·계산비교",
+    longtailAngle: "대환대출 플랫폼에서 금리 조회 후 중도상환수수료·부대비용까지 계산해 갈아탈지 말지 판단한 실제 과정",
+    intentType: "실전후기·계산비교",
+    isLongtail: true,
+    hook: "금리가 0.5%p 낮아 보인다고 바로 갈아타면 손해일 수도 있다는 걸 직접 비교 조회하고 중도상환수수료를 계산해 보며 깨달은 과정",
+    titles: [
+      "대환대출 비교 앱으로 금리 조회해 봤더니: 중도상환수수료 계산 후 내린 결론",
+      "대출 갈아타기 직접 해보고 느낀 앱별 차이점과 서류 제출 막혔던 구간 정리",
+      "금리 0.4%p 낮아진다고 무조건 이득일까? 대환대출 손익분기 직접 계산한 후기",
+      "신용점수 떨어질까 걱정했던 대출 비교 조회, 실제로 해보니 어땠을까?",
+      "직장인 대출 이자 줄이기 실전 기록: 금리인하요구권 vs 대환대출 비교 경험"
+    ],
+    commaTags: "대환대출후기, 대출갈아타기비교, 중도상환수수료계산, 금리인하요구권경험, 직장인금융",
+    metaDesc: "대환대출 비교 앱으로 실제 금리를 조회하고 중도상환수수료·부대비용까지 따져 손익분기를 계산해 본 직장인 실전 후기와 주의사항입니다.",
+    adTriggers: ["대환대출 금리 비교", "주택담보대출 갈아타기", "중도상환수수료 계산", "금리인하요구권"],
+    evergreen: true
   }
 ];
 
@@ -3234,6 +3608,9 @@ let activeWriterTab = 'preview';
 let sidebarCategory = 'ALL';
 let sidebarSearchQuery = '';
 let radarCategory = 'ALL';
+let radarAngleFilter = 'ALL';
+let activeChannelTrack = safeGetJSON(TS_STORAGE_TRACK, 'seo') || 'seo';
+let scheduleTrackMode = 'mix';
 let showAdSlotGuides = true;
 let showPhotoJumpChips = true;
 let showHumanEditGuides = true;
@@ -3672,6 +4049,156 @@ function inferTargetAndIntentJs(itemOrKw) {
 }
 
 // ==================== SETTINGS & MY TISTORY INTERNAL LINKS ====================
+function isHomeStoryItem(it) {
+  if (!it) return false;
+  if (it.track === 'home' || it.homeTab) return true;
+  const hay = `${it.keyword || ''} ${it.readableKeyword || ''} ${it.searchIntent || ''} ${it.intentType || ''}`;
+  return /(후기|실수담|경험담|실천|루틴|다이어트)/.test(hay);
+}
+
+function getRecommendedHomeTab(it) {
+  if (it && it.homeTab) return it.homeTab;
+  const cat = (it && it.category) || '';
+  if (cat.includes('통신') || cat.includes('보험')) return '리빙·스타일';
+  return '직장·자기계발';
+}
+
+function classifyLongtailAngles(it) {
+  const hay = `${it?.keyword || ''} ${it?.readableKeyword || ''} ${it?.searchIntent || ''} ${it?.intentType || ''} ${it?.longtailAngle || ''} ${it?.hook || ''}`;
+  const angles = [];
+  if (/(예외|탈락|부당공제|자격|제한|불가|제외|주의|함정|후회|실수)/.test(hay)) angles.push('exception');
+  if (/(계산|비교|손익|한도|얼마|구간|수령액|연봉|유리|절약|금리|환급액|수수료)/.test(hay)) angles.push('calc');
+  if (/(오류|막힘|반려|보완|누락|거절|안됨|실패|지연|접수|해결|대처|철회|원복|서류)/.test(hay)) angles.push('error');
+  if (isHomeStoryItem(it)) angles.push('home');
+  if (!angles.length) angles.push('exception');
+  return angles;
+}
+
+function getGscStatusMap() {
+  return safeGetJSON(TS_STORAGE_GSC, {}) || {};
+}
+
+function getGscStatusForKeyword(kw) {
+  const map = getGscStatusMap();
+  return map[normalizeKey(kw)] || { status: 'none', updatedAt: '' };
+}
+
+function setGscStatusForKeyword(kw, status) {
+  const map = getGscStatusMap();
+  const k = normalizeKey(kw);
+  if (!k) return;
+  const now = new Date();
+  const stamp = `${now.getFullYear()}.${String(now.getMonth() + 1).padStart(2, '0')}.${String(now.getDate()).padStart(2, '0')}`;
+  map[k] = { status, updatedAt: stamp };
+  safeSetJSON(TS_STORAGE_GSC, map);
+  renderSeoAndAdsenseTab();
+  renderSidebarKeywords();
+  const labels = {
+    none: '미발행/대기',
+    requested: 'GSC 색인 요청 완료',
+    indexed: '구글 색인됨 ✅',
+    needsfix: '미색인·보강 필요 ⚠️'
+  };
+  showToast(`🔎 구글 서치콘솔 상태가 [${labels[status] || status}]로 저장되었습니다.`);
+}
+
+function setChannelTrack(track, silent = false) {
+  activeChannelTrack = track === 'home' ? 'home' : 'seo';
+  safeSetJSON(TS_STORAGE_TRACK, activeChannelTrack);
+  updateTrackSwitcherUi();
+  if (!silent) {
+    renderWriterView();
+    showToast(
+      activeChannelTrack === 'home'
+        ? '🏠 트랙 B (티스토리 홈·스토리 피드: 직장·자기계발 / 리빙·스타일) 문체로 전환되었습니다.'
+        : '🔍 트랙 A (구글 SEO 롱테일: 예외조건·계산비교·신청오류) 모드로 전환되었습니다.'
+    );
+  }
+}
+
+function updateTrackSwitcherUi() {
+  const seoBtn = document.getElementById('track-pill-seo');
+  const homeBtn = document.getElementById('track-pill-home');
+  const hint = document.getElementById('track-live-hint');
+  if (seoBtn) seoBtn.className = 'track-pill' + (activeChannelTrack === 'seo' ? ' active-seo' : '');
+  if (homeBtn) homeBtn.className = 'track-pill' + (activeChannelTrack === 'home' ? ' active-home' : '');
+  if (hint) {
+    const recTab = getRecommendedHomeTab(currentItem);
+    hint.innerHTML = activeChannelTrack === 'home'
+      ? `🏠 <b>티스토리 홈 피드 모드:</b> 추천 탭 <b>[${recTab}]</b> · 경험담/실수담 도입 + 댓글 유도 마무리 적용`
+      : `🔍 <b>구글 SEO 롱테일 모드:</b> 티스토리 홈 탭 무시 · <b>예외조건·계산비교·신청오류 해결</b> + GSC 색인 집중`;
+  }
+}
+
+function openGscInspectorTab() {
+  setActiveView('writer');
+  switchWriterTab('seo');
+  const el = document.getElementById('gsc-inspector-card');
+  if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function setRadarAngleFilter(angle, btn) {
+  radarAngleFilter = angle || 'ALL';
+  document.querySelectorAll('.angle-filter-bar .angle-pill').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  renderRadarGrid();
+}
+
+function setScheduleTrackMode(mode) {
+  scheduleTrackMode = mode || 'mix';
+  ['mix', 'seo', 'home'].forEach(m => {
+    const b = document.getElementById(`sched-mode-${m}`);
+    if (b) b.classList.toggle('active', m === scheduleTrackMode);
+  });
+  renderTistorySchedule();
+}
+
+function getScheduledTistoryQueue(pool) {
+  const freshAll = sortItemsBySeoPriority(
+    getAllTistoryItems().filter(it => !isTistoryExcluded(it, pool)),
+    'seo'
+  );
+  const seoOnly = freshAll.filter(it => !isHomeStoryItem(it));
+  const homeOnly = freshAll.filter(it => isHomeStoryItem(it));
+  if (scheduleTrackMode === 'seo') return seoOnly.slice(0, 12);
+  if (scheduleTrackMode === 'home') return homeOnly.slice(0, 12);
+  const queue = [];
+  let si = 0, hi = 0;
+  while (queue.length < 12 && (si < seoOnly.length || hi < homeOnly.length)) {
+    for (let k = 0; k < 3 && si < seoOnly.length && queue.length < 12; k++) {
+      queue.push(seoOnly[si++]);
+    }
+    if (hi < homeOnly.length && queue.length < 12) {
+      queue.push(homeOnly[hi++]);
+    }
+    if (si >= seoOnly.length && hi < homeOnly.length && queue.length < 12) {
+      queue.push(homeOnly[hi++]);
+    }
+  }
+  return queue;
+}
+
+function buildHomeStoryTitles(item) {
+  const kw = formatReadableKeyword(item.keyword);
+  const tab = getRecommendedHomeTab(item);
+  if (isHomeStoryItem(item) && Array.isArray(item.titles) && item.titles.length >= 3) {
+    return item.titles.slice(0, 3).map(humanizePostTitle);
+  }
+  return [
+    `${kw}, 직접 챙겨보면서 겪은 실수와 현실적인 해결 기록 (${tab} 추천)`,
+    `알고 있었는데도 놓칠 뻔했던 ${kw} 실전 후기: 시간·돈 아낀 체크포인트`,
+    `직장인이 ${kw} 준비할 때 꼭 걸리는 함정과 한 번에 정리한 경험담`
+  ];
+}
+
+function copyCustomStoryTitle(encodedTitle) {
+  const title = decodeURIComponent(encodedTitle || '');
+  if (!title) return;
+  const h1El = document.getElementById('preview-h1-title');
+  if (h1El) h1El.textContent = title;
+  copyPlainText(title, '🏠 티스토리 홈 피드용 스토리 제목이 복사되었습니다!');
+}
+
 function loadTsSettings() {
   const def = {
     blogUrl: 'https://giraffe-choi.tistory.com',
@@ -6303,8 +6830,18 @@ function buildTistoryArticleHtmlRaw(item, plan = 1, mode = 'wysiwyg') {
     ? `\n  ${TS_SPACER_P}\n  ${renderAiryTistoryParagraphs(escapeHtml(personalNote))}`
     : '';
 
-  const introHtml = `${renderAiryTistoryParagraphs(openerPair[0])}${personalHtml}\n  ${TS_SPACER_P}\n  ${renderAiryTistoryParagraphs(openerPair[1])}`;
-  const summaryBoxHtml = renderKeditorSummaryBox(summaryBoxTitles[seed % summaryBoxTitles.length], kb.keyTakeaways || []);
+  const homeTabName = getRecommendedHomeTab(item);
+  const homeStoryLead = activeChannelTrack === 'home'
+    ? `\n  ${TS_SPACER_P}\n  ${renderKeditorTipQuote(`✍️ [${homeTabName}] 직접 챙겨보며 겪은 현실 경험 한 줄`, personalNote || `${readableKw} 문제로 막상 직접 조회하고 비교해 보니, 공식 안내문만 읽을 때와는 다르게 실제 단계에서 헷갈리는 지점이 분명히 있더라고요. 시행착오를 줄이실 수 있게 핵심만 경험 순서대로 정리해 봅니다.`)}`
+    : '';
+  const seoErrorCheckBox = activeChannelTrack === 'seo'
+    ? `\n  ${TS_SPACER_P}\n  ${renderKeditorTipQuote('🛠️ 공식 사이트에 잘 안 나오는 신청 오류·예외 해결 체크', `진행 중 조회가 안 되거나 예외 조건에 걸린다면 ① 본인·가족 소득/가입 기준일 불일치 ② 모바일 앱 캐시·공동인증서 연동 오류 ③ 기한 외 접수 또는 서류 누락 여부를 먼저 확인하세요. 아래 비교표와 계산 예시에서 내 상황의 예외 경계선을 바로 대조해 볼 수 있습니다.`)}`
+    : '';
+  const introHtml = `${renderAiryTistoryParagraphs(openerPair[0])}${activeChannelTrack === 'seo' ? personalHtml : ''}${homeStoryLead}\n  ${TS_SPACER_P}\n  ${renderAiryTistoryParagraphs(openerPair[1])}${seoErrorCheckBox}`;
+  const summaryBoxHtml = renderKeditorSummaryBox(
+    activeChannelTrack === 'home' ? `📌 직접 해보고 정리한 ${readableKw} 핵심 요약` : summaryBoxTitles[seed % summaryBoxTitles.length],
+    kb.keyTakeaways || []
+  );
 
   // 2. Clean comparison table with explicit Tistory font spans inside every cell
   const compareHeadCells = (kb.compareHeaders || ['구분', '일반 진행 시', '꼼꼼히 챙겼을 때']).map(h =>
@@ -6345,6 +6882,9 @@ function buildTistoryArticleHtmlRaw(item, plan = 1, mode = 'wysiwyg') {
   <p data-ke-size="size18" style="line-height: 1.85;"><span style="font-family: '${fName}'; color: #006dd7;"><b>Q. ${f.q}</b></span></p>
   ${renderAiryTistoryParagraphs(f.a)}`).join(`\n  ${TS_SPACER_P}\n`);
 
+  const homeClosingHtml = activeChannelTrack === 'home'
+    ? `\n  ${TS_SPACER_P}\n  ${renderKeditorTipQuote('💬 마무리하며 — 여러분은 어떻게 챙기고 계신가요?', `막상 한 번만 기준을 잡아두면 다음부터는 10분도 안 걸리지만, 처음 시작할 때가 가장 막막한 것 같습니다. ${readableKw} 진행하시면서 헷갈렸던 부분이나 직접 써보신 절약·환급 노하우가 있다면 댓글로 편하게 나눠주세요.`)}`
+    : '';
   const sourcesLine = (kb.sources || []).map(s => escapeHtml(s.label.split(' - ')[0])).join(' · ');
   const jsonLdHtml = mode === 'html' ? '\n' + buildFaqJsonLdScript(kb.faqs) : '';
 
@@ -6417,7 +6957,7 @@ function buildTistoryArticleHtmlRaw(item, plan = 1, mode = 'wysiwyg') {
   ${TS_SPACER_P}
   ${renderStyledKeditorH2('ts-sec-faq', '05', faqHeadings[seed % faqHeadings.length], plan)}
   ${TS_SPACER_P}
-  ${faqItemsHtml}
+  ${faqItemsHtml}${homeClosingHtml}
   ${buildTistoryInternalLinksBoxHtml(item)}
   ${TS_SPACER_P}
   <p data-ke-size="size14" style="line-height: 1.75;"><span style="font-family: '${fName}'; color: #666666;">※ 위 내용은 ${sourcesLine || '관련 법령 및 주무 기관'}의 최신 공식 안내 자료를 바탕으로 정리했으며, 개인별 조건에 따라 세부 적용 결과는 달라질 수 있습니다.</span></p>${jsonLdHtml}
@@ -6642,6 +7182,7 @@ function getAllTistoryItems() {
     byKey.set(k, merged);
   };
   for (const it of (TISTORY_RADAR_DATA || [])) upsert(it, false, false);
+  for (const it of (TISTORY_HOME_STORY_SEEDS || [])) upsert(it, false, true);
   for (const it of (TISTORY_RESERVE_BANK || [])) upsert(it, false, false);
   for (const it of (RUNTIME_RADAR_DATA || [])) upsert(it, true, false);
   for (const it of (CUSTOM_TS_ITEMS || [])) upsert(it, true, true);
@@ -6671,7 +7212,11 @@ function renderSidebarKeywords() {
 
   const q = normalizeKey(sidebarSearchQuery);
   const filtered = all.filter(it => {
-    if (sidebarCategory !== 'ALL' && it.category !== sidebarCategory) return false;
+    if (sidebarCategory === 'HOME_STORY') {
+      if (!isHomeStoryItem(it)) return false;
+    } else if (sidebarCategory !== 'ALL' && it.category !== sidebarCategory) {
+      return false;
+    }
     const lt = inferTargetAndIntentJs(it);
     const searchable = `${it.keyword || ''} ${it.readableKeyword || ''} ${it.badge || ''} ${it.seasonLabel || ''} ${lt.targetAudience} ${lt.searchIntent}`;
     if (q && !normalizeKey(searchable).includes(q)) return false;
@@ -6699,6 +7244,9 @@ function renderSidebarKeywords() {
           <span class="sb-cpc-pill">${escapeHtml(it.cpcUsd || '$1.80')}</span>
         </div>
         <div class="sb-lt-meta">
+          ${isHomeStoryItem(it)
+            ? `<span class="track-badge-home" title="티스토리 홈 피드 추천 탭: ${escapeHtml(getRecommendedHomeTab(it))}">🏠 ${escapeHtml(getRecommendedHomeTab(it))}</span>`
+            : `<span class="track-badge-seo" title="구글 SEO 롱테일 고단가 공략">🔍 구글SEO</span>`}
           <span class="sb-intent-pill" title="예상 검색 의도">🎯 ${escapeHtml(lt.searchIntent)}</span>
           <span class="sb-target-pill" title="공략 타깃 독자: ${escapeHtml(lt.targetAudience)}">👤 ${escapeHtml(lt.targetAudience)}</span>
         </div>
@@ -6842,6 +7390,19 @@ function renderTitlesAndSlugTab() {
       `).join('')}
     </div>
 
+    <div class="seo-card-section" style="border-color:#fed7aa; background:#fffaf5;">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+        <b style="font-size:13.5px; color:#9a3412;">🏠 티스토리 홈·스토리 피드용 경험담 제목 3종 (추천 탭: ${escapeHtml(getRecommendedHomeTab(currentItem))})</b>
+        <span style="font-size:11px; color:#9a3412;">내부 피드·구독자 유입을 노릴 때 클릭해 복사</span>
+      </div>
+      ${buildHomeStoryTitles(currentItem).map((t, idx) => `
+        <button type="button" class="title-choice-btn" style="border-color:#fed7aa;" onclick="copyCustomStoryTitle('${encodeURIComponent(t)}')">
+          <span><b>홈피드 ${idx + 1}.</b> ${escapeHtml(t)}</span>
+          <span class="title-copy-badge" style="background:#fff7ed; color:#c2410c;">홈피드 제목 복사</span>
+        </button>
+      `).join('')}
+    </div>
+
     <div class="seo-card-section">
       <div style="display:flex; justify-content:space-between; align-items:center;">
         <b style="font-size:13.5px;">🔗 티스토리 문자 주소(URL Slug) 추천</b>
@@ -6875,7 +7436,55 @@ function renderSeoAndAdsenseTab() {
   const commaTags = currentItem.commaTags || `${currentItem.keyword}, ${currentItem.keyword}조건, ${currentItem.keyword}신청방법, 금융절세가이드`;
   const faqSchema = buildFaqJsonLdScript(kb.faqs);
 
+  const tsSettings = loadTsSettings();
+  const baseUrl = String(tsSettings.blogUrl || 'https://giraffe-choi.tistory.com').replace(/\/+$/, '');
+  const slugVal = currentItem.slug || makeEnglishSlug(currentItem.keyword);
+  const fullPostUrl = `${baseUrl}/entry/${slugVal}`;
+  const gscRec = getGscStatusForKeyword(currentItem.keyword);
+  const gscMapAll = getGscStatusMap();
+  const gscVals = Object.values(gscMapAll);
+  const indexedCnt = gscVals.filter(v => v.status === 'indexed').length;
+  const reqCnt = gscVals.filter(v => v.status === 'requested').length;
+  const fixCnt = gscVals.filter(v => v.status === 'needsfix').length;
+  const safeKwForGsc = escapeHtml(currentItem.keyword).replace(/'/g, '&#39;');
+  const recHomeTab = getRecommendedHomeTab(currentItem);
+  const angleTags = classifyLongtailAngles(currentItem);
+  const angleLabelMap = {
+    exception: '⚠️ 특정 예외 조건',
+    calc: '🧮 실제 계산 비교',
+    error: '🛠️ 신청 오류 해결',
+    home: `🏠 홈피드 경험담 (${recHomeTab})`
+  };
+
   box.innerHTML = `
+    <div id="gsc-inspector-card" class="seo-card-section" style="border-color:#93c5fd; background:linear-gradient(180deg,#eff6ff 0%,#ffffff 100%);">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
+        <b style="font-size:14px; color:#1e3a8a;">🔎 구글 서치콘솔(GSC) 색인 상태 점검 & 듀얼 트랙 가이드</b>
+        <span style="font-size:11.5px; font-weight:800; color:#1d4ed8;">전체 기록: 색인됨 ${indexedCnt} · 요청 ${reqCnt} · 보강필요 ${fixCnt}</span>
+      </div>
+      <div style="font-size:12px; color:#334155; line-height:1.55;">
+        <b>예상 발행 URL:</b> <code style="background:#ffffff; border:1px solid #cbd5e1; padding:2px 6px; border-radius:5px; color:#1d4ed8;">${escapeHtml(fullPostUrl)}</code>
+      </div>
+      <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+        <button type="button" class="btn-adblue btn-xs" onclick="copyPlainText('${escapeHtml(fullPostUrl)}', '🔗 GSC URL 검사용 발행 주소가 복사되었습니다!')">📋 발행 URL 복사</button>
+        <a href="https://search.google.com/search-console" target="_blank" rel="noopener noreferrer" class="btn-outline btn-xs" style="text-decoration:none; border-color:#93c5fd; color:#1d4ed8;">🔎 구글 서치콘솔 URL 검사 열기 ↗</a>
+        <a href="https://www.google.com/search?q=${encodeURIComponent('site:' + fullPostUrl.replace(/^https?:\/\//, ''))}" target="_blank" rel="noopener noreferrer" class="btn-outline btn-xs" style="text-decoration:none;">🌐 Google site: 색인 확인 ↗</a>
+      </div>
+      <div class="gsc-status-row">
+        <span style="font-size:11.5px; font-weight:800; color:#334155;">이 글의 GSC 색인 상태:</span>
+        <button type="button" class="gsc-state-btn ${gscRec.status === 'none' ? 'active-none' : ''}" onclick="setGscStatusForKeyword('${safeKwForGsc}', 'none')">미발행</button>
+        <button type="button" class="gsc-state-btn ${gscRec.status === 'requested' ? 'active-requested' : ''}" onclick="setGscStatusForKeyword('${safeKwForGsc}', 'requested')">📤 색인 요청 완료</button>
+        <button type="button" class="gsc-state-btn ${gscRec.status === 'indexed' ? 'active-indexed' : ''}" onclick="setGscStatusForKeyword('${safeKwForGsc}', 'indexed')">✅ 구글 색인됨</button>
+        <button type="button" class="gsc-state-btn ${gscRec.status === 'needsfix' ? 'active-needsfix' : ''}" onclick="setGscStatusForKeyword('${safeKwForGsc}', 'needsfix')">⚠️ 미색인·보강필요</button>
+        ${gscRec.updatedAt ? `<span style="font-size:11px; color:#64748b;">(최근 갱신: ${escapeHtml(gscRec.updatedAt)})</span>` : ''}
+      </div>
+      <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center; padding-top:4px; border-top:1px solid #dbeafe;">
+        <span style="font-size:11.5px; font-weight:800; color:#334155;">공략 포인트:</span>
+        ${angleTags.map(a => `<span class="${a === 'home' ? 'track-badge-home' : 'track-badge-seo'}">${escapeHtml(angleLabelMap[a] || a)}</span>`).join('')}
+        <span style="font-size:11.5px; color:#475569;">· 홈피드 병행 시 <b>${escapeHtml(recHomeTab)}</b> 결의 경험담 2~3줄 추가 권장</span>
+      </div>
+    </div>
+
     <div class="seo-card-section">
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
         <b style="font-size:14px; color:#1d4ed8;">💰 애드센스 문맥 입찰(Contextual Bidding) 매칭 분석</b>
@@ -7030,6 +7639,7 @@ function scrollToPhotoCard(idx) {
 
 function renderWriterView() {
   if (!currentItem) currentItem = getAllTistoryItems()[0];
+  updateTrackSwitcherUi();
   updateWriterTopMeta();
   renderSidebarKeywords();
   renderArticlePreview();
@@ -7444,6 +8054,9 @@ function findOrCreateTistoryItem(rawKw, preferredCat = 'AUTO', extra = {}) {
 function openWriterForKeyword(rawKw, preferredCat = 'AUTO') {
   currentItem = findOrCreateTistoryItem(rawKw, preferredCat);
   currentSelectedTitleIdx = 0;
+  if (currentItem && currentItem.track === 'home') {
+    setChannelTrack('home', true);
+  }
   lastConvertedOverlapPct = null;
   toggleSidebarDrawer(false);
   setActiveView('writer');
@@ -7881,7 +8494,14 @@ function renderRadarGrid() {
 
   const filtered = getAllTistoryItems()
     .filter(it => !isTistoryExcluded(it, pool))
-    .filter(it => radarCategory === 'ALL' || it.category === radarCategory)
+    .filter(it => {
+      if (radarCategory === 'HOME_STORY') return isHomeStoryItem(it);
+      return radarCategory === 'ALL' || it.category === radarCategory;
+    })
+    .filter(it => {
+      if (radarAngleFilter === 'ALL') return true;
+      return classifyLongtailAngles(it).includes(radarAngleFilter);
+    })
     .filter(it => {
       if (!q) return true;
       const lt = inferTargetAndIntentJs(it);
@@ -7950,10 +8570,10 @@ function runHighCpcDiscovery() {
   }
   const base = raw.replace(/\s+/g, '');
   const suffixes = [
-    { suf: '연봉별손익분기계산', intent: '계산·손익분기', cpc: '$2.45', desc: '연봉·소득 구간별 실제 환급/손익분기점 계산 표 공략' },
-    { suf: '전환후후회예외조건', intent: '예외·후회방지', cpc: '$2.25', desc: '갈아탄 뒤 불리해지는 유형과 철회/원복 예외 조건 타겟' },
-    { suf: '중도해지불이익손해계산', intent: '중도해지·손해방지', cpc: '$2.10', desc: '16.5% 세금·위약금 추징과 피하는 현실 대처 기준' },
-    { suf: '탈락방지신청기한대처', intent: '예외·탈락방지', cpc: '$1.90', desc: '전산 마감·자격 박탈 방지 사전 체크 및 해결 절차' }
+    { suf: '특정예외조건탈락방지', intent: '예외·탈락방지', cpc: '$2.30', desc: '⚠️ 공식 사이트가 지나치는 예외 조건·자격 탈락 경계선 공략 (구글 SEO)' },
+    { suf: '실제계산비교손익분기', intent: '계산·손익분기', cpc: '$2.55', desc: '🧮 소득·금액 구간별 실제 계산 비교표 & 손익분기점 공략 (구글 SEO)' },
+    { suf: '신청과정오류막힘해결', intent: '오류·막힘해결', cpc: '$2.15', desc: '🛠️ 신청·조회 중 서류 누락·전산 오류 막힘 해결 절차 공략 (구글 SEO)' },
+    { suf: '직접해본실전후기실수담', intent: '실전후기·경험담', cpc: '$1.95', desc: '🏠 직장·자기계발 / 리빙·스타일 결의 개인 경험담·실수담 (티스토리 홈 피드)' }
   ];
   const box = document.getElementById('discovered-cpc-box');
   const grid = document.getElementById('discovered-cpc-grid');
@@ -8284,10 +8904,7 @@ function renderTistorySchedule() {
   const intervalHrs = parseInt(document.getElementById('schedule-interval-select')?.value || '24', 10);
   const pool = getUnifiedExcludedPool();
 
-  const queue = sortItemsBySeoPriority(
-    getAllTistoryItems().filter(it => !isTistoryExcluded(it, pool)),
-    'seo'
-  ).slice(0, 12);
+  const queue = getScheduledTistoryQueue(pool);
 
   const box = document.getElementById('schedule-queue-list');
   if (!box) return;
@@ -8310,7 +8927,12 @@ function renderTistorySchedule() {
         <div style="display:flex; align-items:center; gap:10px; min-width:0; flex:1;">
           <span class="cpc-badge-tag">#${idx + 1} · ${dateStr}</span>
           <div style="min-width:0; flex:1;">
-            <div style="font-size:13.5px; font-weight:800; color:#0f172a; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${escapeHtml(title)}</div>
+            <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap; margin-bottom:2px;">
+              ${isHomeStoryItem(it)
+                ? `<span class="track-badge-home">🏠 홈피드 · ${escapeHtml(getRecommendedHomeTab(it))}</span>`
+                : `<span class="track-badge-seo">🔍 구글 SEO · GSC 색인대상</span>`}
+              <div style="font-size:13.5px; font-weight:800; color:#0f172a; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${escapeHtml(title)}</div>
+            </div>
             <div style="font-size:11.5px; color:#64748b;">주제: <b>${escapeHtml(readable)}</b> · 👤 ${escapeHtml(lt.targetAudience)} · 🎯 <b>${escapeHtml(lt.searchIntent)}</b> · SEO <b style="color:#c2410c;">${seoScore}점</b> · 예상 단가 <b style="color:#1d4ed8;">${escapeHtml(it.cpcUsd)}</b>${it.seasonLabel ? ` · ${escapeHtml(it.seasonLabel)}` : ''}</div>
           </div>
         </div>
@@ -8329,16 +8951,14 @@ function copyTistoryScheduleText() {
   const baseTime = startInp?.value ? new Date(startInp.value) : new Date();
   const intervalHrs = parseInt(document.getElementById('schedule-interval-select')?.value || '24', 10);
   const pool = getUnifiedExcludedPool();
-  const queue = sortItemsBySeoPriority(
-    getAllTistoryItems().filter(it => !isTistoryExcluded(it, pool)),
-    'seo'
-  ).slice(0, 12);
+  const queue = getScheduledTistoryQueue(pool);
 
   const lines = queue.map((it, idx) => {
     const dt = new Date(baseTime.getTime() + idx * intervalHrs * 3600 * 1000);
     const dateStr = `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}-${String(dt.getDate()).padStart(2, '0')} ${String(dt.getHours()).padStart(2, '0')}:00`;
     const readable = decodeHtmlEntities(it.readableKeyword || formatReadableKeyword(it.keyword));
-    return `[${idx + 1}] ${dateStr} | SEO ${estimateFallbackSeoScore(it)}점 | CPC ${it.cpcUsd} | ${readable} | ${decodeHtmlEntities((it.titles && it.titles[0]) || readable)}`;
+    const trackLabel = isHomeStoryItem(it) ? `홈피드(${getRecommendedHomeTab(it)})` : '구글SEO';
+    return `[${idx + 1}] ${dateStr} | ${trackLabel} | SEO ${estimateFallbackSeoScore(it)}점 | CPC ${it.cpcUsd} | ${readable} | ${decodeHtmlEntities((it.titles && it.titles[0]) || readable)}`;
   });
   copyPlainText(lines.join('\n'), '📅 티스토리 SEO 추천 예약발행 계획표가 복사되었습니다!');
 }
