@@ -2,8 +2,8 @@
   "schemaVersion": 2,
   "longtailMode": true,
   "recommendedPace": "1일 1포스팅 (주 4~5개 고품질 발행)",
-  "generatedAt": "2026-12-21T10:39:11+09:00",
-  "nowKstDate": "2026-12-21",
+  "generatedAt": "2026-12-22T04:58:51+09:00",
+  "nowKstDate": "2026-12-22",
   "seasonWindow": "2026년 12월~1월 구글 1페이지 롱테일 윈도우",
   "rssUrl": "https://giraffe-choi.tistory.com/rss",
   "rssFetchStatus": "ok",
@@ -41,11 +41,11 @@
     ]
   },
   "sourcesSummary": {
-    "googleTrendsKrFinanceCount": 1,
-    "googleNewsRecentCount": 15,
-    "googleSuggestCount": 73,
+    "googleTrendsKrFinanceCount": 0,
+    "googleNewsRecentCount": 12,
+    "googleSuggestCount": 72,
     "daumSuggestCount": 28,
-    "liveDiscoveredKept": 3,
+    "liveDiscoveredKept": 2,
     "feedErrors": []
   },
   "keywords": [
@@ -103,9 +103,9 @@
         "부양가족 소득 100만원"
       ],
       "source": "curated_catalog",
-      "seoScore": 86,
+      "seoScore": 90,
       "scoreBreakdown": {
-        "trendScore": 19,
+        "trendScore": 23,
         "seasonScore": 24,
         "intentScore": 18,
         "cpcScore": 15,
@@ -114,7 +114,8 @@
       "seasonLabel": "🔥 12월 핵심 시즌",
       "trendEvidence": [
         "구글 자동완성(연말정산 부모님 소득 확인 방법)",
-        "다음 자동완성(연말정산 부모님 소득 확인)"
+        "다음 자동완성(연말정산 부모님 소득 확인)",
+        "최신뉴스 1건"
       ],
       "rank": 1
     },
@@ -436,72 +437,6 @@
       "rank": 6
     },
     {
-      "keyword": "중개형ISA3년만기연금저축전환300만원추가세액공제조건",
-      "readableKeyword": "중개형 ISA 3년 만기 연금저축 전환(300만 원 추가 세액공제)",
-      "slug": "isa-3year-maturity-pension-transfer-300m",
-      "category": "📑 세무·절세",
-      "cpcUsd": "$2.10",
-      "cpcTier": "초고단가 S급",
-      "ctrScore": 97,
-      "searchVol": "7,100",
-      "competition": "낮음 (구글 1페이지 롱테일 공략)",
-      "compLevel": "low",
-      "badge": "만기 60일 이내 · 기존 900만 한도 + 300만 추가",
-      "targetAudience": "ISA 3년 만기 도래자·연금 추가 공제 희망자",
-      "searchIntent": "계산·절세전략",
-      "longtailAngle": "만기 해지일로부터 60일 시한과 전환액 10%(최대 300만) 추가 16.5% 환급 vs 손실 종목 처리",
-      "intentType": "계산·절세전략",
-      "isLongtail": true,
-      "hook": "중개형 ISA 의무가입 3년 만기 후 60일 이내 연금저축·IRP로 이체 시 전환금의 10%(최대 300만 원) 추가 세액공제로 49.5만 원 더 돌려받는 조건",
-      "heroPhotoKey": "dividend_stock_calendar_kr",
-      "titles": [
-        "ISA 3년 만기 후 60일 내 연금저축 전환하면 최대 49.5만 원 더 환급받는 계산법",
-        "ISA 만기 해지 vs 연장(풍차돌리기), 연금 900만 원 이미 채운 사람에게 유리한 선택",
-        "ISA 전환 시 주의할 점: 원금 2,000만 원 vs 3,000만 원 중 얼마를 옮겨야 딱 맞을까?",
-        "ISA 계좌 안에 손실 난 ETF·배당주가 섞여 있을 때 만기 정산 손익통산 체크포인트",
-        "만기 해지 60일 넘기면 추가 공제 0원! 증권사 앱에서 비대면 전환 신청하는 순서"
-      ],
-      "commaTags": "ISA만기연금전환, ISA300만원추가세액공제, ISA3년만기60일, ISA연금저축이체, 49만5천원환급, 중개형ISA풍차돌리기",
-      "metaDesc": "중개형 ISA 3년 만기 해지 후 60일 이내 연금계좌 전환 시 추가 세액공제(전환액 10%, 최대 300만 원) 계산과 만기 연장 vs 전환 유불리를 정리했습니다.",
-      "adTriggers": [
-        "ISA 만기 전환",
-        "연금저축 300만 추가공제",
-        "중개형 ISA 비과세",
-        "연금계좌 이체"
-      ],
-      "activeMonths": "all",
-      "peakMonths": [
-        11,
-        12,
-        1,
-        3
-      ],
-      "expiryMonthDay": [
-        12,
-        31
-      ],
-      "evergreen": true,
-      "suggestSeeds": [
-        "ISA 연금저축 전환 300만원",
-        "ISA 3년 만기"
-      ],
-      "source": "curated_catalog",
-      "seoScore": 79,
-      "scoreBreakdown": {
-        "trendScore": 12,
-        "seasonScore": 25,
-        "intentScore": 18,
-        "cpcScore": 14,
-        "seoOpportunityScore": 10
-      },
-      "seasonLabel": "⏰ 12/31 마감 D-10",
-      "trendEvidence": [
-        "구글 자동완성(isa 연금저축 전환)",
-        "최신뉴스 1건"
-      ],
-      "rank": 7
-    },
-    {
       "keyword": "4세대실손전환후후회하는경우와6개월내철회조건",
       "readableKeyword": "4·5세대 실손 전환 후 후회하는 경우와 6개월 내 철회(원복) 조건",
       "slug": "silson-switch-regret-and-6month-cancel-rule",
@@ -560,7 +495,7 @@
       },
       "seasonLabel": "🔥 12월 핵심 시즌",
       "trendEvidence": [],
-      "rank": 8
+      "rank": 7
     },
     {
       "keyword": "전세보증보험HUG공시가126%초과거절시보증금반환대처",
@@ -621,74 +556,7 @@
       },
       "seasonLabel": "🔥 12월 핵심 시즌",
       "trendEvidence": [],
-      "rank": 9
-    },
-    {
-      "keyword": "신용카드체크카드소득공제연봉별황금비율계산",
-      "readableKeyword": "신용·체크카드 소득공제 연봉별 황금비율(25% 초과)",
-      "slug": "credit-debit-card-deduction-salary-ratio",
-      "category": "📑 세무·절세",
-      "cpcUsd": "$1.85",
-      "cpcTier": "고단가 A+급",
-      "ctrScore": 97,
-      "searchVol": "7,600",
-      "competition": "낮음 (구글 1페이지 롱테일 공략)",
-      "compLevel": "low",
-      "badge": "총급여 25% 문턱 · 15% vs 30% 배분",
-      "targetAudience": "연말정산 앞둔 직장인·맞벌이 가구",
-      "searchIntent": "계산·환급",
-      "longtailAngle": "총급여 4천·6천·8천만 원별 카드 공제 손익분기 금액과 맞벌이 몰아주기 계산",
-      "intentType": "계산·환급",
-      "isLongtail": true,
-      "hook": "총급여의 25%까지는 혜택 큰 신용카드로, 초과분부터 공제율 30% 체크·현금영수증으로 전환하는 연봉 구간별 실제 절세 계산표",
-      "heroPhotoKey": "yearend_card_deduction_kr",
-      "titles": [
-        "연봉 4천·6천·8천만 원별 신용카드·체크카드 25% 황금비율 실제 금액 계산표",
-        "12월에 체크카드만 쓴다고 세금 더 돌려받을까? 공제 한도 300만 원 초과 시 주의할 점",
-        "맞벌이 부부 카드 사용액, 연봉 높은 쪽 vs 낮은 쪽 누가 긁어야 환급액이 클까?",
-        "의료비·자동차 구입비·통신비를 카드로 내면 소득공제 제외되는 항목 구분법",
-        "대중교통·전통시장·도서공연·체육시설 추가 한도 300만 원까지 알뜰히 채우는 순서"
-      ],
-      "commaTags": "신용카드소득공제황금비율, 연봉25퍼센트계산, 체크카드30퍼센트, 맞벌이카드몰아주기, 카드공제한도초과, 연말정산카드전략",
-      "metaDesc": "연봉 4,000만~8,000만 원대별 25% 사용 문턱 계산부터 신용카드(15%)·체크카드(30%) 공제 한도 초과 판단, 맞벌이 몰아주기 손익을 구체적 수치로 정리했습니다.",
-      "adTriggers": [
-        "체크카드 소득공제",
-        "연말정산 카드 황금비율",
-        "맞벌이 절세 전략",
-        "카드 한도 계산"
-      ],
-      "activeMonths": [
-        10,
-        11,
-        12,
-        1,
-        2
-      ],
-      "peakMonths": [
-        11,
-        12,
-        1
-      ],
-      "expiryMonthDay": null,
-      "evergreen": true,
-      "suggestSeeds": [
-        "신용카드 체크카드 비율",
-        "연봉 25% 카드공제"
-      ],
-      "source": "curated_catalog",
-      "seoScore": 77,
-      "scoreBreakdown": {
-        "trendScore": 14,
-        "seasonScore": 24,
-        "intentScore": 18,
-        "cpcScore": 11,
-        "seoOpportunityScore": 10
-      },
-      "seasonLabel": "🔥 12월 핵심 시즌",
-      "trendEvidence": [
-        "최신뉴스 1건"
-      ],
-      "rank": 10
+      "rank": 8
     },
     {
       "keyword": "고향사랑기부제10만원초과기부시연봉별환급손익계산",
@@ -752,12 +620,12 @@
         "cpcScore": 9,
         "seoOpportunityScore": 10
       },
-      "seasonLabel": "⏰ 12/31 마감 D-10",
+      "seasonLabel": "⏰ 12/31 마감 D-9",
       "trendEvidence": [
         "구글 자동완성(고향사랑기부제 10만원 초과)",
         "최신뉴스 2건"
       ],
-      "rank": 11
+      "rank": 9
     },
     {
       "keyword": "미국주식양도소득세250만원손익통산연말매도마감일",
@@ -817,11 +685,76 @@
         "cpcScore": 14,
         "seoOpportunityScore": 10
       },
-      "seasonLabel": "⏰ 12/31 마감 D-10",
+      "seasonLabel": "⏰ 12/31 마감 D-9",
       "trendEvidence": [
         "구글 자동완성(미국주식 양도세 250만원)"
       ],
-      "rank": 12
+      "rank": 10
+    },
+    {
+      "keyword": "중개형ISA3년만기연금저축전환300만원추가세액공제조건",
+      "readableKeyword": "중개형 ISA 3년 만기 연금저축 전환(300만 원 추가 세액공제)",
+      "slug": "isa-3year-maturity-pension-transfer-300m",
+      "category": "📑 세무·절세",
+      "cpcUsd": "$2.10",
+      "cpcTier": "초고단가 S급",
+      "ctrScore": 97,
+      "searchVol": "7,100",
+      "competition": "낮음 (구글 1페이지 롱테일 공략)",
+      "compLevel": "low",
+      "badge": "만기 60일 이내 · 기존 900만 한도 + 300만 추가",
+      "targetAudience": "ISA 3년 만기 도래자·연금 추가 공제 희망자",
+      "searchIntent": "계산·절세전략",
+      "longtailAngle": "만기 해지일로부터 60일 시한과 전환액 10%(최대 300만) 추가 16.5% 환급 vs 손실 종목 처리",
+      "intentType": "계산·절세전략",
+      "isLongtail": true,
+      "hook": "중개형 ISA 의무가입 3년 만기 후 60일 이내 연금저축·IRP로 이체 시 전환금의 10%(최대 300만 원) 추가 세액공제로 49.5만 원 더 돌려받는 조건",
+      "heroPhotoKey": "dividend_stock_calendar_kr",
+      "titles": [
+        "ISA 3년 만기 후 60일 내 연금저축 전환하면 최대 49.5만 원 더 환급받는 계산법",
+        "ISA 만기 해지 vs 연장(풍차돌리기), 연금 900만 원 이미 채운 사람에게 유리한 선택",
+        "ISA 전환 시 주의할 점: 원금 2,000만 원 vs 3,000만 원 중 얼마를 옮겨야 딱 맞을까?",
+        "ISA 계좌 안에 손실 난 ETF·배당주가 섞여 있을 때 만기 정산 손익통산 체크포인트",
+        "만기 해지 60일 넘기면 추가 공제 0원! 증권사 앱에서 비대면 전환 신청하는 순서"
+      ],
+      "commaTags": "ISA만기연금전환, ISA300만원추가세액공제, ISA3년만기60일, ISA연금저축이체, 49만5천원환급, 중개형ISA풍차돌리기",
+      "metaDesc": "중개형 ISA 3년 만기 해지 후 60일 이내 연금계좌 전환 시 추가 세액공제(전환액 10%, 최대 300만 원) 계산과 만기 연장 vs 전환 유불리를 정리했습니다.",
+      "adTriggers": [
+        "ISA 만기 전환",
+        "연금저축 300만 추가공제",
+        "중개형 ISA 비과세",
+        "연금계좌 이체"
+      ],
+      "activeMonths": "all",
+      "peakMonths": [
+        11,
+        12,
+        1,
+        3
+      ],
+      "expiryMonthDay": [
+        12,
+        31
+      ],
+      "evergreen": true,
+      "suggestSeeds": [
+        "ISA 연금저축 전환 300만원",
+        "ISA 3년 만기"
+      ],
+      "source": "curated_catalog",
+      "seoScore": 75,
+      "scoreBreakdown": {
+        "trendScore": 8,
+        "seasonScore": 25,
+        "intentScore": 18,
+        "cpcScore": 14,
+        "seoOpportunityScore": 10
+      },
+      "seasonLabel": "⏰ 12/31 마감 D-9",
+      "trendEvidence": [
+        "구글 자동완성(isa 연금저축 전환)"
+      ],
+      "rank": 11
     },
     {
       "keyword": "임금피크제직전DC형전환시점퇴직금손해계산기준",
@@ -881,7 +814,7 @@
       },
       "seasonLabel": "🔥 12월 핵심 시즌",
       "trendEvidence": [],
-      "rank": 13
+      "rank": 12
     },
     {
       "keyword": "국민연금임의계속가입자격",
@@ -933,7 +866,7 @@
         "구글 자동완성(임의계속가입제도)",
         "다음 자동완성(국민연금 임의계속가입제도)"
       ],
-      "rank": 14
+      "rank": 13
     },
     {
       "keyword": "연말정산월세세액공제집주인동의없이현금영수증신청",
@@ -995,6 +928,71 @@
       "trendEvidence": [
         "구글 자동완성(연말정산 월세 집주인)"
       ],
+      "rank": 14
+    },
+    {
+      "keyword": "신용카드체크카드소득공제연봉별황금비율계산",
+      "readableKeyword": "신용·체크카드 소득공제 연봉별 황금비율(25% 초과)",
+      "slug": "credit-debit-card-deduction-salary-ratio",
+      "category": "📑 세무·절세",
+      "cpcUsd": "$1.85",
+      "cpcTier": "고단가 A+급",
+      "ctrScore": 97,
+      "searchVol": "7,600",
+      "competition": "낮음 (구글 1페이지 롱테일 공략)",
+      "compLevel": "low",
+      "badge": "총급여 25% 문턱 · 15% vs 30% 배분",
+      "targetAudience": "연말정산 앞둔 직장인·맞벌이 가구",
+      "searchIntent": "계산·환급",
+      "longtailAngle": "총급여 4천·6천·8천만 원별 카드 공제 손익분기 금액과 맞벌이 몰아주기 계산",
+      "intentType": "계산·환급",
+      "isLongtail": true,
+      "hook": "총급여의 25%까지는 혜택 큰 신용카드로, 초과분부터 공제율 30% 체크·현금영수증으로 전환하는 연봉 구간별 실제 절세 계산표",
+      "heroPhotoKey": "yearend_card_deduction_kr",
+      "titles": [
+        "연봉 4천·6천·8천만 원별 신용카드·체크카드 25% 황금비율 실제 금액 계산표",
+        "12월에 체크카드만 쓴다고 세금 더 돌려받을까? 공제 한도 300만 원 초과 시 주의할 점",
+        "맞벌이 부부 카드 사용액, 연봉 높은 쪽 vs 낮은 쪽 누가 긁어야 환급액이 클까?",
+        "의료비·자동차 구입비·통신비를 카드로 내면 소득공제 제외되는 항목 구분법",
+        "대중교통·전통시장·도서공연·체육시설 추가 한도 300만 원까지 알뜰히 채우는 순서"
+      ],
+      "commaTags": "신용카드소득공제황금비율, 연봉25퍼센트계산, 체크카드30퍼센트, 맞벌이카드몰아주기, 카드공제한도초과, 연말정산카드전략",
+      "metaDesc": "연봉 4,000만~8,000만 원대별 25% 사용 문턱 계산부터 신용카드(15%)·체크카드(30%) 공제 한도 초과 판단, 맞벌이 몰아주기 손익을 구체적 수치로 정리했습니다.",
+      "adTriggers": [
+        "체크카드 소득공제",
+        "연말정산 카드 황금비율",
+        "맞벌이 절세 전략",
+        "카드 한도 계산"
+      ],
+      "activeMonths": [
+        10,
+        11,
+        12,
+        1,
+        2
+      ],
+      "peakMonths": [
+        11,
+        12,
+        1
+      ],
+      "expiryMonthDay": null,
+      "evergreen": true,
+      "suggestSeeds": [
+        "신용카드 체크카드 비율",
+        "연봉 25% 카드공제"
+      ],
+      "source": "curated_catalog",
+      "seoScore": 73,
+      "scoreBreakdown": {
+        "trendScore": 10,
+        "seasonScore": 24,
+        "intentScore": 18,
+        "cpcScore": 11,
+        "seoOpportunityScore": 10
+      },
+      "seasonLabel": "🔥 12월 핵심 시즌",
+      "trendEvidence": [],
       "rank": 15
     },
     {
@@ -1178,8 +1176,8 @@
       "rank": 18
     },
     {
-      "keyword": "임의계속가입제도신청방법",
-      "readableKeyword": "임의계속가입제도 신청방법",
+      "keyword": "임의계속가입신청방법",
+      "readableKeyword": "임의계속가입 신청방법",
       "slug": "nhis-voluntary-longtail",
       "category": "📱 통신·생활비",
       "cpcUsd": "$1.65",
@@ -1194,20 +1192,20 @@
       "longtailAngle": "구체적 금액·예외 조건으로 1페이지를 노리는 롱테일 주제(상황별 대처)",
       "intentType": "상황별 대처",
       "isLongtail": true,
-      "hook": "'임의계속가입제도 신청방법' 실제 조건별 계산 예시와 손해 보는 예외 기준, 문제 해결 순서를 정리한 롱테일 초안",
+      "hook": "'임의계속가입 신청방법' 실제 조건별 계산 예시와 손해 보는 예외 기준, 문제 해결 순서를 정리한 롱테일 초안",
       "heroPhotoKey": "",
       "titles": [
-        "임의계속가입제도 신청방법, 내 소득·상황에서 실제로 얼마 차이 날까? 계산 기준",
-        "임의계속가입제도 신청방법 몰라서 손해 보거나 불리해지는 예외 조건 3가지",
-        "임의계속가입제도 신청방법 비대면 조회·신청 순서와 꼭 확인할 현실 포인트",
-        "임의계속가입제도 신청방법 조건별 유불리 비교, 전환·신청 전 체크 기준",
-        "임의계속가입제도 신청방법 자주 묻는 예외 질문 3가지, 헷갈리는 부분만 정리"
+        "임의계속가입 신청방법, 내 소득·상황에서 실제로 얼마 차이 날까? 계산 기준",
+        "임의계속가입 신청방법 몰라서 손해 보거나 불리해지는 예외 조건 3가지",
+        "임의계속가입 신청방법 비대면 조회·신청 순서와 꼭 확인할 현실 포인트",
+        "임의계속가입 신청방법 조건별 유불리 비교, 전환·신청 전 체크 기준",
+        "임의계속가입 신청방법 자주 묻는 예외 질문 3가지, 헷갈리는 부분만 정리"
       ],
-      "commaTags": "임의계속가입제도신청방법, 임의계속가입제도 신청방법, 임의계속가입제도신청방법계산, 임의계속가입제도신청방법예외",
-      "metaDesc": "구체적인 검색 의도에 맞춘 임의계속가입제도 신청방법 계산 예시, 불리한 예외 조건 및 실전 대처 순서를 정리했습니다.",
+      "commaTags": "임의계속가입신청방법, 임의계속가입 신청방법, 임의계속가입신청방법계산, 임의계속가입신청방법예외",
+      "metaDesc": "구체적인 검색 의도에 맞춘 임의계속가입 신청방법 계산 예시, 불리한 예외 조건 및 실전 대처 순서를 정리했습니다.",
       "adTriggers": [
-        "임의계속가입제도 신청방법 계산",
-        "임의계속가입제도 신청방법 예외",
+        "임의계속가입 신청방법 계산",
+        "임의계속가입 신청방법 예외",
         "손익 비교"
       ],
       "activeMonths": "all",
@@ -1225,61 +1223,9 @@
       "seasonLabel": "📌 상시 롱테일",
       "trendEvidence": [
         "구글 자동완성(임의계속가입제도)",
-        "다음 자동완성(국민연금 임의계속가입제도)"
+        "다음 자동완성(건강보험 임의계속가입신청방법)"
       ],
       "rank": 19
-    },
-    {
-      "keyword": "임의계속가입자신청",
-      "readableKeyword": "임의계속가입자 신청",
-      "slug": "nhis-voluntary-longtail",
-      "category": "📱 통신·생활비",
-      "cpcUsd": "$1.65",
-      "cpcTier": "고단가 A급",
-      "ctrScore": 95,
-      "searchVol": "4,200",
-      "competition": "낮음 (구글 1페이지 롱테일 실시간 발굴)",
-      "compLevel": "low",
-      "badge": "롱테일 자동완성 발굴",
-      "targetAudience": "은퇴자·부모님 부양 직장인",
-      "searchIntent": "상황별 대처",
-      "longtailAngle": "구체적 금액·예외 조건으로 1페이지를 노리는 롱테일 주제(상황별 대처)",
-      "intentType": "상황별 대처",
-      "isLongtail": true,
-      "hook": "'임의계속가입자 신청' 실제 조건별 계산 예시와 손해 보는 예외 기준, 문제 해결 순서를 정리한 롱테일 초안",
-      "heroPhotoKey": "",
-      "titles": [
-        "임의계속가입자 신청, 내 소득·상황에서 실제로 얼마 차이 날까? 계산 기준",
-        "임의계속가입자 신청 몰라서 손해 보거나 불리해지는 예외 조건 3가지",
-        "임의계속가입자 신청 비대면 조회·신청 순서와 꼭 확인할 현실 포인트",
-        "임의계속가입자 신청 조건별 유불리 비교, 전환·신청 전 체크 기준",
-        "임의계속가입자 신청 자주 묻는 예외 질문 3가지, 헷갈리는 부분만 정리"
-      ],
-      "commaTags": "임의계속가입자신청, 임의계속가입자 신청, 임의계속가입자신청계산, 임의계속가입자신청예외",
-      "metaDesc": "구체적인 검색 의도에 맞춘 임의계속가입자 신청 계산 예시, 불리한 예외 조건 및 실전 대처 순서를 정리했습니다.",
-      "adTriggers": [
-        "임의계속가입자 신청 계산",
-        "임의계속가입자 신청 예외",
-        "손익 비교"
-      ],
-      "activeMonths": "all",
-      "peakMonths": [],
-      "evergreen": true,
-      "source": "live_google_daum_suggest",
-      "seoScore": 72,
-      "scoreBreakdown": {
-        "trendScore": 19,
-        "seasonScore": 15,
-        "intentScore": 18,
-        "cpcScore": 10,
-        "seoOpportunityScore": 10
-      },
-      "seasonLabel": "📌 상시 롱테일",
-      "trendEvidence": [
-        "구글 자동완성(임의계속가입제도)",
-        "다음 자동완성(건강보험료 임의계속가입)"
-      ],
-      "rank": 20
     },
     {
       "keyword": "의료비세액공제실손보험수령액차감누락가산세기준",
@@ -1345,7 +1291,7 @@
       "trendEvidence": [
         "구글 자동완성(의료비 세액공제 실손보험)"
       ],
-      "rank": 21
+      "rank": 20
     },
     {
       "keyword": "국민연금조기수령30%감액vs정상수령손익분기나이계산",
@@ -1404,7 +1350,7 @@
       },
       "seasonLabel": "📌 상시 롱테일",
       "trendEvidence": [],
-      "rank": 22
+      "rank": 21
     },
     {
       "keyword": "운전자보험변호사선임비용경찰조사단계특약중복가입불리조건",
@@ -1464,7 +1410,7 @@
       },
       "seasonLabel": "📌 상시 롱테일",
       "trendEvidence": [],
-      "rank": 23
+      "rank": 22
     },
     {
       "keyword": "주택연금공시가12억초과가입예외와집값상승시상속손익계산",
@@ -1523,7 +1469,7 @@
       },
       "seasonLabel": "📌 상시 롱테일",
       "trendEvidence": [],
-      "rank": 24
+      "rank": 23
     },
     {
       "keyword": "실업급여자발적퇴사예외인정사유와주40시간기준일액모의계산",
@@ -1582,7 +1528,7 @@
       },
       "seasonLabel": "📌 상시 롱테일",
       "trendEvidence": [],
-      "rank": 25
+      "rank": 24
     },
     {
       "keyword": "건강보험본인부담상한제소득분위별환급액과실손보험중복차감주의",
@@ -1640,7 +1586,7 @@
       },
       "seasonLabel": "📌 상시 롱테일",
       "trendEvidence": [],
-      "rank": 26
+      "rank": 25
     },
     {
       "keyword": "계약갱신청구권전월세5%인상전환율계산과집주인실거주거절대응",
@@ -1703,7 +1649,7 @@
       "trendEvidence": [
         "구글 자동완성(연말정산 월세 집주인)"
       ],
-      "rank": 27
+      "rank": 26
     }
   ],
   "droppedAudit": {
@@ -1777,12 +1723,12 @@
       {
         "keyword": "프리랜서종합소득세5월단순경비율기준경비율세금차이",
         "readableKeyword": "프리랜서 5월 종합소득세 단순경비율 vs 기준경비율 세금 차이",
-        "reason": "시즌 마감일(5/31) 경과 204일"
+        "reason": "시즌 마감일(5/31) 경과 205일"
       },
       {
         "keyword": "여름철에어컨전기요금누진세450kWh구간돌파시요금폭탄계산",
         "readableKeyword": "여름철 에어컨 전기요금 누진세 450kWh 돌파 시 요금 계산",
-        "reason": "시즌 마감일(8/31) 경과 112일"
+        "reason": "시즌 마감일(8/31) 경과 113일"
       }
     ],
     "ambiguousOrUnsafe": [
@@ -1798,6 +1744,11 @@
       },
       {
         "keyword": "임의계속가입제도",
+        "reason": "검색 의도(조건·비교·계산·환급·신청) 불명확",
+        "source": "suggest"
+      },
+      {
+        "keyword": "임의계속가입자",
         "reason": "검색 의도(조건·비교·계산·환급·신청) 불명확",
         "source": "suggest"
       },
@@ -1842,11 +1793,6 @@
         "source": "suggest"
       },
       {
-        "keyword": "퇴사후 의료보험 임의계속가입",
-        "reason": "검색 의도(조건·비교·계산·환급·신청) 불명확",
-        "source": "suggest"
-      },
-      {
         "keyword": "연말정산 월세 집주인 변경",
         "reason": "검색 의도(조건·비교·계산·환급·신청) 불명확",
         "source": "suggest"
@@ -1858,6 +1804,11 @@
       },
       {
         "keyword": "25년 중도퇴사자 연말정산",
+        "reason": "검색 의도(조건·비교·계산·환급·신청) 불명확",
+        "source": "suggest"
+      },
+      {
+        "keyword": "건강보험 임의계속가입 기간",
         "reason": "검색 의도(조건·비교·계산·환급·신청) 불명확",
         "source": "suggest"
       },
@@ -1880,49 +1831,48 @@
         "keyword": "중도퇴사자 연말정산 기간",
         "reason": "검색 의도(조건·비교·계산·환급·신청) 불명확",
         "source": "suggest"
-      },
-      {
-        "keyword": "중도퇴사자 연말정산 5월",
-        "reason": "검색 의도(조건·비교·계산·환급·신청) 불명확",
-        "source": "suggest"
       }
     ],
     "duplicateCandidates": [],
     "irrelevantTrends": [
       {
-        "term": "이진우",
+        "term": "대진연",
         "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
       },
       {
-        "term": "총학생회",
+        "term": "시장",
         "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
       },
       {
-        "term": "한국산업인력공단",
+        "term": "대한민국",
         "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
       },
       {
-        "term": "인벤",
+        "term": "버거킹",
         "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
       },
       {
-        "term": "인터엑스",
+        "term": "엘리자베스 올슨",
         "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
       },
       {
-        "term": "안랩",
+        "term": "해커",
         "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
       },
       {
-        "term": "중국",
+        "term": "골드만삭스",
         "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
       },
       {
-        "term": "저축",
+        "term": "김연아",
         "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
       },
       {
-        "term": "우회전",
+        "term": "이시아",
+        "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
+      },
+      {
+        "term": "오영준",
         "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
       }
     ]
