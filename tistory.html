@@ -1943,7 +1943,7 @@ const TISTORY_RADAR_DATA = [
   "hook": "2027년 1월 15일 연말정산 간소화 개통 직후 가장 많이 터지는 자료 누락·주소지 탈락 오류와 2026 귀속 신설 공제 한도 실계산 총정리",
   "heroPhotoKey": "ts_yearend_family_docs_1",
   "titles": [
-    "2027 연말정산 간소화 누락·미조회 5가지 해결법 & 주말부부 월세·자녀 카드공제 실계산",
+    "2027 연말정산 간소화 누락 5가지 해결법·주말부부 월세 공제",
     "2026 귀속 연말정산 달라진 점: 주말부부 월세 공제 되는 구·안 되는 시 경계선 총정리",
     "초2 이하 예체능 학원비·자녀 수 카드 공제한도 확대, 연봉별 실제 환급액 차이 계산",
     "연말정산 간소화에 안 뜨는 안경·월세·기부금 영수증 오류 없이 제출하는 순서",
@@ -1999,7 +1999,7 @@ const TISTORY_RADAR_DATA = [
   "hook": "별도 심사 없이 3년간 보험료 50% 할인해 주는 5세대 실손 전환이 진짜 이득인지, 실손24로 지난 3년 놓친 보험금을 먼저 찾아야 하는지 실계산 비교",
   "heroPhotoKey": "ts_insurance_claim_1",
   "titles": [
-    "5세대 실손보험 전환 3년 50% 할인 진짜 이득일까? 1~4세대 유지 vs 전환 손익 계산",
+    "5세대 실손 전환 3년 50% 할인 손익 vs 실손24 3년 미청구 조회",
     "실손24로 최근 3년 놓친 실손보험금 찾는 법 & 병원 미연계·서류 오류 해결 가이드",
     "5세대 실손 전환 후 후회하는 3가지 유형과 2027년 5월 22일 마감 전 필수 체크리스트",
     "도수치료·비급여 병원비 잦은 사람은 절대 전환 금지? 세대별 실손 자기부담금 비교표",
@@ -2058,7 +2058,7 @@ const TISTORY_RADAR_DATA = [
   "hook": "2027년 1월 16일~31일 자동차세 연납 시 1598cc~2497cc 실제 절감액과 파킹통장 이자 비교, 위택스 신청 오류·중도매도 환급까지 한 번에 해결",
   "heroPhotoKey": "ts_car_tax_calc_1",
   "titles": [
-    "2027년 1월 자동차세 연납 4.58% 할인 배기량별 실계산 & 위택스 신청 오류 해결법",
+    "2027년 1월 자동차세 연납 4.58% 할인 계산·위택스 오류 해결",
     "자동차세 연납 vs 파킹통장 예치, 2027년 5% 공제율 기준 진짜 얼마 차이 날까?",
     "작년에 자동차세 연납했는데 올해 또 신청해야 할까? 자동이체·중복납부 오류 주의점",
     "자동차세 연납 후 차 팔거나 폐차하면 손해? 중도매도 일할 환급 계좌 신청 순서",
@@ -2112,7 +2112,7 @@ const TISTORY_RADAR_DATA = [
   "hook": "이자·배당이 1,001만 원이 되는 순간 0원에서 1,001만 원 전체가 합산되는 금융소득 절벽과 재산세 과표 5.4억 예외, 탈락 통보 시 조정신청 해결법",
   "heroPhotoKey": "ts_health_insurance_1",
   "titles": [
-    "건강보험 피부양자 탈락 기준 총정리: 소득 2,000만·금융소득 1,000만 절벽 예외 계산",
+    "건보 피부양자 탈락 기준: 소득 2,000만·금융소득 1,000만 예외",
     "재산세 과세표준 5.4억 초과~9억 이하인데 피부양자 유지되는 조건 & 1주택자 계산법",
     "국민연금 vs 개인연금·ISA, 피부양자 소득 합산에 들어가는 것과 안 들어가는 것 구분",
     "피부양자 탈락 통보받았을 때 지역가입자 폭탄 막는 해촉증명서·임의계속가입 대처법",
@@ -2176,7 +2176,7 @@ const TISTORY_RADAR_DATA = [
   "hook": "2026년 귀속부터 10만~20만 원 구간 세액공제가 44%로 대폭 상향! 10만 원 vs 20만 원 실제 순이익 계산표와 12월 말 마감 오류 해결법",
   "heroPhotoKey": "ts_yearend_family_docs_1",
   "titles": [
-    "고향사랑기부제 20만 원 44% 공제 신설! 10만 원 vs 20만 원 실제 순이익 계산표",
+    "고향사랑기부제 20만 원 44% 공제 신설: 10만 vs 20만 실손익",
     "고향사랑기부제 했다가 오히려 손해 보는 3가지 예외(결정세액 0원·주소지 오류·포인트 만료)",
     "12월 31일 마감 전 고향사랑기부제 20만 원 하면 답례품 6만 원+세액공제 14.4만 원 실계산",
     "고향사랑e음 결제 오류·주소지 기부 차단 뜰 때 3분 해결 체크리스트",
@@ -6115,30 +6115,49 @@ const HUMAN_OPENERS_BY_KEYWORD = {
   ]
 };
 
+function getShortNaturalTopic(itemOrKw) {
+  const raw = typeof itemOrKw === 'string'
+    ? itemOrKw
+    : (itemOrKw?.readableKeyword || formatReadableKeyword(itemOrKw?.keyword || ''));
+  let s = decodeHtmlEntities(String(raw || '')).trim();
+  // Strip parentheticals, ampersands, and trailing subclauses so it reads naturally inside Korean prose
+  s = s.split('(')[0].split('&')[0].split('vs')[0].split(':')[0].trim();
+  if (s.length > 20) {
+    const words = s.split(/\s+/);
+    let acc = '';
+    for (const w of words) {
+      if ((acc + ' ' + w).trim().length > 18) break;
+      acc = (acc + ' ' + w).trim();
+    }
+    if (acc.length >= 5) s = acc;
+  }
+  return s || '이번 제도';
+}
+
 function buildFallbackHumanOpener(rawKw, category, kb) {
-  const kw = formatReadableKeyword(rawKw);
+  const shortTopic = getShortNaturalTopic(rawKw);
   const cat = String(category || '');
   if (cat.includes('세무') || cat.includes('절세')) {
     return [
-      `세금이나 공제 관련 내용은 매년 조금씩 기준이 바뀌다 보니, 막상 내 상황에 대입해 보려고 하면 용어부터 낯설어서 헷갈릴 때가 많죠. 특히 <b>${escapeHtml(kw)}</b> 같은 내용은 주변 말만 듣고 넘겼다가 챙길 수 있는 환급 혜택을 놓치거나 반대로 나중에 수정신고를 해야 하는 일이 종종 생기더라고요.`,
-      `공식 안내 자료를 하나씩 대조해 보면서 실제로 가장 많이 헷갈리는 기준과 미리 챙겨두면 돈 아끼는 포인트만 보기 편하게 추려봤습니다.`
+      `${escapeHtml(shortTopic)} 기준은 매년 세부 조건이 조금씩 달라져서, 작년 기억만 믿고 넘겼다가 환급금을 놓치거나 반대로 추징 연락을 받는 경우가 의외로 많습니다.`,
+      `실제로 가장 많이 걸리는 예외 경계선과 내 상황에서 얼마가 차이 나는지 숫자로 바로 확인하실 수 있게 정리해 봤어요.`
     ];
   }
   if (cat.includes('보험')) {
     return [
-      `매달 빠져나가는 보험료나 병원비 환급 제도는 한 번 제대로 알아두면 생각보다 꽤 큰돈을 아낄 수 있는데도, 약관 글씨가 워낙 복잡해서 미뤄두기 쉬운 분야죠. 이번에는 많은 분들이 궁금해하시는 <b>${escapeHtml(kw)}</b> 내용을 현실적인 기준으로 짚어보려고 해요.`,
-      `단순히 좋다더라 하는 이야기 대신 내 조건에서 실제로 유리한지 따져보는 방법과 놓치기 쉬운 예외 조건까지 차근차근 정리해 봤습니다.`
+      `${escapeHtml(shortTopic)} 관련 내용은 약관 문구가 길고 예외가 많아서, 막상 청구하거나 갈아탈 때 손해 보는 경우가 종종 생깁니다.`,
+      `내 조건에서 유리한지 불리한지 따져보는 실계산 기준과 현장에서 자주 막히는 서류·오류 해결 순서만 핵심으로 짚어볼게요.`
     ];
   }
   if (cat.includes('통신') || cat.includes('생활')) {
     return [
-      `생활비를 줄이려고 가계부를 펼쳐보면 한 번만 손보면 매달 고정으로 지출을 아낄 수 있는 항목들이 눈에 띄죠. 그중에서도 <b>${escapeHtml(kw)}</b> 관련 내용은 처음 신청할 때만 조금 신경 쓰면 일 년 내내 체감이 꽤 크더라고요.`,
-      `막상 진행하려고 할 때 헷갈리기 쉬운 조건들과 중간에 손해 보지 않고 깔끔하게 마치는 순서를 알기 쉽게 정리해 볼게요.`
+      `${escapeHtml(shortTopic)} 항목은 한 번만 꼼꼼히 챙겨두면 일 년 내내 체감되는 고정비 절감 효과가 꽤 큰 편입니다.`,
+      `신청 과정에서 자주 헷갈리는 위약금·할인 조건과 막힘없이 끝내는 순서만 실전 기준으로 정리해 드릴게요.`
     ];
   }
   return [
-    `금리나 대출, 금융 제도는 내 돈과 직결되는 문제인데도 은행이나 기관 안내문만 보면 말이 참 어렵게 적혀 있죠. 그래서 <b>${escapeHtml(kw)}</b> 내용을 알아보실 때도 내 경우에 정확히 해당되는지 한 번에 감이 안 올 때가 많더라고요.`,
-    `실제로 조회하고 준비할 때 어떤 숫자부터 먼저 확인해야 시간 낭비를 줄일 수 있는지 핵심 순서대로 쉽게 풀어봤습니다.`
+    `${escapeHtml(shortTopic)} 조건은 금융사 안내문만 봐서는 내 경우에 정확한 손익이 한눈에 안 들어올 때가 많습니다.`,
+    `신청 버튼을 누르기 전에 먼저 확인해야 할 핵심 숫자와 불리해지는 예외 사례를 순서대로 짚어볼게요.`
   ];
 }
 
@@ -6583,7 +6602,7 @@ function renderStyledKeditorH2(id, numStr, text, plan = 1) {
     } else if (plan === 3) {
       prefix = `<span style="font-family: '${fName}'; color: #006dd7;"><b>체크 ${Number(numStr)}. </b></span>`;
     } else {
-      prefix = `<span style="font-family: '${fName}'; color: #006dd7;"><b>${numStr}. </b></span>`;
+      prefix = `<span style="font-family: '${fName}'; color: #006dd7;"><b>${numStr}｜</b></span>`;
     }
   }
   return `${TS_NATIVE_HR}\n  <h2 id="${id}" data-ke-size="size26" style="box-sizing: border-box; border-left: 7px solid #006dd7; border-bottom: 1px solid #e2e8f0; padding: 6px 12px; line-height: 1.45;">${prefix}<span style="font-family: '${fName}'; color: #111111;"><b>${text}</b></span></h2>`;
@@ -7110,35 +7129,44 @@ function buildTistoryArticleHtmlRaw(item, plan = 1, mode = 'wysiwyg') {
   const h2s = getPlanAdjustedHeadings(kb, item.keyword, plan);
   const seed = (item.keyword || '').length + plan;
 
+  const shortTopic = getShortNaturalTopic(item);
   const summaryBoxTitles = [
     '바쁘신 분들을 위한 핵심 요약',
-    `읽기 전에 먼저 보는 ${readableKw} 요약`,
-    '한눈에 짚어보는 핵심 포인트'
+    `읽기 전에 먼저 보는 ${shortTopic} 핵심`,
+    '핵심 기준 30초 요약'
   ];
 
   const faqHeadings = [
-    '주변에서 자주 헷갈려하는 질문 몇 가지',
-    '실제로 준비할 때 많이 물어보시는 궁금증',
-    '진행하다 막히기 쉬운 질문 모음'
+    '실제로 많이 헷갈리는 질문 모음',
+    '신청 전에 자주 묻는 핵심 궁금증',
+    '진행하다 막히기 쉬운 질문 정리'
   ];
 
-  // 1. Short, airy human intro + KEditor-native summary callout box right below intro
-  const openerPair = HUMAN_OPENERS_BY_KEYWORD[item.keyword] || buildFallbackHumanOpener(item.keyword, item.category, kb);
+  // 1. Unique per-article human intro (prioritize kb.lead1 & kb.lead2 so zero boilerplate repeats across posts)
+  const hasKbLeads = Boolean(kb && kb.lead1 && kb.lead2 && kb.lead1.trim().length > 25);
+  const openerPair = hasKbLeads
+    ? [humanizeKoreanProse(kb.lead1), humanizeKoreanProse(kb.lead2)]
+    : (HUMAN_OPENERS_BY_KEYWORD[item.keyword] || buildFallbackHumanOpener(item.keyword, item.category, kb));
   const personalNote = getPersonalNoteForKeyword(item.keyword).trim();
   const personalHtml = personalNote
     ? `\n  ${TS_SPACER_P}\n  ${renderAiryTistoryParagraphs(escapeHtml(personalNote))}`
     : '';
 
   const homeTabName = getRecommendedHomeTab(item);
-  const homeStoryLead = activeChannelTrack === 'home'
-    ? `\n  ${TS_SPACER_P}\n  ${renderKeditorTipQuote(`✍️ [${homeTabName}] 직접 챙겨보며 겪은 현실 경험 한 줄`, personalNote || `${readableKw} 문제로 막상 직접 조회하고 비교해 보니, 공식 안내문만 읽을 때와는 다르게 실제 단계에서 헷갈리는 지점이 분명히 있더라고요. 시행착오를 줄이실 수 있게 핵심만 경험 순서대로 정리해 봅니다.`)}`
+  const firstMistakeClean = (kb && Array.isArray(kb.sec2Mistakes) && kb.sec2Mistakes[0])
+    ? humanizeKoreanProse(stripTags(kb.sec2Mistakes[0]))
     : '';
-  const seoErrorCheckBox = activeChannelTrack === 'seo'
-    ? `\n  ${TS_SPACER_P}\n  ${renderKeditorTipQuote('🛠️ 공식 사이트에 잘 안 나오는 신청 오류·예외 해결 체크', `진행 중 조회가 안 되거나 예외 조건에 걸린다면 ① 본인·가족 소득/가입 기준일 불일치 ② 모바일 앱 캐시·공동인증서 연동 오류 ③ 기한 외 접수 또는 서류 누락 여부를 먼저 확인하세요. 아래 비교표와 계산 예시에서 내 상황의 예외 경계선을 바로 대조해 볼 수 있습니다.`)}`
+  const capturePortalName = (kb && kb.humanCapturePortal) ? kb.humanCapturePortal : '공식 조회 화면';
+
+  const homeStoryLead = activeChannelTrack === 'home'
+    ? `\n  ${TS_SPACER_P}\n  ${renderKeditorTipQuote(`✍️ [${homeTabName}] 직접 챙겨본 포인트`, personalNote || `${shortTopic} 관련해서 막상 직접 조회해 보니 공식 안내만 읽을 때와는 다르게 헷갈리는 지점이 꼭 있더라고요. ${firstMistakeClean || '아래 실제 비교표와 순서대로 확인하면 시행착오를 크게 줄일 수 있습니다.'}`)}`
+    : '';
+  const seoErrorCheckBox = (activeChannelTrack === 'seo' && firstMistakeClean)
+    ? `\n  ${TS_SPACER_P}\n  ${renderKeditorTipQuote(`🛠️ ${shortTopic} 진행 전 가장 많이 막히는 포인트`, `${firstMistakeClean} (${capturePortalName}에서 내 조건을 먼저 대조해 두면 반려·누락을 줄일 수 있습니다.)`)}`
     : '';
   const introHtml = `${renderAiryTistoryParagraphs(openerPair[0])}${activeChannelTrack === 'seo' ? personalHtml : ''}${homeStoryLead}\n  ${TS_SPACER_P}\n  ${renderAiryTistoryParagraphs(openerPair[1])}${seoErrorCheckBox}`;
   const summaryBoxHtml = renderKeditorSummaryBox(
-    activeChannelTrack === 'home' ? `📌 직접 해보고 정리한 ${readableKw} 핵심 요약` : summaryBoxTitles[seed % summaryBoxTitles.length],
+    activeChannelTrack === 'home' ? `📌 직접 정리한 ${shortTopic} 핵심 포인트` : summaryBoxTitles[seed % summaryBoxTitles.length],
     kb.keyTakeaways || []
   );
 
@@ -7265,8 +7293,15 @@ function buildTistoryArticleHtmlRaw(item, plan = 1, mode = 'wysiwyg') {
 
 function pBridgeForSection2(item) {
   const fName = getTsFontName();
-  const readableKw = formatReadableKeyword(item?.keyword || '이 제도');
-  const txt = breakKoreanReadableLines(`기본 기준을 확인하셨다면, 막상 신청할 때 아깝게 놓치기 쉬운 예외 조건들도 미리 짚어볼게요. <b>${escapeHtml(readableKw)}</b> 진행 전 꼭 살펴볼 항목들입니다.`, 43);
+  const shortTopic = getShortNaturalTopic(item || '이 제도');
+  const seed = String(item?.keyword || '').length;
+  const bridges = [
+    `큰 틀을 확인했다면, 실제로 신청할 때 가장 많이 걸리는 예외 조건과 오류 사례도 미리 체크해 두는 게 안전합니다.`,
+    `계산 기준보다 더 중요한 건 탈락 경계선입니다. <b>${escapeHtml(shortTopic)}</b> 진행 전 자주 막히는 지점만 추려봤어요.`,
+    `여기서부터는 공식 안내문만 대충 보고 넘어갔다가 뒤늦게 손해 보기 쉬운 현실 함정들입니다.`,
+    `실제 접수 단계에서 반려나 누락이 제일 많이 나오는 <b>${escapeHtml(shortTopic)}</b> 주의 포인트를 순서대로 짚어볼게요.`
+  ];
+  const txt = breakKoreanReadableLines(bridges[seed % bridges.length], 43);
   return `<p data-ke-size="size18" style="line-height: 1.9;"><span style="font-family: '${fName}'; color: #222222;">${txt}</span></p>`;
 }
 
@@ -7375,10 +7410,289 @@ async function renderTistoryRealPhotoStamp(photoUrl, captionRight) {
   return c.toDataURL('image/jpeg', 0.92);
 }
 
+function drawRoundedRectCanvas(ctx, x, y, w, h, r) {
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.arcTo(x + w, y, x + w, y + h, r);
+  ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r);
+  ctx.arcTo(x, y, x + w, y, r);
+  ctx.closePath();
+}
+
+function wrapCanvasTextLines(ctx, text, maxW, maxLines = 2) {
+  const s = String(text || '').trim();
+  if (!s) return [''];
+  const lines = [];
+  let cur = '';
+  for (let i = 0; i < s.length; i++) {
+    const ch = s[i];
+    if (ctx.measureText(cur + ch).width > maxW && cur.length > 0) {
+      lines.push(cur);
+      cur = ch;
+      if (lines.length >= maxLines - 1) {
+        let rest = s.slice(i);
+        while (ctx.measureText(rest + '…').width > maxW && rest.length > 1) rest = rest.slice(0, -1);
+        lines.push(rest + (rest.length < s.slice(i).length ? '…' : ''));
+        return lines;
+      }
+    } else {
+      cur += ch;
+    }
+  }
+  if (cur) lines.push(cur);
+  return lines;
+}
+
+function renderRealisticMobileCaptureCanvas(item, kb) {
+  // Authentic Korean mobile portal/app screen capture (1080x1350)
+  const W = 1080, H = 1350;
+  const c = document.createElement('canvas');
+  c.width = W; c.height = H;
+  const ctx = c.getContext('2d');
+  const font = '"Malgun Gothic", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif';
+  const shortTopic = getShortNaturalTopic(item);
+  const portalName = (kb && kb.humanCapturePortal ? kb.humanCapturePortal.split('·')[0].trim() : '공식 조회 포털').slice(0, 22);
+  const tableTitle = (kb && kb.calcTableTitle) ? kb.calcTableTitle : `${shortTopic} 조건별 실계산 조회`;
+  const headers = (kb && Array.isArray(kb.calcTableHeaders) && kb.calcTableHeaders.length >= 2)
+    ? kb.calcTableHeaders
+    : ['구분', '기준 금액', '적용 결과'];
+  const rows = (kb && Array.isArray(kb.calcTableRows) && kb.calcTableRows.length)
+    ? kb.calcTableRows.slice(0, 4)
+    : [['기본 조건', '조회 기준 확인', '적용 대상']];
+
+  // Background (soft Korean fintech/gov mobile app surface)
+  ctx.fillStyle = '#f3f5f8';
+  ctx.fillRect(0, 0, W, H);
+
+  // Top Android/iOS status bar
+  ctx.fillStyle = '#ffffff';
+  ctx.fillRect(0, 0, W, 178);
+  ctx.fillStyle = '#111827';
+  ctx.font = `700 32px ${font}`;
+  ctx.fillText('09:41', 46, 58);
+
+  // Signal / 5G / Battery icons (realistic minimal monochrome)
+  ctx.font = `700 28px ${font}`;
+  ctx.fillStyle = '#1f2937';
+  ctx.fillText('5G', W - 188, 56);
+  ctx.strokeStyle = '#1f2937';
+  ctx.lineWidth = 3;
+  drawRoundedRectCanvas(ctx, W - 118, 30, 62, 30, 6);
+  ctx.stroke();
+  ctx.fillStyle = '#16a34a';
+  ctx.fillRect(W - 113, 35, 44, 20);
+  ctx.fillStyle = '#1f2937';
+  ctx.fillRect(W - 54, 38, 6, 14);
+
+  // App header bar
+  ctx.fillStyle = '#334155';
+  ctx.font = `700 38px ${font}`;
+  ctx.fillText('‹', 42, 142);
+  ctx.fillStyle = '#0f172a';
+  ctx.font = `800 36px ${font}`;
+  ctx.fillText(portalName, 92, 140);
+
+  // Small subtle "조회 완료" pill on header right
+  drawRoundedRectCanvas(ctx, W - 216, 102, 172, 48, 24);
+  ctx.fillStyle = '#e0f2fe';
+  ctx.fill();
+  ctx.fillStyle = '#0369a1';
+  ctx.font = `700 24px ${font}`;
+  ctx.fillText('모의조회 결과', W - 196, 135);
+
+  // Hairline divider
+  ctx.fillStyle = '#e2e8f0';
+  ctx.fillRect(0, 178, W, 2);
+
+  // Summary Top Card (white rounded card)
+  drawRoundedRectCanvas(ctx, 40, 212, W - 80, 224, 28);
+  ctx.fillStyle = '#ffffff';
+  ctx.fill();
+  ctx.strokeStyle = '#e2e8f0';
+  ctx.lineWidth = 2;
+  ctx.stroke();
+
+  // Blue mini category badge
+  drawRoundedRectCanvas(ctx, 76, 246, 238, 44, 10);
+  ctx.fillStyle = '#eff6ff';
+  ctx.fill();
+  ctx.fillStyle = '#1d4ed8';
+  ctx.font = `700 24px ${font}`;
+  ctx.fillText('2026·2027 기준 반영', 94, 277);
+
+  ctx.fillStyle = '#0f172a';
+  ctx.font = `800 38px ${font}`;
+  const titleLines = wrapCanvasTextLines(ctx, tableTitle, W - 152, 2);
+  titleLines.forEach((ln, idx) => ctx.fillText(ln, 76, 344 + idx * 50));
+
+  // Main Calculation Cards (one realistic app row card per calcTableRow)
+  let cy = 468;
+  const cardH = 166;
+  rows.forEach((row, rIdx) => {
+    drawRoundedRectCanvas(ctx, 40, cy, W - 80, cardH, 24);
+    ctx.fillStyle = '#ffffff';
+    ctx.fill();
+    ctx.strokeStyle = rIdx === 0 ? '#93c5fd' : '#e5e7eb';
+    ctx.lineWidth = rIdx === 0 ? 3 : 2;
+    ctx.stroke();
+
+    const labelText = stripTags(row[0] || '');
+    const midText = stripTags(row[1] || '') + (row[2] ? ` · ${stripTags(row[2])}` : '');
+    const resultText = stripTags(row[row.length - 1] || '');
+
+    // Left row title
+    ctx.fillStyle = '#111827';
+    ctx.font = `800 30px ${font}`;
+    const lLines = wrapCanvasTextLines(ctx, labelText, W - 160, 1);
+    ctx.fillText(lLines[0], 76, cy + 54);
+
+    // Sub detail line
+    ctx.fillStyle = '#64748b';
+    ctx.font = `500 24px ${font}`;
+    const mLines = wrapCanvasTextLines(ctx, `${headers[1] || '기준'}: ${midText}`, W - 160, 1);
+    ctx.fillText(mLines[0], 76, cy + 96);
+
+    // Highlighted result pill at bottom of card
+    const isWarn = resultText.includes('탈락') || resultText.includes('손해') || resultText.includes('불가') || resultText.includes('비추천') || resultText.includes('❌');
+    drawRoundedRectCanvas(ctx, 76, cy + 112, W - 152, 40, 10);
+    ctx.fillStyle = isWarn ? '#fef2f2' : '#f0fdf4';
+    ctx.fill();
+    ctx.fillStyle = isWarn ? '#b91c1c' : '#15803d';
+    ctx.font = `700 24px ${font}`;
+    const rLines = wrapCanvasTextLines(ctx, `${headers[headers.length - 1] || '결과'}: ${resultText}`, W - 180, 1);
+    ctx.fillText(rLines[0], 92, cy + 140);
+
+    cy += cardH + 18;
+  });
+
+  // Bottom notice bar (authentic mobile portal disclaimer)
+  const noteY = Math.min(H - 142, cy + 10);
+  drawRoundedRectCanvas(ctx, 40, noteY, W - 80, 96, 18);
+  ctx.fillStyle = '#e2e8f0';
+  ctx.fill();
+  ctx.fillStyle = '#475569';
+  ctx.font = `600 22px ${font}`;
+  const authStr = (kb && kb.authority) ? kb.authority : '관계 기관 공식 기준';
+  const aLines = wrapCanvasTextLines(ctx, `※ ${authStr} 기준 예시이며 개인 조건에 따라 다를 수 있습니다.`, W - 130, 2);
+  aLines.forEach((ln, idx) => ctx.fillText(ln, 66, noteY + 38 + idx * 32));
+
+  // iOS home indicator pill
+  drawRoundedRectCanvas(ctx, W / 2 - 150, H - 28, 300, 10, 5);
+  ctx.fillStyle = '#94a3b8';
+  ctx.fill();
+
+  return c.toDataURL('image/png');
+}
+
+function renderRealisticDeskMemoPhotoCanvas(item, kb, variant = 0) {
+  // Authentic warm daylight smartphone-shot desk & handwritten-style checklist card (1200x675)
+  const W = 1200, H = 675;
+  const c = document.createElement('canvas');
+  c.width = W; c.height = H;
+  const ctx = c.getContext('2d');
+  const font = '"Malgun Gothic", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif';
+  const shortTopic = getShortNaturalTopic(item);
+
+  // Warm natural wood desk daylight gradient
+  const bg = ctx.createLinearGradient(0, 0, W, H);
+  if (variant === 0) {
+    bg.addColorStop(0, '#d9cbb8');
+    bg.addColorStop(0.55, '#c7b299');
+    bg.addColorStop(1, '#a99278');
+  } else {
+    bg.addColorStop(0, '#d4d8dd');
+    bg.addColorStop(0.55, '#bfc6ce');
+    bg.addColorStop(1, '#9ea7b2');
+  }
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, W, H);
+
+  // Soft window sunlight diagonal glow
+  const sun = ctx.createRadialGradient(220, 110, 40, 260, 140, 760);
+  sun.addColorStop(0, 'rgba(255, 250, 235, 0.42)');
+  sun.addColorStop(1, 'rgba(255, 250, 235, 0)');
+  ctx.fillStyle = sun;
+  ctx.fillRect(0, 0, W, H);
+
+  // Slightly rotated paper notepad on desk (candid smartphone angle)
+  ctx.save();
+  ctx.translate(W / 2, H / 2 + 8);
+  ctx.rotate(variant === 0 ? -0.016 : 0.014);
+
+  // Realistic paper drop shadow
+  ctx.shadowColor = 'rgba(28, 25, 23, 0.28)';
+  ctx.shadowBlur = 34;
+  ctx.shadowOffsetX = 10;
+  ctx.shadowOffsetY = 18;
+  drawRoundedRectCanvas(ctx, -470, -255, 940, 510, 10);
+  ctx.fillStyle = '#fcfbf7';
+  ctx.fill();
+  ctx.shadowColor = 'transparent';
+
+  // Subtle notebook ruled lines
+  ctx.strokeStyle = 'rgba(148, 163, 184, 0.28)';
+  ctx.lineWidth = 1.5;
+  for (let ly = -130; ly <= 210; ly += 68) {
+    ctx.beginPath();
+    ctx.moveTo(-430, ly);
+    ctx.lineTo(430, ly);
+    ctx.stroke();
+  }
+  // Red/amber top accent tape/header line
+  ctx.fillStyle = variant === 0 ? '#1d4ed8' : '#0f766e';
+  ctx.fillRect(-470, -255, 940, 12);
+
+  // Header on paper
+  ctx.fillStyle = '#1e293b';
+  ctx.font = `800 34px ${font}`;
+  const heading = variant === 0
+    ? `${shortTopic} 핵심 정리 메모`
+    : `${shortTopic} 신청 전 체크리스트`;
+  ctx.fillText(heading, -420, -182);
+
+  ctx.fillStyle = '#64748b';
+  ctx.font = `600 21px ${font}`;
+  ctx.fillText('2026·2027 기준 직접 정리', 180, -184);
+
+  // 3 concise real bullet lines from kb
+  const sourceList = variant === 0
+    ? (kb && Array.isArray(kb.keyTakeaways) ? kb.keyTakeaways : [])
+    : (kb && Array.isArray(kb.checklist) ? kb.checklist : (kb?.steps || []).map(s => `${s.title}: ${s.desc}`));
+  const itemsToDraw = sourceList.slice(0, 3);
+  let py = -96;
+  itemsToDraw.forEach((rawLine, idx) => {
+    const clean = stripTags(rawLine);
+    ctx.fillStyle = variant === 0 ? '#1d4ed8' : '#0f766e';
+    ctx.font = `800 25px ${font}`;
+    ctx.fillText(variant === 0 ? `0${idx + 1}.` : `☑`, -420, py);
+
+    ctx.fillStyle = '#1f2937';
+    ctx.font = `600 24px ${font}`;
+    const wrapped = wrapCanvasTextLines(ctx, clean, 770, 2);
+    wrapped.forEach((wln, wi) => {
+      ctx.fillText(wln, -365, py + wi * 34);
+    });
+    py += 108;
+  });
+
+  ctx.restore();
+
+  // Subtle natural smartphone lens vignette
+  const vig = ctx.createRadialGradient(W / 2, H / 2, H * 0.35, W / 2, H / 2, W * 0.72);
+  vig.addColorStop(0, 'rgba(0,0,0,0)');
+  vig.addColorStop(1, 'rgba(15, 23, 42, 0.16)');
+  ctx.fillStyle = vig;
+  ctx.fillRect(0, 0, W, H);
+
+  return c.toDataURL('image/jpeg', 0.92);
+}
+
 async function buildTistoryVisualsForCurrent() {
   if (!currentItem) return [];
   const item = currentItem;
   const readableKw = formatReadableKeyword(item.keyword);
+  const shortTopic = getShortNaturalTopic(item);
   const kb = item._customRewrittenKb || buildSynthesizedKbForTopic(item);
   const slugBase = item.slug || makeEnglishSlug(item.keyword);
   const srcNote = kb.sources && kb.sources[0] ? `참고기준: ${kb.sources[0].label.split('-')[0].trim()}` : '기린이야기 정리';
@@ -7391,34 +7705,45 @@ async function buildTistoryVisualsForCurrent() {
   const visuals = [];
 
   const defaultSlotLabels = [
-    '사진 1 · 도입부 아래 (대표사진 겸용)',
-    '사진 2 · 조건·숫자 계산 설명 구간',
-    '사진 3 · 온라인 신청·인증 방법 구간'
+    '사진 1 · 직접 찍은 듯한 대표·메모 실사',
+    '사진 2 · 직접 캡처한 듯한 모바일 조회 화면 (PNG)',
+    '사진 3 · 직접 정리한 신청·체크 현장 실사'
   ];
-  const defaultSuffixes = ['overview', 'criteria-check', 'online-guide'];
+  const defaultSuffixes = ['desk-photo', 'mobile-capture', 'checklist-photo'];
 
   for (let i = 0; i < targetCount; i++) {
     const picked = assignedSlots[i] || null;
-    const dataUrl = picked
-      ? await renderTistoryRealPhotoStamp(picked.url, srcNote)
-      : '';
+    let dataUrl = '';
+    let isMobileCapture = (i === 1 && targetCount === 3);
+
+    if (isMobileCapture) {
+      dataUrl = renderRealisticMobileCaptureCanvas(item, kb);
+    } else if (picked) {
+      const loadedReal = await loadImg(picked.url);
+      dataUrl = loadedReal
+        ? await renderTistoryRealPhotoStamp(picked.url, srcNote)
+        : renderRealisticDeskMemoPhotoCanvas(item, kb, i === 0 ? 0 : 1);
+    } else {
+      // Never leave a broken/missing slot: generate authentic smartphone desk-memo candid photo
+      dataUrl = renderRealisticDeskMemoPhotoCanvas(item, kb, i === 0 ? 0 : 1);
+    }
 
     const curMeta = curated && curated[i] ? curated[i] : null;
     const altFallback = i === 0
-      ? `${readableKw} 핵심 조건과 준비 서류를 함께 점검하는 모습`
+      ? `${shortTopic} 핵심 기준과 조건을 직접 정리한 대표 사진`
       : i === 1
-        ? `${readableKw} 세부 계산 기준과 주의할 점을 확인하는 모습`
-        : `${readableKw} 비대면 온라인 신청 및 인증 절차를 진행하는 모습`;
+        ? `${shortTopic} 모바일 포털 계산 결과 조회 캡처 화면`
+        : `${shortTopic} 신청 전 체크리스트와 절차를 확인하는 모습`;
 
     visuals.push({
       idx: i,
-      photoKey: picked ? picked.key : '',
+      photoKey: picked ? picked.key : (isMobileCapture ? 'mobile_capture_ui' : 'candid_desk_memo'),
       photoUrl: picked ? picked.url : '',
-      missing: !picked,
-      slotLabel: curMeta ? curMeta.slotLabel : defaultSlotLabels[i],
-      filename: `0${i + 1}-${slugBase}-${defaultSuffixes[i]}.jpg`,
-      altText: curMeta ? curMeta.altText : (picked?.label ? `${readableKw} - ${picked.label.replace(/\s*실사$/, '')}` : altFallback),
-      canSwap: Boolean(picked) && alloc.stats.spareUnusedCount > 0,
+      missing: false,
+      slotLabel: isMobileCapture ? defaultSlotLabels[1] : (curMeta ? curMeta.slotLabel : defaultSlotLabels[i]),
+      filename: `0${i + 1}-${slugBase}-${defaultSuffixes[i]}.${isMobileCapture ? 'png' : 'jpg'}`,
+      altText: isMobileCapture ? altFallback : (curMeta ? curMeta.altText : (picked?.label ? `${shortTopic} - ${picked.label.replace(/\s*실사$/, '')}` : altFallback)),
+      canSwap: !isMobileCapture && Boolean(picked) && alloc.stats.spareUnusedCount > 0,
       spareUnusedCount: alloc.stats.spareUnusedCount,
       dataUrl
     });
