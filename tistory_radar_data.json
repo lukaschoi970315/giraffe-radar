@@ -2,8 +2,8 @@
   "schemaVersion": 2,
   "longtailMode": true,
   "recommendedPace": "1일 1포스팅 (주 4~5개 고품질 발행)",
-  "generatedAt": "2026-12-22T12:36:12+09:00",
-  "nowKstDate": "2026-12-22",
+  "generatedAt": "2026-12-23T02:45:18+09:00",
+  "nowKstDate": "2026-12-23",
   "seasonWindow": "2026년 12월~1월 구글 1페이지 롱테일 윈도우",
   "rssUrl": "https://giraffe-choi.tistory.com/rss",
   "rssFetchStatus": "ok",
@@ -42,7 +42,7 @@
   },
   "sourcesSummary": {
     "googleTrendsKrFinanceCount": 0,
-    "googleNewsRecentCount": 13,
+    "googleNewsRecentCount": 15,
     "googleSuggestCount": 73,
     "daumSuggestCount": 28,
     "liveDiscoveredKept": 2,
@@ -103,9 +103,9 @@
         "부양가족 소득 100만원"
       ],
       "source": "curated_catalog",
-      "seoScore": 90,
+      "seoScore": 86,
       "scoreBreakdown": {
-        "trendScore": 23,
+        "trendScore": 19,
         "seasonScore": 24,
         "intentScore": 18,
         "cpcScore": 15,
@@ -114,8 +114,7 @@
       "seasonLabel": "🔥 12월 핵심 시즌",
       "trendEvidence": [
         "구글 자동완성(연말정산 부모님 소득 확인 방법)",
-        "다음 자동완성(연말정산 부모님 소득 확인)",
-        "최신뉴스 1건"
+        "다음 자동완성(연말정산 부모님 소득 확인)"
       ],
       "rank": 1
     },
@@ -683,10 +682,10 @@
         "cpcScore": 9,
         "seoOpportunityScore": 10
       },
-      "seasonLabel": "⏰ 12/31 마감 D-9",
+      "seasonLabel": "⏰ 12/31 마감 D-8",
       "trendEvidence": [
         "구글 자동완성(고향사랑기부제 10만원 초과)",
-        "최신뉴스 2건"
+        "최신뉴스 4건"
       ],
       "rank": 10
     },
@@ -748,7 +747,7 @@
         "cpcScore": 14,
         "seoOpportunityScore": 10
       },
-      "seasonLabel": "⏰ 12/31 마감 D-9",
+      "seasonLabel": "⏰ 12/31 마감 D-8",
       "trendEvidence": [
         "구글 자동완성(미국주식 양도세 250만원)"
       ],
@@ -813,7 +812,7 @@
         "cpcScore": 14,
         "seoOpportunityScore": 10
       },
-      "seasonLabel": "⏰ 12/31 마감 D-9",
+      "seasonLabel": "⏰ 12/31 마감 D-8",
       "trendEvidence": [
         "구글 자동완성(isa 연금저축 전환)"
       ],
@@ -1724,12 +1723,12 @@
       {
         "keyword": "프리랜서종합소득세5월단순경비율기준경비율세금차이",
         "readableKeyword": "프리랜서 5월 종합소득세 단순경비율 vs 기준경비율 세금 차이",
-        "reason": "시즌 마감일(5/31) 경과 205일"
+        "reason": "시즌 마감일(5/31) 경과 206일"
       },
       {
         "keyword": "여름철에어컨전기요금누진세450kWh구간돌파시요금폭탄계산",
         "readableKeyword": "여름철 에어컨 전기요금 누진세 450kWh 돌파 시 요금 계산",
-        "reason": "시즌 마감일(8/31) 경과 113일"
+        "reason": "시즌 마감일(8/31) 경과 114일"
       }
     ],
     "ambiguousOrUnsafe": [
@@ -1837,43 +1836,43 @@
     "duplicateCandidates": [],
     "irrelevantTrends": [
       {
-        "term": "유품 정리",
+        "term": "국내총생산",
         "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
       },
       {
-        "term": "국무회의",
+        "term": "일본 지진",
         "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
       },
       {
-        "term": "축구 감독",
+        "term": "서천 지진",
         "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
       },
       {
-        "term": "강원 fc",
+        "term": "한국 지진",
         "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
       },
       {
-        "term": "경기도",
+        "term": "재난문자",
         "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
       },
       {
-        "term": "대구신문",
+        "term": "돌싱앤모솔2",
         "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
       },
       {
-        "term": "박군",
+        "term": "두번째 시그널",
         "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
       },
       {
-        "term": "박보검",
+        "term": "이차 전지",
         "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
       },
       {
-        "term": "로렌젠",
+        "term": "강원랜드",
         "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
       },
       {
-        "term": "대상포진백신",
+        "term": "자동차",
         "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
       }
     ]
