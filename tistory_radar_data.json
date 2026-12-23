@@ -2,7 +2,7 @@
   "schemaVersion": 2,
   "longtailMode": true,
   "recommendedPace": "1일 1포스팅 (주 4~5개 고품질 발행)",
-  "generatedAt": "2026-12-23T02:45:18+09:00",
+  "generatedAt": "2026-12-23T11:58:48+09:00",
   "nowKstDate": "2026-12-23",
   "seasonWindow": "2026년 12월~1월 구글 1페이지 롱테일 윈도우",
   "rssUrl": "https://giraffe-choi.tistory.com/rss",
@@ -41,7 +41,7 @@
     ]
   },
   "sourcesSummary": {
-    "googleTrendsKrFinanceCount": 0,
+    "googleTrendsKrFinanceCount": 1,
     "googleNewsRecentCount": 15,
     "googleSuggestCount": 73,
     "daumSuggestCount": 28,
@@ -685,7 +685,7 @@
       "seasonLabel": "⏰ 12/31 마감 D-8",
       "trendEvidence": [
         "구글 자동완성(고향사랑기부제 10만원 초과)",
-        "최신뉴스 4건"
+        "최신뉴스 3건"
       ],
       "rank": 10
     },
@@ -1753,6 +1753,11 @@
         "source": "suggest"
       },
       {
+        "keyword": "중도퇴사자 연말정산 지급명세서 제출",
+        "reason": "검색 의도(조건·비교·계산·환급·신청) 불명확",
+        "source": "suggest"
+      },
+      {
         "keyword": "연말정산 소득있는 부모님 의료비",
         "reason": "검색 의도(조건·비교·계산·환급·신청) 불명확",
         "source": "suggest"
@@ -1798,6 +1803,16 @@
         "source": "suggest"
       },
       {
+        "keyword": "중도퇴사자 연말정산 홈택스",
+        "reason": "검색 의도(조건·비교·계산·환급·신청) 불명확",
+        "source": "suggest"
+      },
+      {
+        "keyword": "중도퇴사자 연말정산 소득세",
+        "reason": "검색 의도(조건·비교·계산·환급·신청) 불명확",
+        "source": "suggest"
+      },
+      {
         "keyword": "미국주식 양도세 250만원",
         "reason": "검색 의도(조건·비교·계산·환급·신청) 불명확",
         "source": "suggest"
@@ -1816,63 +1831,44 @@
         "keyword": "소득있는 부모님 연말정산",
         "reason": "검색 의도(조건·비교·계산·환급·신청) 불명확",
         "source": "suggest"
-      },
-      {
-        "keyword": "중도퇴사자 연말정산 시기",
-        "reason": "검색 의도(조건·비교·계산·환급·신청) 불명확",
-        "source": "suggest"
-      },
-      {
-        "keyword": "중도퇴사자 연말정산 의무",
-        "reason": "검색 의도(조건·비교·계산·환급·신청) 불명확",
-        "source": "suggest"
-      },
-      {
-        "keyword": "중도퇴사자 연말정산 기간",
-        "reason": "검색 의도(조건·비교·계산·환급·신청) 불명확",
-        "source": "suggest"
       }
     ],
     "duplicateCandidates": [],
     "irrelevantTrends": [
       {
-        "term": "국내총생산",
+        "term": "clint eastwood",
         "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
       },
       {
-        "term": "일본 지진",
+        "term": "클린트 이스트우드",
         "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
       },
       {
-        "term": "서천 지진",
+        "term": "롯데리아",
         "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
       },
       {
-        "term": "한국 지진",
+        "term": "사관학교",
         "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
       },
       {
-        "term": "재난문자",
+        "term": "페어차일드",
         "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
       },
       {
-        "term": "돌싱앤모솔2",
+        "term": "카를로스 카라스코",
         "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
       },
       {
-        "term": "두번째 시그널",
+        "term": "원자력",
         "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
       },
       {
-        "term": "이차 전지",
+        "term": "헌법",
         "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
       },
       {
-        "term": "강원랜드",
-        "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
-      },
-      {
-        "term": "자동차",
+        "term": "박유천",
         "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
       }
     ]
