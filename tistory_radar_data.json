@@ -2,7 +2,7 @@
   "schemaVersion": 2,
   "longtailMode": true,
   "recommendedPace": "1일 1포스팅 (주 4~5개 고품질 발행)",
-  "generatedAt": "2026-12-25T02:28:44+09:00",
+  "generatedAt": "2026-12-25T11:49:15+09:00",
   "nowKstDate": "2026-12-25",
   "seasonWindow": "2026년 12월~1월 구글 1페이지 롱테일 윈도우",
   "rssUrl": "https://giraffe-choi.tistory.com/rss",
@@ -42,10 +42,10 @@
   },
   "sourcesSummary": {
     "googleTrendsKrFinanceCount": 0,
-    "googleNewsRecentCount": 17,
-    "googleSuggestCount": 73,
+    "googleNewsRecentCount": 16,
+    "googleSuggestCount": 71,
     "daumSuggestCount": 28,
-    "liveDiscoveredKept": 2,
+    "liveDiscoveredKept": 3,
     "feedErrors": []
   },
   "keywords": [
@@ -1228,6 +1228,58 @@
       "rank": 19
     },
     {
+      "keyword": "임의계속가입자신청",
+      "readableKeyword": "임의계속가입자 신청",
+      "slug": "nhis-voluntary-longtail",
+      "category": "📱 통신·생활비",
+      "cpcUsd": "$1.65",
+      "cpcTier": "고단가 A급",
+      "ctrScore": 95,
+      "searchVol": "4,200",
+      "competition": "낮음 (구글 1페이지 롱테일 실시간 발굴)",
+      "compLevel": "low",
+      "badge": "롱테일 자동완성 발굴",
+      "targetAudience": "은퇴자·부모님 부양 직장인",
+      "searchIntent": "상황별 대처",
+      "longtailAngle": "구체적 금액·예외 조건으로 1페이지를 노리는 롱테일 주제(상황별 대처)",
+      "intentType": "상황별 대처",
+      "isLongtail": true,
+      "hook": "'임의계속가입자 신청' 실제 조건별 계산 예시와 손해 보는 예외 기준, 문제 해결 순서를 정리한 롱테일 초안",
+      "heroPhotoKey": "",
+      "titles": [
+        "임의계속가입자 신청, 내 소득·상황에서 실제로 얼마 차이 날까? 계산 기준",
+        "임의계속가입자 신청 몰라서 손해 보거나 불리해지는 예외 조건 3가지",
+        "임의계속가입자 신청 비대면 조회·신청 순서와 꼭 확인할 현실 포인트",
+        "임의계속가입자 신청 조건별 유불리 비교, 전환·신청 전 체크 기준",
+        "임의계속가입자 신청 자주 묻는 예외 질문 3가지, 헷갈리는 부분만 정리"
+      ],
+      "commaTags": "임의계속가입자신청, 임의계속가입자 신청, 임의계속가입자신청계산, 임의계속가입자신청예외",
+      "metaDesc": "구체적인 검색 의도에 맞춘 임의계속가입자 신청 계산 예시, 불리한 예외 조건 및 실전 대처 순서를 정리했습니다.",
+      "adTriggers": [
+        "임의계속가입자 신청 계산",
+        "임의계속가입자 신청 예외",
+        "손익 비교"
+      ],
+      "activeMonths": "all",
+      "peakMonths": [],
+      "evergreen": true,
+      "source": "live_google_daum_suggest",
+      "seoScore": 72,
+      "scoreBreakdown": {
+        "trendScore": 19,
+        "seasonScore": 15,
+        "intentScore": 18,
+        "cpcScore": 10,
+        "seoOpportunityScore": 10
+      },
+      "seasonLabel": "📌 상시 롱테일",
+      "trendEvidence": [
+        "구글 자동완성(임의계속가입제도)",
+        "다음 자동완성(건강보험료 임의계속가입)"
+      ],
+      "rank": 20
+    },
+    {
       "keyword": "의료비세액공제실손보험수령액차감누락가산세기준",
       "readableKeyword": "의료비 세액공제 실손보험 수령액 차감 누락 가산세 기준",
       "slug": "medical-credit-silson-deduction-penalty-rule",
@@ -1291,7 +1343,7 @@
       "trendEvidence": [
         "구글 자동완성(의료비 세액공제 실손보험)"
       ],
-      "rank": 20
+      "rank": 21
     },
     {
       "keyword": "국민연금조기수령30%감액vs정상수령손익분기나이계산",
@@ -1350,7 +1402,7 @@
       },
       "seasonLabel": "📌 상시 롱테일",
       "trendEvidence": [],
-      "rank": 21
+      "rank": 22
     },
     {
       "keyword": "운전자보험변호사선임비용경찰조사단계특약중복가입불리조건",
@@ -1410,7 +1462,7 @@
       },
       "seasonLabel": "📌 상시 롱테일",
       "trendEvidence": [],
-      "rank": 22
+      "rank": 23
     },
     {
       "keyword": "주택연금공시가12억초과가입예외와집값상승시상속손익계산",
@@ -1469,7 +1521,7 @@
       },
       "seasonLabel": "📌 상시 롱테일",
       "trendEvidence": [],
-      "rank": 23
+      "rank": 24
     },
     {
       "keyword": "실업급여자발적퇴사예외인정사유와주40시간기준일액모의계산",
@@ -1528,7 +1580,7 @@
       },
       "seasonLabel": "📌 상시 롱테일",
       "trendEvidence": [],
-      "rank": 24
+      "rank": 25
     },
     {
       "keyword": "건강보험본인부담상한제소득분위별환급액과실손보험중복차감주의",
@@ -1586,7 +1638,7 @@
       },
       "seasonLabel": "📌 상시 롱테일",
       "trendEvidence": [],
-      "rank": 25
+      "rank": 26
     },
     {
       "keyword": "계약갱신청구권전월세5%인상전환율계산과집주인실거주거절대응",
@@ -1649,7 +1701,7 @@
       "trendEvidence": [
         "구글 자동완성(연말정산 월세 집주인)"
       ],
-      "rank": 26
+      "rank": 27
     }
   ],
   "droppedAudit": {
@@ -1704,16 +1756,6 @@
         "source": "suggest"
       },
       {
-        "keyword": "자동차세 연납 환급 신청",
-        "reason": "대형 포괄 키워드 (구글 1페이지 공략 불리 · 구체적 조건/상황 롱테일 필요)",
-        "source": "suggest"
-      },
-      {
-        "keyword": "자동차세 연납 환급 방법",
-        "reason": "대형 포괄 키워드 (구글 1페이지 공략 불리 · 구체적 조건/상황 롱테일 필요)",
-        "source": "suggest"
-      },
-      {
         "keyword": "의료비 세액공제 실손",
         "reason": "대형 포괄 키워드 (구글 1페이지 공략 불리 · 구체적 조건/상황 롱테일 필요)",
         "source": "suggest"
@@ -1748,7 +1790,7 @@
         "source": "suggest"
       },
       {
-        "keyword": "임의계속가입자",
+        "keyword": "중도퇴사자 연말정산 지급명세서 제출",
         "reason": "검색 의도(조건·비교·계산·환급·신청) 불명확",
         "source": "suggest"
       },
@@ -1798,6 +1840,16 @@
         "source": "suggest"
       },
       {
+        "keyword": "중도퇴사자 연말정산 홈택스",
+        "reason": "검색 의도(조건·비교·계산·환급·신청) 불명확",
+        "source": "suggest"
+      },
+      {
+        "keyword": "중도퇴사자 연말정산 소득세",
+        "reason": "검색 의도(조건·비교·계산·환급·신청) 불명확",
+        "source": "suggest"
+      },
+      {
         "keyword": "미국주식 양도세 250만원",
         "reason": "검색 의도(조건·비교·계산·환급·신청) 불명확",
         "source": "suggest"
@@ -1821,58 +1873,48 @@
         "keyword": "중도퇴사자 연말정산 시기",
         "reason": "검색 의도(조건·비교·계산·환급·신청) 불명확",
         "source": "suggest"
-      },
-      {
-        "keyword": "중도퇴사자 연말정산 의무",
-        "reason": "검색 의도(조건·비교·계산·환급·신청) 불명확",
-        "source": "suggest"
-      },
-      {
-        "keyword": "중도퇴사자 연말정산 기간",
-        "reason": "검색 의도(조건·비교·계산·환급·신청) 불명확",
-        "source": "suggest"
       }
     ],
     "duplicateCandidates": [],
     "irrelevantTrends": [
       {
-        "term": "fc온라인",
+        "term": "주거",
         "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
       },
       {
-        "term": "천천히 강렬하게 파트3",
+        "term": "세종경찰청",
         "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
       },
       {
-        "term": "성시경 사랑이 눈에 보이는 것보다 가까이 있음",
+        "term": "수수료",
         "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
       },
       {
-        "term": "에어버스 a321neo",
+        "term": "탁구",
         "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
       },
       {
-        "term": "소방",
+        "term": "개",
         "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
       },
       {
-        "term": "서장훈",
+        "term": "해군 부사관",
         "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
       },
       {
-        "term": "유럽 중앙은행",
+        "term": "독도 방어훈련",
         "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
       },
       {
-        "term": "중소벤처기업진흥공단",
+        "term": "운석",
         "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
       },
       {
-        "term": "이상민",
+        "term": "이규한",
         "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
       },
       {
-        "term": "india national cricket team vs sri lanka national cricket team match scorecard",
+        "term": "한국교직원공제회",
         "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
       }
     ]
