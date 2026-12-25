@@ -1,10 +1,16 @@
 {
   "ok": true,
-  "totalCount": 138,
+  "totalCount": 139,
   "posts": [
     {
+      "logNo": "224530474121",
+      "date": "1시간 전",
+      "title": "1주택자 종부세 공제 14억이라는데, 실거주 안 하면 12억 그대로네요",
+      "url": "https://blog.naver.com/giraffemoneyroad/224530474121"
+    },
+    {
       "logNo": "224529780118",
-      "date": "2시간 전",
+      "date": "19시간 전",
       "title": "월세 세액공제 1,400만 원으로 늘었다는데, 이번 1월 연말정산은 아니네요",
       "url": "https://blog.naver.com/giraffemoneyroad/224529780118"
     },
@@ -715,12 +721,6 @@
       "date": "2026. 10. 26.",
       "title": "가을여행지추천, 동선과 시간표로 고르는 실전 가이드",
       "url": "https://blog.naver.com/giraffemoneyroad/224453994362"
-    },
-    {
-      "logNo": "224453054197",
-      "date": "2026. 10. 26.",
-      "title": "웨딩박람회일정, 오늘 바로 확인하는 공식 체크법과 준비 순서",
-      "url": "https://blog.naver.com/giraffemoneyroad/224453054197"
     }
   ]
 }
