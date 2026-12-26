@@ -2,7 +2,7 @@
   "schemaVersion": 2,
   "longtailMode": true,
   "recommendedPace": "1일 1포스팅 (주 4~5개 고품질 발행)",
-  "generatedAt": "2026-12-26T02:25:34+09:00",
+  "generatedAt": "2026-12-26T11:41:09+09:00",
   "nowKstDate": "2026-12-26",
   "seasonWindow": "2026년 12월~1월 구글 1페이지 롱테일 윈도우",
   "rssUrl": "https://giraffe-choi.tistory.com/rss",
@@ -42,11 +42,13 @@
   },
   "sourcesSummary": {
     "googleTrendsKrFinanceCount": 0,
-    "googleNewsRecentCount": 15,
-    "googleSuggestCount": 68,
+    "googleNewsRecentCount": 17,
+    "googleSuggestCount": 73,
     "daumSuggestCount": 28,
     "liveDiscoveredKept": 2,
-    "feedErrors": []
+    "feedErrors": [
+      "google_news:HTTP Error 429: Too Many Requests"
+    ]
   },
   "keywords": [
     {
@@ -685,7 +687,7 @@
       "seasonLabel": "⏰ 12/31 마감 D-5",
       "trendEvidence": [
         "구글 자동완성(고향사랑기부제 10만원 초과)",
-        "최신뉴스 1건"
+        "최신뉴스 2건"
       ],
       "rank": 10
     },
@@ -1733,6 +1735,11 @@
     ],
     "ambiguousOrUnsafe": [
       {
+        "keyword": "연말정산 부모님 소득 확인",
+        "reason": "검색 의도(조건·비교·계산·환급·신청) 불명확",
+        "source": "suggest"
+      },
+      {
         "keyword": "중도퇴사자 연말정산",
         "reason": "검색 의도(조건·비교·계산·환급·신청) 불명확",
         "source": "suggest"
@@ -1798,17 +1805,17 @@
         "source": "suggest"
       },
       {
-        "keyword": "연말정산 부모님 소득 확인",
-        "reason": "검색 의도(조건·비교·계산·환급·신청) 불명확",
-        "source": "suggest"
-      },
-      {
         "keyword": "25년 중도퇴사자 연말정산",
         "reason": "검색 의도(조건·비교·계산·환급·신청) 불명확",
         "source": "suggest"
       },
       {
         "keyword": "건강보험 임의계속가입 기간",
+        "reason": "검색 의도(조건·비교·계산·환급·신청) 불명확",
+        "source": "suggest"
+      },
+      {
+        "keyword": "소득있는 부모님 연말정산",
         "reason": "검색 의도(조건·비교·계산·환급·신청) 불명확",
         "source": "suggest"
       },
@@ -1826,53 +1833,48 @@
         "keyword": "중도퇴사자 연말정산 기간",
         "reason": "검색 의도(조건·비교·계산·환급·신청) 불명확",
         "source": "suggest"
-      },
-      {
-        "keyword": "중도퇴사자 연말정산 5월",
-        "reason": "검색 의도(조건·비교·계산·환급·신청) 불명확",
-        "source": "suggest"
       }
     ],
     "duplicateCandidates": [],
     "irrelevantTrends": [
       {
-        "term": "삼성전기",
+        "term": "인천대학교 송도캠퍼스",
         "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
       },
       {
-        "term": "이선민",
+        "term": "관광객",
         "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
       },
       {
-        "term": "대한민국",
+        "term": "경비",
         "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
       },
       {
-        "term": "임혜인",
+        "term": "노홍철",
         "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
       },
       {
-        "term": "배준호",
+        "term": "이투스교육",
         "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
       },
       {
-        "term": "시가총액",
+        "term": "금융감독원",
         "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
       },
       {
-        "term": "너의 그라운드",
+        "term": "대한민국 기후에너지환경부 장관",
         "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
       },
       {
-        "term": "성시경",
+        "term": "세종특별자치시",
         "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
       },
       {
-        "term": "미디어오늘",
+        "term": "용인서울고속도로",
         "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
       },
       {
-        "term": "전북 현대 모터스 fc",
+        "term": "정철원",
         "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
       }
     ]
