@@ -2,8 +2,8 @@
   "schemaVersion": 2,
   "longtailMode": true,
   "recommendedPace": "1일 1포스팅 (주 4~5개 고품질 발행)",
-  "generatedAt": "2026-12-27T01:42:11+09:00",
-  "nowKstDate": "2026-12-27",
+  "generatedAt": "2026-12-28T02:09:03+09:00",
+  "nowKstDate": "2026-12-28",
   "seasonWindow": "2026년 12월~1월 구글 1페이지 롱테일 윈도우",
   "rssUrl": "https://giraffe-choi.tistory.com/rss",
   "rssFetchStatus": "ok",
@@ -42,7 +42,7 @@
   },
   "sourcesSummary": {
     "googleTrendsKrFinanceCount": 0,
-    "googleNewsRecentCount": 16,
+    "googleNewsRecentCount": 19,
     "googleSuggestCount": 73,
     "daumSuggestCount": 28,
     "liveDiscoveredKept": 2,
@@ -244,6 +244,133 @@
       "rank": 3
     },
     {
+      "keyword": "중도퇴사자이직자연말정산원천징수영수증합산안하면불이익",
+      "readableKeyword": "중도퇴사자·이직자 연말정산 원천징수영수증 합산 안 하면 생기는 불이익",
+      "slug": "midyear-resign-jobchange-yearend-tax-penalty",
+      "category": "📑 세무·절세",
+      "cpcUsd": "$1.95",
+      "cpcTier": "고단가 A+급",
+      "ctrScore": 97,
+      "searchVol": "7,900",
+      "competition": "낮음 (구글 1페이지 롱테일 공략)",
+      "compLevel": "low",
+      "badge": "퇴사 후 미취업 vs 이직 합산 누락 주의",
+      "targetAudience": "연도 중 이직·퇴사한 직장인",
+      "searchIntent": "상황별 대처",
+      "longtailAngle": "전 직장 원천징수영수증 제출 거부/누락 시 이중 기본공제 가산세와 5월 종합소득세 대처",
+      "intentType": "상황별 대처",
+      "isLongtail": true,
+      "hook": "올해 퇴사 후 쉬고 있거나 다른 회사로 옮긴 직장인이 전 직장 근로소득원천징수영수증을 합산하지 않아 세금 추징·무신고 가산세를 맞는 유형과 해결법",
+      "heroPhotoKey": "ts_yearend_income_calc_2",
+      "titles": [
+        "올해 이직했는데 전 직장 원천징수영수증 안 내면 어떻게 될까? 5월 가산세 주의",
+        "중도퇴사 후 재취업 안 한 백수 상태라면 연말정산 환급금은 언제 어떻게 받을까?",
+        "이직한 새 회사에 전 직장 연봉·퇴사 사유 알리기 싫을 때 5월 종소세 합산 신고 요령",
+        "전 직장이 폐업하거나 연락 두절일 때 홈택스에서 원천징수영수증 직접 뽑는 순서",
+        "퇴사 기간 중 낸 월세·보험료·카드값은 연말정산 공제에서 왜 빠질까? 근로기간 제한 기준"
+      ],
+      "commaTags": "중도퇴사자연말정산, 이직자원천징수영수증, 전직장합산신고, 5월종합소득세이직, 퇴사기간카드공제, 근로소득원천징수영수증조회",
+      "metaDesc": "중도퇴사자·이직자가 전 직장 원천징수영수증 합산을 누락했을 때 발생하는 기본공제 중복 추징 문제와 5월 홈택스 합산·미취업자 환급 방법을 정리했습니다.",
+      "adTriggers": [
+        "이직자 연말정산",
+        "중도퇴사자 세금환급",
+        "원천징수영수증 발급",
+        "5월 합산신고"
+      ],
+      "activeMonths": "all",
+      "peakMonths": [
+        12,
+        1,
+        2,
+        5
+      ],
+      "expiryMonthDay": null,
+      "evergreen": true,
+      "suggestSeeds": [
+        "중도퇴사자 연말정산",
+        "이직자 원천징수영수증"
+      ],
+      "source": "curated_catalog",
+      "seoScore": 84,
+      "scoreBreakdown": {
+        "trendScore": 23,
+        "seasonScore": 24,
+        "intentScore": 15,
+        "cpcScore": 12,
+        "seoOpportunityScore": 10
+      },
+      "seasonLabel": "🔥 12월 핵심 시즌",
+      "trendEvidence": [
+        "구글 자동완성(중도퇴사자 연말정산)",
+        "다음 자동완성(중도퇴사자 연말정산 방법)",
+        "최신뉴스 1건"
+      ],
+      "rank": 4
+    },
+    {
+      "keyword": "4세대실손전환후후회하는경우와6개월내철회조건",
+      "readableKeyword": "4·5세대 실손 전환 후 후회하는 경우와 6개월 내 철회(원복) 조건",
+      "slug": "silson-switch-regret-and-6month-cancel-rule",
+      "category": "🛡️ 보험·환급",
+      "cpcUsd": "$2.65",
+      "cpcTier": "초고단가 S급",
+      "ctrScore": 98,
+      "searchVol": "7,700",
+      "competition": "낮음 (구글 1페이지 롱테일 공략)",
+      "compLevel": "low",
+      "badge": "무사고 시 전환 후 6개월 내 구실손 원복 가능",
+      "targetAudience": "1~3세대 실손 전환 고민·전환 직후 가입자",
+      "searchIntent": "예외·후회방지",
+      "longtailAngle": "전환 후 비급여 할증 폭탄을 맞는 병원비 구간과 계약전환 청약철회(원상회복) 조건",
+      "intentType": "예외·후회방지",
+      "isLongtail": true,
+      "hook": "1·2세대 실손보험을 4·5세대로 갈아탄 뒤 후회하기 쉬운 비급여 300만 원 할증 구간 계산과 전환일로부터 6개월 이내 보험금 미청구 시 원래 세대로 되돌리는 계약전환 철회 조건",
+      "heroPhotoKey": "ts_yearend_tax_family_2026",
+      "titles": [
+        "4세대·5세대 실손으로 갈아탄 뒤 후회하는 대표 3유형과 6개월 내 원래 세대 원복 조건",
+        "3년간 50% 할인받아도 오히려 손해? 연간 비급여 도수치료·MRI별 보험료 할증 계산표",
+        "실손 계약전환 철회(원복) 신청할 때 중간에 보험금 1만 원이라도 청구했으면 막히는 이유",
+        "타 보험사로 갈아탄 신규 가입 vs 같은 회사 내 계약전환, 철회 가능 기간 차이",
+        "40·50대 기왕력·만성질환 있을 때 실손 전환 전 꼭 확인할 자기부담금 체감 비교"
+      ],
+      "commaTags": "4세대실손전환후회, 실손전환6개월철회, 구실손원복조건, 실손비급여할증300만원, 실손계약전환철회, 1세대실손유지불리",
+      "metaDesc": "1~3세대 실손보험을 4·5세대로 전환한 뒤 후회하기 쉬운 비급여 할증 구간 계산과 6개월 내 계약전환 철회(원복) 인정 요건을 구체적 사례로 정리했습니다.",
+      "adTriggers": [
+        "실손보험 계약전환 철회",
+        "비급여 3배 할증 계산",
+        "구실손 원상복구",
+        "실손24 청구"
+      ],
+      "activeMonths": "all",
+      "peakMonths": [
+        1,
+        5,
+        6,
+        11,
+        12
+      ],
+      "expiryMonthDay": null,
+      "evergreen": true,
+      "suggestSeeds": [
+        "실손 전환 철회 6개월",
+        "4세대 실손 후회"
+      ],
+      "source": "curated_catalog",
+      "seoScore": 83,
+      "scoreBreakdown": {
+        "trendScore": 14,
+        "seasonScore": 24,
+        "intentScore": 17,
+        "cpcScore": 18,
+        "seoOpportunityScore": 10
+      },
+      "seasonLabel": "🔥 12월 핵심 시즌",
+      "trendEvidence": [
+        "최신뉴스 1건"
+      ],
+      "rank": 5
+    },
+    {
       "keyword": "자동차세1월연납할인율vs파킹통장금리실제손익과중도매도환급",
       "readableKeyword": "자동차세 1월 연납 공제율 vs 파킹통장 금리 손익·중도매도 환급",
       "slug": "car-tax-january-prepay-vs-parking-rate-refund",
@@ -308,7 +435,7 @@
         "구글 자동완성(자동차세 연납 환급)",
         "다음 자동완성(자동차세 연납 환급)"
       ],
-      "rank": 4
+      "rank": 6
     },
     {
       "keyword": "청년도약계좌특별중도해지사유vs일반해지비과세추징손익",
@@ -370,130 +497,6 @@
         "구글 자동완성(청년도약계좌 특별중도해지)",
         "다음 자동완성(청년도약계좌 특별중도해지)"
       ],
-      "rank": 5
-    },
-    {
-      "keyword": "중도퇴사자이직자연말정산원천징수영수증합산안하면불이익",
-      "readableKeyword": "중도퇴사자·이직자 연말정산 원천징수영수증 합산 안 하면 생기는 불이익",
-      "slug": "midyear-resign-jobchange-yearend-tax-penalty",
-      "category": "📑 세무·절세",
-      "cpcUsd": "$1.95",
-      "cpcTier": "고단가 A+급",
-      "ctrScore": 97,
-      "searchVol": "7,900",
-      "competition": "낮음 (구글 1페이지 롱테일 공략)",
-      "compLevel": "low",
-      "badge": "퇴사 후 미취업 vs 이직 합산 누락 주의",
-      "targetAudience": "연도 중 이직·퇴사한 직장인",
-      "searchIntent": "상황별 대처",
-      "longtailAngle": "전 직장 원천징수영수증 제출 거부/누락 시 이중 기본공제 가산세와 5월 종합소득세 대처",
-      "intentType": "상황별 대처",
-      "isLongtail": true,
-      "hook": "올해 퇴사 후 쉬고 있거나 다른 회사로 옮긴 직장인이 전 직장 근로소득원천징수영수증을 합산하지 않아 세금 추징·무신고 가산세를 맞는 유형과 해결법",
-      "heroPhotoKey": "ts_yearend_income_calc_2",
-      "titles": [
-        "올해 이직했는데 전 직장 원천징수영수증 안 내면 어떻게 될까? 5월 가산세 주의",
-        "중도퇴사 후 재취업 안 한 백수 상태라면 연말정산 환급금은 언제 어떻게 받을까?",
-        "이직한 새 회사에 전 직장 연봉·퇴사 사유 알리기 싫을 때 5월 종소세 합산 신고 요령",
-        "전 직장이 폐업하거나 연락 두절일 때 홈택스에서 원천징수영수증 직접 뽑는 순서",
-        "퇴사 기간 중 낸 월세·보험료·카드값은 연말정산 공제에서 왜 빠질까? 근로기간 제한 기준"
-      ],
-      "commaTags": "중도퇴사자연말정산, 이직자원천징수영수증, 전직장합산신고, 5월종합소득세이직, 퇴사기간카드공제, 근로소득원천징수영수증조회",
-      "metaDesc": "중도퇴사자·이직자가 전 직장 원천징수영수증 합산을 누락했을 때 발생하는 기본공제 중복 추징 문제와 5월 홈택스 합산·미취업자 환급 방법을 정리했습니다.",
-      "adTriggers": [
-        "이직자 연말정산",
-        "중도퇴사자 세금환급",
-        "원천징수영수증 발급",
-        "5월 합산신고"
-      ],
-      "activeMonths": "all",
-      "peakMonths": [
-        12,
-        1,
-        2,
-        5
-      ],
-      "expiryMonthDay": null,
-      "evergreen": true,
-      "suggestSeeds": [
-        "중도퇴사자 연말정산",
-        "이직자 원천징수영수증"
-      ],
-      "source": "curated_catalog",
-      "seoScore": 80,
-      "scoreBreakdown": {
-        "trendScore": 19,
-        "seasonScore": 24,
-        "intentScore": 15,
-        "cpcScore": 12,
-        "seoOpportunityScore": 10
-      },
-      "seasonLabel": "🔥 12월 핵심 시즌",
-      "trendEvidence": [
-        "구글 자동완성(중도퇴사자 연말정산)",
-        "다음 자동완성(중도퇴사자 연말정산 방법)"
-      ],
-      "rank": 6
-    },
-    {
-      "keyword": "4세대실손전환후후회하는경우와6개월내철회조건",
-      "readableKeyword": "4·5세대 실손 전환 후 후회하는 경우와 6개월 내 철회(원복) 조건",
-      "slug": "silson-switch-regret-and-6month-cancel-rule",
-      "category": "🛡️ 보험·환급",
-      "cpcUsd": "$2.65",
-      "cpcTier": "초고단가 S급",
-      "ctrScore": 98,
-      "searchVol": "7,700",
-      "competition": "낮음 (구글 1페이지 롱테일 공략)",
-      "compLevel": "low",
-      "badge": "무사고 시 전환 후 6개월 내 구실손 원복 가능",
-      "targetAudience": "1~3세대 실손 전환 고민·전환 직후 가입자",
-      "searchIntent": "예외·후회방지",
-      "longtailAngle": "전환 후 비급여 할증 폭탄을 맞는 병원비 구간과 계약전환 청약철회(원상회복) 조건",
-      "intentType": "예외·후회방지",
-      "isLongtail": true,
-      "hook": "1·2세대 실손보험을 4·5세대로 갈아탄 뒤 후회하기 쉬운 비급여 300만 원 할증 구간 계산과 전환일로부터 6개월 이내 보험금 미청구 시 원래 세대로 되돌리는 계약전환 철회 조건",
-      "heroPhotoKey": "ts_yearend_tax_family_2026",
-      "titles": [
-        "4세대·5세대 실손으로 갈아탄 뒤 후회하는 대표 3유형과 6개월 내 원래 세대 원복 조건",
-        "3년간 50% 할인받아도 오히려 손해? 연간 비급여 도수치료·MRI별 보험료 할증 계산표",
-        "실손 계약전환 철회(원복) 신청할 때 중간에 보험금 1만 원이라도 청구했으면 막히는 이유",
-        "타 보험사로 갈아탄 신규 가입 vs 같은 회사 내 계약전환, 철회 가능 기간 차이",
-        "40·50대 기왕력·만성질환 있을 때 실손 전환 전 꼭 확인할 자기부담금 체감 비교"
-      ],
-      "commaTags": "4세대실손전환후회, 실손전환6개월철회, 구실손원복조건, 실손비급여할증300만원, 실손계약전환철회, 1세대실손유지불리",
-      "metaDesc": "1~3세대 실손보험을 4·5세대로 전환한 뒤 후회하기 쉬운 비급여 할증 구간 계산과 6개월 내 계약전환 철회(원복) 인정 요건을 구체적 사례로 정리했습니다.",
-      "adTriggers": [
-        "실손보험 계약전환 철회",
-        "비급여 3배 할증 계산",
-        "구실손 원상복구",
-        "실손24 청구"
-      ],
-      "activeMonths": "all",
-      "peakMonths": [
-        1,
-        5,
-        6,
-        11,
-        12
-      ],
-      "expiryMonthDay": null,
-      "evergreen": true,
-      "suggestSeeds": [
-        "실손 전환 철회 6개월",
-        "4세대 실손 후회"
-      ],
-      "source": "curated_catalog",
-      "seoScore": 79,
-      "scoreBreakdown": {
-        "trendScore": 10,
-        "seasonScore": 24,
-        "intentScore": 17,
-        "cpcScore": 18,
-        "seoOpportunityScore": 10
-      },
-      "seasonLabel": "🔥 12월 핵심 시즌",
-      "trendEvidence": [],
       "rank": 7
     },
     {
@@ -682,10 +685,10 @@
         "cpcScore": 9,
         "seoOpportunityScore": 10
       },
-      "seasonLabel": "⏰ 12/31 마감 D-4",
+      "seasonLabel": "⏰ 12/31 마감 D-3",
       "trendEvidence": [
         "구글 자동완성(고향사랑기부제 10만원 초과)",
-        "최신뉴스 1건"
+        "최신뉴스 2건"
       ],
       "rank": 10
     },
@@ -747,7 +750,7 @@
         "cpcScore": 14,
         "seoOpportunityScore": 10
       },
-      "seasonLabel": "⏰ 12/31 마감 D-4",
+      "seasonLabel": "⏰ 12/31 마감 D-3",
       "trendEvidence": [
         "구글 자동완성(미국주식 양도세 250만원)"
       ],
@@ -812,7 +815,7 @@
         "cpcScore": 14,
         "seoOpportunityScore": 10
       },
-      "seasonLabel": "⏰ 12/31 마감 D-4",
+      "seasonLabel": "⏰ 12/31 마감 D-3",
       "trendEvidence": [
         "구글 자동완성(isa 연금저축 전환)"
       ],
@@ -1723,12 +1726,12 @@
       {
         "keyword": "프리랜서종합소득세5월단순경비율기준경비율세금차이",
         "readableKeyword": "프리랜서 5월 종합소득세 단순경비율 vs 기준경비율 세금 차이",
-        "reason": "시즌 마감일(5/31) 경과 210일"
+        "reason": "시즌 마감일(5/31) 경과 211일"
       },
       {
         "keyword": "여름철에어컨전기요금누진세450kWh구간돌파시요금폭탄계산",
         "readableKeyword": "여름철 에어컨 전기요금 누진세 450kWh 돌파 시 요금 계산",
-        "reason": "시즌 마감일(8/31) 경과 118일"
+        "reason": "시즌 마감일(8/31) 경과 119일"
       }
     ],
     "ambiguousOrUnsafe": [
@@ -1836,43 +1839,43 @@
     "duplicateCandidates": [],
     "irrelevantTrends": [
       {
-        "term": "군함",
+        "term": "man utd vs nottm forest",
         "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
       },
       {
-        "term": "임종훈",
+        "term": "맨유 대 노팅엄 포레스트",
         "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
       },
       {
-        "term": "spurs vs bournemouth",
+        "term": "알나스르 대 알와슬",
         "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
       },
       {
-        "term": "셀틱 대 머더웰",
+        "term": "주앙 페드루",
         "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
       },
       {
-        "term": "입스위치 대 브렌트퍼드",
+        "term": "제니",
         "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
       },
       {
-        "term": "울브스 대 스완지 시티",
+        "term": "원더독스",
         "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
       },
       {
-        "term": "박주민",
+        "term": "천위페이",
         "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
       },
       {
-        "term": "xrp",
+        "term": "청담동",
         "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
       },
       {
-        "term": "토트넘 대 본머스",
+        "term": "김지영",
         "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
       },
       {
-        "term": "죽음",
+        "term": "coventry vs chelsea",
         "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
       }
     ]
