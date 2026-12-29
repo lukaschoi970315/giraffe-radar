@@ -2,8 +2,8 @@
   "schemaVersion": 2,
   "longtailMode": true,
   "recommendedPace": "1일 1포스팅 (주 4~5개 고품질 발행)",
-  "generatedAt": "2026-12-29T13:28:40+09:00",
-  "nowKstDate": "2026-12-29",
+  "generatedAt": "2026-12-30T03:21:52+09:00",
+  "nowKstDate": "2026-12-30",
   "seasonWindow": "2026년 12월~1월 구글 1페이지 롱테일 윈도우",
   "rssUrl": "https://giraffe-choi.tistory.com/rss",
   "rssFetchStatus": "ok",
@@ -41,9 +41,9 @@
     ]
   },
   "sourcesSummary": {
-    "googleTrendsKrFinanceCount": 2,
+    "googleTrendsKrFinanceCount": 0,
     "googleNewsRecentCount": 18,
-    "googleSuggestCount": 73,
+    "googleSuggestCount": 69,
     "daumSuggestCount": 28,
     "liveDiscoveredKept": 2,
     "feedErrors": []
@@ -500,72 +500,6 @@
       "rank": 7
     },
     {
-      "keyword": "중개형ISA3년만기연금저축전환300만원추가세액공제조건",
-      "readableKeyword": "중개형 ISA 3년 만기 연금저축 전환(300만 원 추가 세액공제)",
-      "slug": "isa-3year-maturity-pension-transfer-300m",
-      "category": "📑 세무·절세",
-      "cpcUsd": "$2.10",
-      "cpcTier": "초고단가 S급",
-      "ctrScore": 97,
-      "searchVol": "7,100",
-      "competition": "낮음 (구글 1페이지 롱테일 공략)",
-      "compLevel": "low",
-      "badge": "만기 60일 이내 · 기존 900만 한도 + 300만 추가",
-      "targetAudience": "ISA 3년 만기 도래자·연금 추가 공제 희망자",
-      "searchIntent": "계산·절세전략",
-      "longtailAngle": "만기 해지일로부터 60일 시한과 전환액 10%(최대 300만) 추가 16.5% 환급 vs 손실 종목 처리",
-      "intentType": "계산·절세전략",
-      "isLongtail": true,
-      "hook": "중개형 ISA 의무가입 3년 만기 후 60일 이내 연금저축·IRP로 이체 시 전환금의 10%(최대 300만 원) 추가 세액공제로 49.5만 원 더 돌려받는 조건",
-      "heroPhotoKey": "dividend_stock_calendar_kr",
-      "titles": [
-        "ISA 3년 만기 후 60일 내 연금저축 전환하면 최대 49.5만 원 더 환급받는 계산법",
-        "ISA 만기 해지 vs 연장(풍차돌리기), 연금 900만 원 이미 채운 사람에게 유리한 선택",
-        "ISA 전환 시 주의할 점: 원금 2,000만 원 vs 3,000만 원 중 얼마를 옮겨야 딱 맞을까?",
-        "ISA 계좌 안에 손실 난 ETF·배당주가 섞여 있을 때 만기 정산 손익통산 체크포인트",
-        "만기 해지 60일 넘기면 추가 공제 0원! 증권사 앱에서 비대면 전환 신청하는 순서"
-      ],
-      "commaTags": "ISA만기연금전환, ISA300만원추가세액공제, ISA3년만기60일, ISA연금저축이체, 49만5천원환급, 중개형ISA풍차돌리기",
-      "metaDesc": "중개형 ISA 3년 만기 해지 후 60일 이내 연금계좌 전환 시 추가 세액공제(전환액 10%, 최대 300만 원) 계산과 만기 연장 vs 전환 유불리를 정리했습니다.",
-      "adTriggers": [
-        "ISA 만기 전환",
-        "연금저축 300만 추가공제",
-        "중개형 ISA 비과세",
-        "연금계좌 이체"
-      ],
-      "activeMonths": "all",
-      "peakMonths": [
-        11,
-        12,
-        1,
-        3
-      ],
-      "expiryMonthDay": [
-        12,
-        31
-      ],
-      "evergreen": true,
-      "suggestSeeds": [
-        "ISA 연금저축 전환 300만원",
-        "ISA 3년 만기"
-      ],
-      "source": "curated_catalog",
-      "seoScore": 79,
-      "scoreBreakdown": {
-        "trendScore": 12,
-        "seasonScore": 25,
-        "intentScore": 18,
-        "cpcScore": 14,
-        "seoOpportunityScore": 10
-      },
-      "seasonLabel": "⏰ 12/31 마감 D-2",
-      "trendEvidence": [
-        "구글 자동완성(isa 연금저축 전환)",
-        "Google Trends KR(세액공제)"
-      ],
-      "rank": 8
-    },
-    {
       "keyword": "전세보증보험HUG공시가126%초과거절시보증금반환대처",
       "readableKeyword": "전세보증보험(HUG) 공시가 126% 초과 거절 시 대처·특약",
       "slug": "hug-jeonse-126pct-rejection-protection-guide",
@@ -624,70 +558,7 @@
       },
       "seasonLabel": "🔥 12월 핵심 시즌",
       "trendEvidence": [],
-      "rank": 9
-    },
-    {
-      "keyword": "연말정산월세세액공제집주인동의없이현금영수증신청",
-      "readableKeyword": "월세 세액공제 집주인 동의 없이 현금영수증 신청",
-      "slug": "yearend-rent-tax-credit-no-landlord-consent",
-      "category": "📑 세무·절세",
-      "cpcUsd": "$2.05",
-      "cpcTier": "초고단가 S급",
-      "ctrScore": 98,
-      "searchVol": "9,200",
-      "competition": "낮음 (구글 1페이지 롱테일 공략)",
-      "compLevel": "low",
-      "badge": "총급여 8천만 이하 · 집주인 동의 불필요",
-      "targetAudience": "총급여 8천만 이하 무주택 월세 직장인",
-      "searchIntent": "예외·신청절차",
-      "longtailAngle": "특약 거부하는 집주인 눈치 안 보고 홈택스 현금영수증으로 공제·이사 후 경정청구하는 법",
-      "intentType": "예외·신청절차",
-      "isLongtail": true,
-      "hook": "총급여 8,000만 원 이하 무주택자가 임대인 동의 없이 홈택스 주택임차료 현금영수증으로 15~17% 세액공제받는 순서와 소득 8천 초과 시 대안 비교",
-      "heroPhotoKey": "monthly_rent_tax_credit_kr",
-      "titles": [
-        "집주인 동의 없어도 되는 월세 세액공제, 홈택스 현금영수증 신청 후 불이익 없을까?",
-        "총급여 5,500만·8,000만 원 구간별 월세 세액공제 실제 환급액 비교(17% vs 15%)",
-        "월세 세액공제 vs 현금영수증 소득공제, 연봉 8천만 원 초과자는 어떻게 해야 유리할까?",
-        "임대인이 '월세 공제 금지' 특약 넣었어도 효력 있을까? 이사 후 5년 내 경정청구",
-        "고시원·주거용 오피스텔·부모님 집 월세는 공제될까? 전입신고일 예외 기준"
-      ],
-      "commaTags": "월세세액공제집주인동의, 주택임차료현금영수증, 총급여8천만원월세, 월세경정청구5년, 무주택월세공제, 오피스텔월세세액공제",
-      "metaDesc": "임대인 동의 없이 신청하는 홈택스 월세 현금영수증 절차와 총급여 5,500만·8,000만 원 구간별 환급액(17%·15%), 이사 후 5년 내 경정청구 전략을 정리했습니다.",
-      "adTriggers": [
-        "월세 현금영수증 신고",
-        "무주택 월세 환급",
-        "월세 경정청구",
-        "총급여 8천만 공제"
-      ],
-      "activeMonths": "all",
-      "peakMonths": [
-        12,
-        1,
-        2,
-        5
-      ],
-      "expiryMonthDay": null,
-      "evergreen": true,
-      "suggestSeeds": [
-        "월세 세액공제 집주인 동의",
-        "월세 현금영수증 신청"
-      ],
-      "source": "curated_catalog",
-      "seoScore": 77,
-      "scoreBreakdown": {
-        "trendScore": 12,
-        "seasonScore": 24,
-        "intentScore": 18,
-        "cpcScore": 13,
-        "seoOpportunityScore": 10
-      },
-      "seasonLabel": "🔥 12월 핵심 시즌",
-      "trendEvidence": [
-        "구글 자동완성(연말정산 월세 집주인)",
-        "Google Trends KR(세액공제)"
-      ],
-      "rank": 10
+      "rank": 8
     },
     {
       "keyword": "고향사랑기부제10만원초과기부시연봉별환급손익계산",
@@ -751,12 +622,12 @@
         "cpcScore": 9,
         "seoOpportunityScore": 10
       },
-      "seasonLabel": "⏰ 12/31 마감 D-2",
+      "seasonLabel": "⏰ 12/31 마감 D-1",
       "trendEvidence": [
         "구글 자동완성(고향사랑기부제 10만원 초과)",
-        "최신뉴스 1건"
+        "최신뉴스 2건"
       ],
-      "rank": 11
+      "rank": 9
     },
     {
       "keyword": "미국주식양도소득세250만원손익통산연말매도마감일",
@@ -816,11 +687,76 @@
         "cpcScore": 14,
         "seoOpportunityScore": 10
       },
-      "seasonLabel": "⏰ 12/31 마감 D-2",
+      "seasonLabel": "⏰ 12/31 마감 D-1",
       "trendEvidence": [
         "구글 자동완성(미국주식 양도세 250만원)"
       ],
-      "rank": 12
+      "rank": 10
+    },
+    {
+      "keyword": "중개형ISA3년만기연금저축전환300만원추가세액공제조건",
+      "readableKeyword": "중개형 ISA 3년 만기 연금저축 전환(300만 원 추가 세액공제)",
+      "slug": "isa-3year-maturity-pension-transfer-300m",
+      "category": "📑 세무·절세",
+      "cpcUsd": "$2.10",
+      "cpcTier": "초고단가 S급",
+      "ctrScore": 97,
+      "searchVol": "7,100",
+      "competition": "낮음 (구글 1페이지 롱테일 공략)",
+      "compLevel": "low",
+      "badge": "만기 60일 이내 · 기존 900만 한도 + 300만 추가",
+      "targetAudience": "ISA 3년 만기 도래자·연금 추가 공제 희망자",
+      "searchIntent": "계산·절세전략",
+      "longtailAngle": "만기 해지일로부터 60일 시한과 전환액 10%(최대 300만) 추가 16.5% 환급 vs 손실 종목 처리",
+      "intentType": "계산·절세전략",
+      "isLongtail": true,
+      "hook": "중개형 ISA 의무가입 3년 만기 후 60일 이내 연금저축·IRP로 이체 시 전환금의 10%(최대 300만 원) 추가 세액공제로 49.5만 원 더 돌려받는 조건",
+      "heroPhotoKey": "dividend_stock_calendar_kr",
+      "titles": [
+        "ISA 3년 만기 후 60일 내 연금저축 전환하면 최대 49.5만 원 더 환급받는 계산법",
+        "ISA 만기 해지 vs 연장(풍차돌리기), 연금 900만 원 이미 채운 사람에게 유리한 선택",
+        "ISA 전환 시 주의할 점: 원금 2,000만 원 vs 3,000만 원 중 얼마를 옮겨야 딱 맞을까?",
+        "ISA 계좌 안에 손실 난 ETF·배당주가 섞여 있을 때 만기 정산 손익통산 체크포인트",
+        "만기 해지 60일 넘기면 추가 공제 0원! 증권사 앱에서 비대면 전환 신청하는 순서"
+      ],
+      "commaTags": "ISA만기연금전환, ISA300만원추가세액공제, ISA3년만기60일, ISA연금저축이체, 49만5천원환급, 중개형ISA풍차돌리기",
+      "metaDesc": "중개형 ISA 3년 만기 해지 후 60일 이내 연금계좌 전환 시 추가 세액공제(전환액 10%, 최대 300만 원) 계산과 만기 연장 vs 전환 유불리를 정리했습니다.",
+      "adTriggers": [
+        "ISA 만기 전환",
+        "연금저축 300만 추가공제",
+        "중개형 ISA 비과세",
+        "연금계좌 이체"
+      ],
+      "activeMonths": "all",
+      "peakMonths": [
+        11,
+        12,
+        1,
+        3
+      ],
+      "expiryMonthDay": [
+        12,
+        31
+      ],
+      "evergreen": true,
+      "suggestSeeds": [
+        "ISA 연금저축 전환 300만원",
+        "ISA 3년 만기"
+      ],
+      "source": "curated_catalog",
+      "seoScore": 75,
+      "scoreBreakdown": {
+        "trendScore": 8,
+        "seasonScore": 25,
+        "intentScore": 18,
+        "cpcScore": 14,
+        "seoOpportunityScore": 10
+      },
+      "seasonLabel": "⏰ 12/31 마감 D-1",
+      "trendEvidence": [
+        "구글 자동완성(isa 연금저축 전환)"
+      ],
+      "rank": 11
     },
     {
       "keyword": "임금피크제직전DC형전환시점퇴직금손해계산기준",
@@ -880,74 +816,7 @@
       },
       "seasonLabel": "🔥 12월 핵심 시즌",
       "trendEvidence": [],
-      "rank": 13
-    },
-    {
-      "keyword": "의료비세액공제실손보험수령액차감누락가산세기준",
-      "readableKeyword": "의료비 세액공제 실손보험 수령액 차감 누락 가산세 기준",
-      "slug": "medical-credit-silson-deduction-penalty-rule",
-      "category": "📑 세무·절세",
-      "cpcUsd": "$1.95",
-      "cpcTier": "고단가 A+급",
-      "ctrScore": 96,
-      "searchVol": "6,800",
-      "competition": "낮음 (구글 1페이지 롱테일 공략)",
-      "compLevel": "low",
-      "badge": "총급여 3% 초과 · 실손 차감 누락 시 추징",
-      "targetAudience": "실손보험금 수령한 직장인·맞벌이 가족",
-      "searchIntent": "예외·탈락방지",
-      "longtailAngle": "실손보험금 받은 병원비를 공제에서 빼지 않았을 때 과소신고 가산세·해 지급 시 귀속연도 처리",
-      "intentType": "예외·탈락방지",
-      "isLongtail": true,
-      "hook": "총급여 3% 초과분 15% 의료비 세액공제 시 실손보험 수령액을 안 빼면 붙는 가산세(10%+납부지연)와 작년에 내고 올해 받은 실손보험금 정정 기준",
-      "heroPhotoKey": "yearend_card_deduction_kr",
-      "titles": [
-        "의료비 세액공제에서 실손보험 수령액 안 빼면 붙는 가산세와 홈택스 자동 조회법",
-        "작년 병원비를 올해 실손보험으로 돌려받았을 때, 연말정산 수정신고는 언제 해야 할까?",
-        "총급여 3% 미달로 공제 0원인 사람과 맞벌이 의료비 몰아주기 최적 기준",
-        "소득 있는 부모님·배우자 병원비도 내가 결제했다면 공제되는 예외 규정 3가지",
-        "시력교정 안경(50만 원)·산후조리원·난임시술·임플란트 영수증 누락 챙기기"
-      ],
-      "commaTags": "의료비세액공제실손차감, 실손보험수령액누락가산세, 총급여3퍼센트의료비, 맞벌이의료비몰아주기, 연말정산수정신고, 안경구입비공제",
-      "metaDesc": "의료비 세액공제 시 실손보험금 차감 누락으로 인한 부당공제 가산세 방지법과 연도 불일치 수령 처리, 맞벌이 몰아주기 계산 기준을 정리했습니다.",
-      "adTriggers": [
-        "의료비 실손 차감",
-        "연말정산 가산세",
-        "맞벌이 의료비",
-        "안경비 세액공제"
-      ],
-      "activeMonths": [
-        11,
-        12,
-        1,
-        2,
-        5
-      ],
-      "peakMonths": [
-        12,
-        1
-      ],
-      "expiryMonthDay": null,
-      "evergreen": true,
-      "suggestSeeds": [
-        "의료비 세액공제 실손보험",
-        "실손보험 수령액 차감"
-      ],
-      "source": "curated_catalog",
-      "seoScore": 75,
-      "scoreBreakdown": {
-        "trendScore": 12,
-        "seasonScore": 24,
-        "intentScore": 17,
-        "cpcScore": 12,
-        "seoOpportunityScore": 10
-      },
-      "seasonLabel": "🔥 12월 핵심 시즌",
-      "trendEvidence": [
-        "구글 자동완성(의료비 세액공제 실손보험)",
-        "Google Trends KR(세액공제)"
-      ],
-      "rank": 14
+      "rank": 12
     },
     {
       "keyword": "국민연금임의계속가입자격",
@@ -999,7 +868,69 @@
         "구글 자동완성(임의계속가입제도)",
         "다음 자동완성(국민연금 임의계속가입제도)"
       ],
-      "rank": 15
+      "rank": 13
+    },
+    {
+      "keyword": "연말정산월세세액공제집주인동의없이현금영수증신청",
+      "readableKeyword": "월세 세액공제 집주인 동의 없이 현금영수증 신청",
+      "slug": "yearend-rent-tax-credit-no-landlord-consent",
+      "category": "📑 세무·절세",
+      "cpcUsd": "$2.05",
+      "cpcTier": "초고단가 S급",
+      "ctrScore": 98,
+      "searchVol": "9,200",
+      "competition": "낮음 (구글 1페이지 롱테일 공략)",
+      "compLevel": "low",
+      "badge": "총급여 8천만 이하 · 집주인 동의 불필요",
+      "targetAudience": "총급여 8천만 이하 무주택 월세 직장인",
+      "searchIntent": "예외·신청절차",
+      "longtailAngle": "특약 거부하는 집주인 눈치 안 보고 홈택스 현금영수증으로 공제·이사 후 경정청구하는 법",
+      "intentType": "예외·신청절차",
+      "isLongtail": true,
+      "hook": "총급여 8,000만 원 이하 무주택자가 임대인 동의 없이 홈택스 주택임차료 현금영수증으로 15~17% 세액공제받는 순서와 소득 8천 초과 시 대안 비교",
+      "heroPhotoKey": "monthly_rent_tax_credit_kr",
+      "titles": [
+        "집주인 동의 없어도 되는 월세 세액공제, 홈택스 현금영수증 신청 후 불이익 없을까?",
+        "총급여 5,500만·8,000만 원 구간별 월세 세액공제 실제 환급액 비교(17% vs 15%)",
+        "월세 세액공제 vs 현금영수증 소득공제, 연봉 8천만 원 초과자는 어떻게 해야 유리할까?",
+        "임대인이 '월세 공제 금지' 특약 넣었어도 효력 있을까? 이사 후 5년 내 경정청구",
+        "고시원·주거용 오피스텔·부모님 집 월세는 공제될까? 전입신고일 예외 기준"
+      ],
+      "commaTags": "월세세액공제집주인동의, 주택임차료현금영수증, 총급여8천만원월세, 월세경정청구5년, 무주택월세공제, 오피스텔월세세액공제",
+      "metaDesc": "임대인 동의 없이 신청하는 홈택스 월세 현금영수증 절차와 총급여 5,500만·8,000만 원 구간별 환급액(17%·15%), 이사 후 5년 내 경정청구 전략을 정리했습니다.",
+      "adTriggers": [
+        "월세 현금영수증 신고",
+        "무주택 월세 환급",
+        "월세 경정청구",
+        "총급여 8천만 공제"
+      ],
+      "activeMonths": "all",
+      "peakMonths": [
+        12,
+        1,
+        2,
+        5
+      ],
+      "expiryMonthDay": null,
+      "evergreen": true,
+      "suggestSeeds": [
+        "월세 세액공제 집주인 동의",
+        "월세 현금영수증 신청"
+      ],
+      "source": "curated_catalog",
+      "seoScore": 73,
+      "scoreBreakdown": {
+        "trendScore": 8,
+        "seasonScore": 24,
+        "intentScore": 18,
+        "cpcScore": 13,
+        "seoOpportunityScore": 10
+      },
+      "seasonLabel": "🔥 12월 핵심 시즌",
+      "trendEvidence": [
+        "구글 자동완성(연말정산 월세 집주인)"
+      ],
+      "rank": 14
     },
     {
       "keyword": "신용카드체크카드소득공제연봉별황금비율계산",
@@ -1064,7 +995,7 @@
       },
       "seasonLabel": "🔥 12월 핵심 시즌",
       "trendEvidence": [],
-      "rank": 16
+      "rank": 15
     },
     {
       "keyword": "노란우산공제폐업외중도해지기타소득세165%손해계산",
@@ -1123,7 +1054,7 @@
       },
       "seasonLabel": "🔥 12월 핵심 시즌",
       "trendEvidence": [],
-      "rank": 17
+      "rank": 16
     },
     {
       "keyword": "청년주택드림청약통장기존청약전환시납입인정회차손해여부",
@@ -1184,7 +1115,7 @@
       },
       "seasonLabel": "📅 1월 시즌 임박",
       "trendEvidence": [],
-      "rank": 18
+      "rank": 17
     },
     {
       "keyword": "인터넷3년약정만기재약정vs통신사이동위약금현금사은품손익",
@@ -1244,7 +1175,7 @@
       },
       "seasonLabel": "📌 상시 롱테일",
       "trendEvidence": [],
-      "rank": 19
+      "rank": 18
     },
     {
       "keyword": "임의계속가입제도신청방법",
@@ -1295,6 +1226,72 @@
       "trendEvidence": [
         "구글 자동완성(임의계속가입제도)",
         "다음 자동완성(국민연금 임의계속가입제도)"
+      ],
+      "rank": 19
+    },
+    {
+      "keyword": "의료비세액공제실손보험수령액차감누락가산세기준",
+      "readableKeyword": "의료비 세액공제 실손보험 수령액 차감 누락 가산세 기준",
+      "slug": "medical-credit-silson-deduction-penalty-rule",
+      "category": "📑 세무·절세",
+      "cpcUsd": "$1.95",
+      "cpcTier": "고단가 A+급",
+      "ctrScore": 96,
+      "searchVol": "6,800",
+      "competition": "낮음 (구글 1페이지 롱테일 공략)",
+      "compLevel": "low",
+      "badge": "총급여 3% 초과 · 실손 차감 누락 시 추징",
+      "targetAudience": "실손보험금 수령한 직장인·맞벌이 가족",
+      "searchIntent": "예외·탈락방지",
+      "longtailAngle": "실손보험금 받은 병원비를 공제에서 빼지 않았을 때 과소신고 가산세·해 지급 시 귀속연도 처리",
+      "intentType": "예외·탈락방지",
+      "isLongtail": true,
+      "hook": "총급여 3% 초과분 15% 의료비 세액공제 시 실손보험 수령액을 안 빼면 붙는 가산세(10%+납부지연)와 작년에 내고 올해 받은 실손보험금 정정 기준",
+      "heroPhotoKey": "yearend_card_deduction_kr",
+      "titles": [
+        "의료비 세액공제에서 실손보험 수령액 안 빼면 붙는 가산세와 홈택스 자동 조회법",
+        "작년 병원비를 올해 실손보험으로 돌려받았을 때, 연말정산 수정신고는 언제 해야 할까?",
+        "총급여 3% 미달로 공제 0원인 사람과 맞벌이 의료비 몰아주기 최적 기준",
+        "소득 있는 부모님·배우자 병원비도 내가 결제했다면 공제되는 예외 규정 3가지",
+        "시력교정 안경(50만 원)·산후조리원·난임시술·임플란트 영수증 누락 챙기기"
+      ],
+      "commaTags": "의료비세액공제실손차감, 실손보험수령액누락가산세, 총급여3퍼센트의료비, 맞벌이의료비몰아주기, 연말정산수정신고, 안경구입비공제",
+      "metaDesc": "의료비 세액공제 시 실손보험금 차감 누락으로 인한 부당공제 가산세 방지법과 연도 불일치 수령 처리, 맞벌이 몰아주기 계산 기준을 정리했습니다.",
+      "adTriggers": [
+        "의료비 실손 차감",
+        "연말정산 가산세",
+        "맞벌이 의료비",
+        "안경비 세액공제"
+      ],
+      "activeMonths": [
+        11,
+        12,
+        1,
+        2,
+        5
+      ],
+      "peakMonths": [
+        12,
+        1
+      ],
+      "expiryMonthDay": null,
+      "evergreen": true,
+      "suggestSeeds": [
+        "의료비 세액공제 실손보험",
+        "실손보험 수령액 차감"
+      ],
+      "source": "curated_catalog",
+      "seoScore": 71,
+      "scoreBreakdown": {
+        "trendScore": 8,
+        "seasonScore": 24,
+        "intentScore": 17,
+        "cpcScore": 12,
+        "seoOpportunityScore": 10
+      },
+      "seasonLabel": "🔥 12월 핵심 시즌",
+      "trendEvidence": [
+        "구글 자동완성(의료비 세액공제 실손보험)"
       ],
       "rank": 20
     },
@@ -1728,12 +1725,12 @@
       {
         "keyword": "프리랜서종합소득세5월단순경비율기준경비율세금차이",
         "readableKeyword": "프리랜서 5월 종합소득세 단순경비율 vs 기준경비율 세금 차이",
-        "reason": "시즌 마감일(5/31) 경과 212일"
+        "reason": "시즌 마감일(5/31) 경과 213일"
       },
       {
         "keyword": "여름철에어컨전기요금누진세450kWh구간돌파시요금폭탄계산",
         "readableKeyword": "여름철 에어컨 전기요금 누진세 450kWh 돌파 시 요금 계산",
-        "reason": "시즌 마감일(8/31) 경과 120일"
+        "reason": "시즌 마감일(8/31) 경과 121일"
       }
     ],
     "ambiguousOrUnsafe": [
@@ -1823,53 +1820,61 @@
         "source": "suggest"
       },
       {
-        "keyword": "중도퇴사자 연말정산 의무",
+        "keyword": "국민연금 임의계속가입제도",
         "reason": "검색 의도(조건·비교·계산·환급·신청) 불명확",
         "source": "suggest"
       },
       {
-        "keyword": "중도퇴사자 연말정산 기간",
+        "keyword": "건강보험 임의계속가입제도",
         "reason": "검색 의도(조건·비교·계산·환급·신청) 불명확",
         "source": "suggest"
       },
       {
-        "keyword": "중도퇴사자 연말정산 5월",
-        "reason": "검색 의도(조건·비교·계산·환급·신청) 불명확",
+        "keyword": "임의계속 가입자란 기간",
+        "reason": "고단가 수익형 도메인(금융·보험·세무·생활절약) 무관",
         "source": "suggest"
       }
     ],
     "duplicateCandidates": [],
     "irrelevantTrends": [
       {
-        "term": "가수",
+        "term": "설현",
         "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
       },
       {
-        "term": "임옥서",
+        "term": "ai",
         "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
       },
       {
-        "term": "원더독스 창단",
+        "term": "종합 부동산 세",
         "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
       },
       {
-        "term": "이한범",
+        "term": "김진수",
         "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
       },
       {
-        "term": "다이소",
+        "term": "감염",
         "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
       },
       {
-        "term": "헌법",
+        "term": "우물",
         "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
       },
       {
-        "term": "k9 자주포",
+        "term": "영덕군청",
         "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
       },
       {
-        "term": "음식점",
+        "term": "장동민",
+        "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
+      },
+      {
+        "term": "피싱",
+        "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
+      },
+      {
+        "term": "삼성전기",
         "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
       }
     ]
