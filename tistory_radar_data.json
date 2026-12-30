@@ -2,8 +2,8 @@
   "schemaVersion": 2,
   "longtailMode": true,
   "recommendedPace": "1일 1포스팅 (주 4~5개 고품질 발행)",
-  "generatedAt": "2026-12-30T12:07:00+09:00",
-  "nowKstDate": "2026-12-30",
+  "generatedAt": "2026-12-31T03:09:54+09:00",
+  "nowKstDate": "2026-12-31",
   "seasonWindow": "2026년 12월~1월 구글 1페이지 롱테일 윈도우",
   "rssUrl": "https://giraffe-choi.tistory.com/rss",
   "rssFetchStatus": "error:<urlopen error timed out>",
@@ -41,12 +41,13 @@
     ]
   },
   "sourcesSummary": {
-    "googleTrendsKrFinanceCount": 2,
-    "googleNewsRecentCount": 18,
-    "googleSuggestCount": 73,
+    "googleTrendsKrFinanceCount": 0,
+    "googleNewsRecentCount": 15,
+    "googleSuggestCount": 70,
     "daumSuggestCount": 0,
     "liveDiscoveredKept": 1,
     "feedErrors": [
+      "google_news:HTTP Error 429: Too Many Requests",
       "daum_suggest(연말정산 부모님 소득):<urlopen error timed out>",
       "daum_suggest(연말정산 월세 집주인):<urlopen error timed out>",
       "daum_suggest(중도퇴사자 연말정산):<urlopen error timed out>",
@@ -117,82 +118,17 @@
         "4세대 실손 후회"
       ],
       "source": "curated_catalog",
-      "seoScore": 83,
+      "seoScore": 79,
       "scoreBreakdown": {
-        "trendScore": 14,
+        "trendScore": 10,
         "seasonScore": 24,
         "intentScore": 17,
         "cpcScore": 18,
         "seoOpportunityScore": 10
       },
       "seasonLabel": "🔥 12월 핵심 시즌",
-      "trendEvidence": [
-        "최신뉴스 1건"
-      ],
+      "trendEvidence": [],
       "rank": 1
-    },
-    {
-      "keyword": "퇴직후건강보험임의계속가입신청기한과지역가입자보험료비교",
-      "readableKeyword": "퇴직 후 건강보험 임의계속가입 신청 기한과 지역가입자 비교",
-      "slug": "post-retirement-nhis-voluntary-deadline-compare",
-      "category": "🛡️ 보험·환급",
-      "cpcUsd": "$2.05",
-      "cpcTier": "초고단가 S급",
-      "ctrScore": 97,
-      "searchVol": "7,400",
-      "competition": "낮음 (구글 1페이지 롱테일 공략)",
-      "compLevel": "low",
-      "badge": "최초 지역건보료 납부기한 +2개월 내 신청 · 36개월 유지",
-      "targetAudience": "퇴사 예정·최근 퇴직한 유주택·자동차 보유자",
-      "searchIntent": "비교·손익분기",
-      "longtailAngle": "고지일이 아닌 '최초 고지 납부기한+2개월' 신청 마감과 집·차 재산 점수별 절감액 비교",
-      "intentType": "비교·손익분기",
-      "isLongtail": true,
-      "hook": "퇴직 후 지역가입자 건보료가 집·자동차 때문에 폭등할 때 최대 36개월간 직전 직장 건보료 수준만 내는 임의계속가입 제도 신청 마감 기한과 유리/불리 계산표",
-      "heroPhotoKey": "res_naeil_card_form",
-      "titles": [
-        "퇴직 후 건강보험 임의계속가입, 신청 기한은 고지일이 아닙니다(최초 납부기한+2개월)",
-        "무주택·월세 퇴직자는 오히려 임의계속가입하면 손해? 재산별 지역건보료 실제 비교표",
-        "퇴직 전 18개월 동안 한 회사 아니어도 합산 1년(365일) 이상이면 신청 가능한 예외 조건",
-        "가족을 건강보험 피부양자로 올릴 수 없는 상황에서 임의계속가입 36개월 활용법",
-        "임의계속가입 중에 다시 취업하거나 소득이 줄었을 때 중도 해지·지역 전환 요령"
-      ],
-      "commaTags": "건강보험임의계속가입, 퇴직후임의계속가입기한, 임의계속가입지역가입자비교, 퇴사건보료폭탄방지, 36개월임의계속가입",
-      "metaDesc": "퇴직 후 건강보험 임의계속가입의 정확한 신청 마감 기한(최초 지역고지서 납부기한+2개월), 재산 유무별 지역건보료 유불리 계산표, 중도 해지 방법을 정리했습니다.",
-      "adTriggers": [
-        "임의계속가입 신청 기한",
-        "퇴직 후 건강보험료",
-        "지역가입자 계산기",
-        "피부양자 조건"
-      ],
-      "activeMonths": "all",
-      "peakMonths": [
-        12,
-        1,
-        2,
-        3
-      ],
-      "expiryMonthDay": null,
-      "evergreen": true,
-      "suggestSeeds": [
-        "임의계속가입 신청기한",
-        "퇴직 후 임의계속가입"
-      ],
-      "source": "curated_catalog",
-      "seoScore": 79,
-      "scoreBreakdown": {
-        "trendScore": 12,
-        "seasonScore": 24,
-        "intentScore": 20,
-        "cpcScore": 13,
-        "seoOpportunityScore": 10
-      },
-      "seasonLabel": "🔥 12월 핵심 시즌",
-      "trendEvidence": [
-        "구글 자동완성(임의계속가입제도)",
-        "Google Trends KR(국민건강보험공단)"
-      ],
-      "rank": 2
     },
     {
       "keyword": "전세보증보험HUG공시가126%초과거절시보증금반환대처",
@@ -253,69 +189,7 @@
       },
       "seasonLabel": "🔥 12월 핵심 시즌",
       "trendEvidence": [],
-      "rank": 3
-    },
-    {
-      "keyword": "건강보험피부양자탈락기준소득2000만원재산54억예외계산",
-      "readableKeyword": "건보 피부양자 탈락 기준(소득 2,000만·재산 5.4억 예외 계산)",
-      "slug": "nhis-dependent-drop-income-20m-asset-540m",
-      "category": "🛡️ 보험·환급",
-      "cpcUsd": "$2.10",
-      "cpcTier": "초고단가 S급",
-      "ctrScore": 98,
-      "searchVol": "9,800",
-      "competition": "낮음 (구글 1페이지 롱테일 공략)",
-      "compLevel": "low",
-      "badge": "사업자등록 1원·금융소득 1,000만 초과 주의",
-      "targetAudience": "직장인 부모·은퇴자·배우자 피부양자",
-      "searchIntent": "예외·탈락방지",
-      "longtailAngle": "이자배당 1,001만 원일 때 전액 합산되는 절벽 기준과 사업자등록 시 1원 소득 박탈 예외",
-      "intentType": "예외·탈락방지",
-      "isLongtail": true,
-      "hook": "건강보험 피부양자 유지 조건 중 가장 많이 걸리는 연 소득 2,000만 원, 금융소득(이자·배당) 1,000만 원 초과 시 전액 합산 함정, 재산세 과표 5.4~9억 소득 1,000만 기준 계산",
-      "heroPhotoKey": "res_naeil_card_app",
-      "titles": [
-        "이자·배당 1,000만 원 vs 1,001만 원, 1만 원 차이로 피부양자 바로 탈락하는 건보료 함정",
-        "재산세 과세표준 5.4억~9억 원 집 가진 부모님이 피부양자 유지하려면 연 소득 얼마 이하?",
-        "사업자등록증만 내고 매출 0원 vs 1원 차이, 프리랜서·임대사업자 피부양자 박탈 조건",
-        "국민연금·사적연금·퇴직금·해외주식 양도소득 중 건보료 소득 합산되는 항목 콕 집기",
-        "갑자기 피부양자 자격 상실 통지서 날아왔을 때 해촉증명서·폐업신고로 조정받는 법"
-      ],
-      "commaTags": "건강보험피부양자탈락, 피부양자소득2000만원, 이자배당1000만원합산, 재산과표5.4억기준, 건보료해촉증명서, 지역가입자보험료계산",
-      "metaDesc": "건강보험 피부양자 자격 박탈의 핵심인 연 소득 2,000만·금융소득 1,000만 원 초과 전액합산 규정, 재산과표 5.4억~9억 조건, 해촉증명서 조정 방법을 정리했습니다.",
-      "adTriggers": [
-        "피부양자 자격 탈락",
-        "금융소득 건보료 계산",
-        "해촉증명서 제출",
-        "지역가입자 전환"
-      ],
-      "activeMonths": "all",
-      "peakMonths": [
-        5,
-        11,
-        12
-      ],
-      "expiryMonthDay": null,
-      "evergreen": true,
-      "suggestSeeds": [
-        "피부양자 소득 2000만원",
-        "피부양자 재산 5.4억"
-      ],
-      "source": "curated_catalog",
-      "seoScore": 77,
-      "scoreBreakdown": {
-        "trendScore": 12,
-        "seasonScore": 24,
-        "intentScore": 17,
-        "cpcScore": 14,
-        "seoOpportunityScore": 10
-      },
-      "seasonLabel": "🔥 12월 핵심 시즌",
-      "trendEvidence": [
-        "구글 자동완성(건강보험 피부양자 2000만원)",
-        "Google Trends KR(국민건강보험공단)"
-      ],
-      "rank": 4
+      "rank": 2
     },
     {
       "keyword": "고향사랑기부제10만원초과기부시연봉별환급손익계산",
@@ -379,12 +253,12 @@
         "cpcScore": 9,
         "seoOpportunityScore": 10
       },
-      "seasonLabel": "⏰ 12/31 마감 D-1",
+      "seasonLabel": "⏰ 12/31 마감 D-0",
       "trendEvidence": [
         "구글 자동완성(고향사랑기부제 10만원 초과)",
-        "최신뉴스 1건"
+        "최신뉴스 3건"
       ],
-      "rank": 5
+      "rank": 3
     },
     {
       "keyword": "미국주식양도소득세250만원손익통산연말매도마감일",
@@ -444,11 +318,11 @@
         "cpcScore": 14,
         "seoOpportunityScore": 10
       },
-      "seasonLabel": "⏰ 12/31 마감 D-1",
+      "seasonLabel": "⏰ 12/31 마감 D-0",
       "trendEvidence": [
         "구글 자동완성(미국주식 양도세 250만원)"
       ],
-      "rank": 6
+      "rank": 4
     },
     {
       "keyword": "중개형ISA3년만기연금저축전환300만원추가세액공제조건",
@@ -509,11 +383,11 @@
         "cpcScore": 14,
         "seoOpportunityScore": 10
       },
-      "seasonLabel": "⏰ 12/31 마감 D-1",
+      "seasonLabel": "⏰ 12/31 마감 D-0",
       "trendEvidence": [
         "구글 자동완성(isa 연금저축 전환)"
       ],
-      "rank": 7
+      "rank": 5
     },
     {
       "keyword": "임금피크제직전DC형전환시점퇴직금손해계산기준",
@@ -573,7 +447,69 @@
       },
       "seasonLabel": "🔥 12월 핵심 시즌",
       "trendEvidence": [],
-      "rank": 8
+      "rank": 6
+    },
+    {
+      "keyword": "퇴직후건강보험임의계속가입신청기한과지역가입자보험료비교",
+      "readableKeyword": "퇴직 후 건강보험 임의계속가입 신청 기한과 지역가입자 비교",
+      "slug": "post-retirement-nhis-voluntary-deadline-compare",
+      "category": "🛡️ 보험·환급",
+      "cpcUsd": "$2.05",
+      "cpcTier": "초고단가 S급",
+      "ctrScore": 97,
+      "searchVol": "7,400",
+      "competition": "낮음 (구글 1페이지 롱테일 공략)",
+      "compLevel": "low",
+      "badge": "최초 지역건보료 납부기한 +2개월 내 신청 · 36개월 유지",
+      "targetAudience": "퇴사 예정·최근 퇴직한 유주택·자동차 보유자",
+      "searchIntent": "비교·손익분기",
+      "longtailAngle": "고지일이 아닌 '최초 고지 납부기한+2개월' 신청 마감과 집·차 재산 점수별 절감액 비교",
+      "intentType": "비교·손익분기",
+      "isLongtail": true,
+      "hook": "퇴직 후 지역가입자 건보료가 집·자동차 때문에 폭등할 때 최대 36개월간 직전 직장 건보료 수준만 내는 임의계속가입 제도 신청 마감 기한과 유리/불리 계산표",
+      "heroPhotoKey": "res_naeil_card_form",
+      "titles": [
+        "퇴직 후 건강보험 임의계속가입, 신청 기한은 고지일이 아닙니다(최초 납부기한+2개월)",
+        "무주택·월세 퇴직자는 오히려 임의계속가입하면 손해? 재산별 지역건보료 실제 비교표",
+        "퇴직 전 18개월 동안 한 회사 아니어도 합산 1년(365일) 이상이면 신청 가능한 예외 조건",
+        "가족을 건강보험 피부양자로 올릴 수 없는 상황에서 임의계속가입 36개월 활용법",
+        "임의계속가입 중에 다시 취업하거나 소득이 줄었을 때 중도 해지·지역 전환 요령"
+      ],
+      "commaTags": "건강보험임의계속가입, 퇴직후임의계속가입기한, 임의계속가입지역가입자비교, 퇴사건보료폭탄방지, 36개월임의계속가입",
+      "metaDesc": "퇴직 후 건강보험 임의계속가입의 정확한 신청 마감 기한(최초 지역고지서 납부기한+2개월), 재산 유무별 지역건보료 유불리 계산표, 중도 해지 방법을 정리했습니다.",
+      "adTriggers": [
+        "임의계속가입 신청 기한",
+        "퇴직 후 건강보험료",
+        "지역가입자 계산기",
+        "피부양자 조건"
+      ],
+      "activeMonths": "all",
+      "peakMonths": [
+        12,
+        1,
+        2,
+        3
+      ],
+      "expiryMonthDay": null,
+      "evergreen": true,
+      "suggestSeeds": [
+        "임의계속가입 신청기한",
+        "퇴직 후 임의계속가입"
+      ],
+      "source": "curated_catalog",
+      "seoScore": 75,
+      "scoreBreakdown": {
+        "trendScore": 8,
+        "seasonScore": 24,
+        "intentScore": 20,
+        "cpcScore": 13,
+        "seoOpportunityScore": 10
+      },
+      "seasonLabel": "🔥 12월 핵심 시즌",
+      "trendEvidence": [
+        "구글 자동완성(임의계속가입제도)"
+      ],
+      "rank": 7
     },
     {
       "keyword": "연말정산부모님인적공제소득100만원연금계산",
@@ -640,6 +576,67 @@
       "seasonLabel": "🔥 12월 핵심 시즌",
       "trendEvidence": [
         "구글 자동완성(연말정산 부모님 소득 확인 방법)"
+      ],
+      "rank": 8
+    },
+    {
+      "keyword": "건강보험피부양자탈락기준소득2000만원재산54억예외계산",
+      "readableKeyword": "건보 피부양자 탈락 기준(소득 2,000만·재산 5.4억 예외 계산)",
+      "slug": "nhis-dependent-drop-income-20m-asset-540m",
+      "category": "🛡️ 보험·환급",
+      "cpcUsd": "$2.10",
+      "cpcTier": "초고단가 S급",
+      "ctrScore": 98,
+      "searchVol": "9,800",
+      "competition": "낮음 (구글 1페이지 롱테일 공략)",
+      "compLevel": "low",
+      "badge": "사업자등록 1원·금융소득 1,000만 초과 주의",
+      "targetAudience": "직장인 부모·은퇴자·배우자 피부양자",
+      "searchIntent": "예외·탈락방지",
+      "longtailAngle": "이자배당 1,001만 원일 때 전액 합산되는 절벽 기준과 사업자등록 시 1원 소득 박탈 예외",
+      "intentType": "예외·탈락방지",
+      "isLongtail": true,
+      "hook": "건강보험 피부양자 유지 조건 중 가장 많이 걸리는 연 소득 2,000만 원, 금융소득(이자·배당) 1,000만 원 초과 시 전액 합산 함정, 재산세 과표 5.4~9억 소득 1,000만 기준 계산",
+      "heroPhotoKey": "res_naeil_card_app",
+      "titles": [
+        "이자·배당 1,000만 원 vs 1,001만 원, 1만 원 차이로 피부양자 바로 탈락하는 건보료 함정",
+        "재산세 과세표준 5.4억~9억 원 집 가진 부모님이 피부양자 유지하려면 연 소득 얼마 이하?",
+        "사업자등록증만 내고 매출 0원 vs 1원 차이, 프리랜서·임대사업자 피부양자 박탈 조건",
+        "국민연금·사적연금·퇴직금·해외주식 양도소득 중 건보료 소득 합산되는 항목 콕 집기",
+        "갑자기 피부양자 자격 상실 통지서 날아왔을 때 해촉증명서·폐업신고로 조정받는 법"
+      ],
+      "commaTags": "건강보험피부양자탈락, 피부양자소득2000만원, 이자배당1000만원합산, 재산과표5.4억기준, 건보료해촉증명서, 지역가입자보험료계산",
+      "metaDesc": "건강보험 피부양자 자격 박탈의 핵심인 연 소득 2,000만·금융소득 1,000만 원 초과 전액합산 규정, 재산과표 5.4억~9억 조건, 해촉증명서 조정 방법을 정리했습니다.",
+      "adTriggers": [
+        "피부양자 자격 탈락",
+        "금융소득 건보료 계산",
+        "해촉증명서 제출",
+        "지역가입자 전환"
+      ],
+      "activeMonths": "all",
+      "peakMonths": [
+        5,
+        11,
+        12
+      ],
+      "expiryMonthDay": null,
+      "evergreen": true,
+      "suggestSeeds": [
+        "피부양자 소득 2000만원",
+        "피부양자 재산 5.4억"
+      ],
+      "source": "curated_catalog",
+      "seoScore": 73,
+      "scoreBreakdown": {
+        "trendScore": 8,
+        "seasonScore": 24,
+        "intentScore": 17,
+        "cpcScore": 14,
+        "seoOpportunityScore": 10
+      },
+      "seasonLabel": "🔥 12월 핵심 시즌",
+      "trendEvidence": [
+        "구글 자동완성(건강보험 피부양자 2000만원)"
       ],
       "rank": 9
     },
@@ -830,69 +827,6 @@
       "rank": 12
     },
     {
-      "keyword": "중도퇴사자이직자연말정산원천징수영수증합산안하면불이익",
-      "readableKeyword": "중도퇴사자·이직자 연말정산 원천징수영수증 합산 안 하면 생기는 불이익",
-      "slug": "midyear-resign-jobchange-yearend-tax-penalty",
-      "category": "📑 세무·절세",
-      "cpcUsd": "$1.95",
-      "cpcTier": "고단가 A+급",
-      "ctrScore": 97,
-      "searchVol": "7,900",
-      "competition": "낮음 (구글 1페이지 롱테일 공략)",
-      "compLevel": "low",
-      "badge": "퇴사 후 미취업 vs 이직 합산 누락 주의",
-      "targetAudience": "연도 중 이직·퇴사한 직장인",
-      "searchIntent": "상황별 대처",
-      "longtailAngle": "전 직장 원천징수영수증 제출 거부/누락 시 이중 기본공제 가산세와 5월 종합소득세 대처",
-      "intentType": "상황별 대처",
-      "isLongtail": true,
-      "hook": "올해 퇴사 후 쉬고 있거나 다른 회사로 옮긴 직장인이 전 직장 근로소득원천징수영수증을 합산하지 않아 세금 추징·무신고 가산세를 맞는 유형과 해결법",
-      "heroPhotoKey": "ts_yearend_income_calc_2",
-      "titles": [
-        "올해 이직했는데 전 직장 원천징수영수증 안 내면 어떻게 될까? 5월 가산세 주의",
-        "중도퇴사 후 재취업 안 한 백수 상태라면 연말정산 환급금은 언제 어떻게 받을까?",
-        "이직한 새 회사에 전 직장 연봉·퇴사 사유 알리기 싫을 때 5월 종소세 합산 신고 요령",
-        "전 직장이 폐업하거나 연락 두절일 때 홈택스에서 원천징수영수증 직접 뽑는 순서",
-        "퇴사 기간 중 낸 월세·보험료·카드값은 연말정산 공제에서 왜 빠질까? 근로기간 제한 기준"
-      ],
-      "commaTags": "중도퇴사자연말정산, 이직자원천징수영수증, 전직장합산신고, 5월종합소득세이직, 퇴사기간카드공제, 근로소득원천징수영수증조회",
-      "metaDesc": "중도퇴사자·이직자가 전 직장 원천징수영수증 합산을 누락했을 때 발생하는 기본공제 중복 추징 문제와 5월 홈택스 합산·미취업자 환급 방법을 정리했습니다.",
-      "adTriggers": [
-        "이직자 연말정산",
-        "중도퇴사자 세금환급",
-        "원천징수영수증 발급",
-        "5월 합산신고"
-      ],
-      "activeMonths": "all",
-      "peakMonths": [
-        12,
-        1,
-        2,
-        5
-      ],
-      "expiryMonthDay": null,
-      "evergreen": true,
-      "suggestSeeds": [
-        "중도퇴사자 연말정산",
-        "이직자 원천징수영수증"
-      ],
-      "source": "curated_catalog",
-      "seoScore": 72,
-      "scoreBreakdown": {
-        "trendScore": 12,
-        "seasonScore": 24,
-        "intentScore": 14,
-        "cpcScore": 12,
-        "seoOpportunityScore": 10
-      },
-      "seasonLabel": "🔥 12월 핵심 시즌",
-      "trendEvidence": [
-        "구글 자동완성(중도퇴사자 연말정산)",
-        "최신뉴스 1건"
-      ],
-      "rank": 13
-    },
-    {
       "keyword": "청년주택드림청약통장기존청약전환시납입인정회차손해여부",
       "readableKeyword": "청년주택드림청약통장 기존 통장 전환 시 납입 인정회차 손해 여부",
       "slug": "youth-dream-subscription-transfer-history-check",
@@ -951,7 +885,7 @@
       },
       "seasonLabel": "📅 1월 시즌 임박",
       "trendEvidence": [],
-      "rank": 14
+      "rank": 13
     },
     {
       "keyword": "인터넷3년약정만기재약정vs통신사이동위약금현금사은품손익",
@@ -1011,7 +945,7 @@
       },
       "seasonLabel": "📌 상시 롱테일",
       "trendEvidence": [],
-      "rank": 15
+      "rank": 14
     },
     {
       "keyword": "의료비세액공제실손보험수령액차감누락가산세기준",
@@ -1077,7 +1011,7 @@
       "trendEvidence": [
         "구글 자동완성(의료비 세액공제 실손보험)"
       ],
-      "rank": 16
+      "rank": 15
     },
     {
       "keyword": "자동차세1월연납할인율vs파킹통장금리실제손익과중도매도환급",
@@ -1143,7 +1077,7 @@
       "trendEvidence": [
         "구글 자동완성(자동차세 연납 환급)"
       ],
-      "rank": 17
+      "rank": 16
     },
     {
       "keyword": "청년도약계좌특별중도해지사유vs일반해지비과세추징손익",
@@ -1203,6 +1137,68 @@
       "seasonLabel": "📅 1월 시즌 임박",
       "trendEvidence": [
         "구글 자동완성(청년도약계좌 특별중도해지)"
+      ],
+      "rank": 17
+    },
+    {
+      "keyword": "중도퇴사자이직자연말정산원천징수영수증합산안하면불이익",
+      "readableKeyword": "중도퇴사자·이직자 연말정산 원천징수영수증 합산 안 하면 생기는 불이익",
+      "slug": "midyear-resign-jobchange-yearend-tax-penalty",
+      "category": "📑 세무·절세",
+      "cpcUsd": "$1.95",
+      "cpcTier": "고단가 A+급",
+      "ctrScore": 97,
+      "searchVol": "7,900",
+      "competition": "낮음 (구글 1페이지 롱테일 공략)",
+      "compLevel": "low",
+      "badge": "퇴사 후 미취업 vs 이직 합산 누락 주의",
+      "targetAudience": "연도 중 이직·퇴사한 직장인",
+      "searchIntent": "상황별 대처",
+      "longtailAngle": "전 직장 원천징수영수증 제출 거부/누락 시 이중 기본공제 가산세와 5월 종합소득세 대처",
+      "intentType": "상황별 대처",
+      "isLongtail": true,
+      "hook": "올해 퇴사 후 쉬고 있거나 다른 회사로 옮긴 직장인이 전 직장 근로소득원천징수영수증을 합산하지 않아 세금 추징·무신고 가산세를 맞는 유형과 해결법",
+      "heroPhotoKey": "ts_yearend_income_calc_2",
+      "titles": [
+        "올해 이직했는데 전 직장 원천징수영수증 안 내면 어떻게 될까? 5월 가산세 주의",
+        "중도퇴사 후 재취업 안 한 백수 상태라면 연말정산 환급금은 언제 어떻게 받을까?",
+        "이직한 새 회사에 전 직장 연봉·퇴사 사유 알리기 싫을 때 5월 종소세 합산 신고 요령",
+        "전 직장이 폐업하거나 연락 두절일 때 홈택스에서 원천징수영수증 직접 뽑는 순서",
+        "퇴사 기간 중 낸 월세·보험료·카드값은 연말정산 공제에서 왜 빠질까? 근로기간 제한 기준"
+      ],
+      "commaTags": "중도퇴사자연말정산, 이직자원천징수영수증, 전직장합산신고, 5월종합소득세이직, 퇴사기간카드공제, 근로소득원천징수영수증조회",
+      "metaDesc": "중도퇴사자·이직자가 전 직장 원천징수영수증 합산을 누락했을 때 발생하는 기본공제 중복 추징 문제와 5월 홈택스 합산·미취업자 환급 방법을 정리했습니다.",
+      "adTriggers": [
+        "이직자 연말정산",
+        "중도퇴사자 세금환급",
+        "원천징수영수증 발급",
+        "5월 합산신고"
+      ],
+      "activeMonths": "all",
+      "peakMonths": [
+        12,
+        1,
+        2,
+        5
+      ],
+      "expiryMonthDay": null,
+      "evergreen": true,
+      "suggestSeeds": [
+        "중도퇴사자 연말정산",
+        "이직자 원천징수영수증"
+      ],
+      "source": "curated_catalog",
+      "seoScore": 68,
+      "scoreBreakdown": {
+        "trendScore": 8,
+        "seasonScore": 24,
+        "intentScore": 14,
+        "cpcScore": 12,
+        "seoOpportunityScore": 10
+      },
+      "seasonLabel": "🔥 12월 핵심 시즌",
+      "trendEvidence": [
+        "구글 자동완성(중도퇴사자 연말정산)"
       ],
       "rank": 18
     },
@@ -1266,66 +1262,6 @@
       "rank": 19
     },
     {
-      "keyword": "건강보험본인부담상한제소득분위별환급액과실손보험중복차감주의",
-      "readableKeyword": "본인부담상한제 소득분위별 환급액과 실손보험 중복 차감 주의",
-      "slug": "nhis-copay-cap-income-bracket-silson-overlap",
-      "category": "🛡️ 보험·환급",
-      "cpcUsd": "$2.00",
-      "cpcTier": "초고단가 S급",
-      "ctrScore": 96,
-      "searchVol": "5,800",
-      "competition": "낮음 (구글 1페이지 롱테일 공략)",
-      "compLevel": "low",
-      "badge": "소득 1분위 87만~10분위 808만 · 실손 부지급 주의",
-      "targetAudience": "입원·고액 수술로 병원비 많이 쓴 가정",
-      "searchIntent": "예외·중복주의",
-      "longtailAngle": "소득 1~10분위별 연간 본인부담 상한액과 3세대·4·5세대 실손보험사의 환급금 차감 분쟁 기준",
-      "intentType": "예외·중복주의",
-      "isLongtail": true,
-      "hook": "국민건강보험 본인부담상한제 소득 1~10분위별 상한금액 초과 시 환급 구조와 실손보험 가입자가 공단 환급금을 보험사에 먼저 공제·환수당하는 약관 차이 계산",
-      "heroPhotoKey": "costco_membership_card_kr",
-      "titles": [
-        "본인부담상한제 환급금, 내 소득분위별 상한선(87만~808만 원)과 실제 받는 금액 계산",
-        "건강보험에서 병원비 돌려받았는데 실손보험사가 그만큼 깎고 지급하는 이유(약관 차이)",
-        "요양병원 120일 초과 입원 시 상한액이 따로 오르는 예외 기준과 사전급여 vs 사후환급",
-        "비급여(도수·로봇수술·특실 차액)는 본인부담상한제에서 전액 제외되는 계산 함정",
-        "The건강보험 앱·보조금24에서 3년 소멸시효 지나기 전에 미신청 환급금 계좌 등록하기"
-      ],
-      "commaTags": "본인부담상한제소득분위, 본인부담상한제실손보험, 건보료환급금계산, 비급여상한제제외, 3세대실손상한제차감",
-      "metaDesc": "건강보험 본인부담상한제의 소득 1~10분위별 상한 금액과 실손보험 약관(1세대 vs 2~5세대)에 따른 환급금 차감 여부, 3년 소멸시효 신청법을 정리했습니다.",
-      "adTriggers": [
-        "본인부담상한제 환급",
-        "실손보험 부지급 분쟁",
-        "고액 병원비 지원",
-        "The건강보험 조회"
-      ],
-      "activeMonths": "all",
-      "peakMonths": [
-        8,
-        9
-      ],
-      "expiryMonthDay": null,
-      "evergreen": true,
-      "suggestSeeds": [
-        "본인부담상한제 실손보험",
-        "본인부담상한제 소득분위"
-      ],
-      "source": "curated_catalog",
-      "seoScore": 68,
-      "scoreBreakdown": {
-        "trendScore": 12,
-        "seasonScore": 15,
-        "intentScore": 18,
-        "cpcScore": 13,
-        "seoOpportunityScore": 10
-      },
-      "seasonLabel": "📌 상시 롱테일",
-      "trendEvidence": [
-        "Google Trends KR(국민건강보험공단)"
-      ],
-      "rank": 20
-    },
-    {
       "keyword": "운전자보험변호사선임비용경찰조사단계특약중복가입불리조건",
       "readableKeyword": "운전자보험 변호사선임비용 경찰조사 단계 특약·중복가입 불리 조건",
       "slug": "driver-insurance-police-stage-overlap-trap",
@@ -1383,7 +1319,7 @@
       },
       "seasonLabel": "📌 상시 롱테일",
       "trendEvidence": [],
-      "rank": 21
+      "rank": 20
     },
     {
       "keyword": "주택연금공시가12억초과가입예외와집값상승시상속손익계산",
@@ -1442,7 +1378,7 @@
       },
       "seasonLabel": "📌 상시 롱테일",
       "trendEvidence": [],
-      "rank": 22
+      "rank": 21
     },
     {
       "keyword": "실업급여자발적퇴사예외인정사유와주40시간기준일액모의계산",
@@ -1497,6 +1433,64 @@
         "seasonScore": 15,
         "intentScore": 17,
         "cpcScore": 11,
+        "seoOpportunityScore": 10
+      },
+      "seasonLabel": "📌 상시 롱테일",
+      "trendEvidence": [],
+      "rank": 22
+    },
+    {
+      "keyword": "건강보험본인부담상한제소득분위별환급액과실손보험중복차감주의",
+      "readableKeyword": "본인부담상한제 소득분위별 환급액과 실손보험 중복 차감 주의",
+      "slug": "nhis-copay-cap-income-bracket-silson-overlap",
+      "category": "🛡️ 보험·환급",
+      "cpcUsd": "$2.00",
+      "cpcTier": "초고단가 S급",
+      "ctrScore": 96,
+      "searchVol": "5,800",
+      "competition": "낮음 (구글 1페이지 롱테일 공략)",
+      "compLevel": "low",
+      "badge": "소득 1분위 87만~10분위 808만 · 실손 부지급 주의",
+      "targetAudience": "입원·고액 수술로 병원비 많이 쓴 가정",
+      "searchIntent": "예외·중복주의",
+      "longtailAngle": "소득 1~10분위별 연간 본인부담 상한액과 3세대·4·5세대 실손보험사의 환급금 차감 분쟁 기준",
+      "intentType": "예외·중복주의",
+      "isLongtail": true,
+      "hook": "국민건강보험 본인부담상한제 소득 1~10분위별 상한금액 초과 시 환급 구조와 실손보험 가입자가 공단 환급금을 보험사에 먼저 공제·환수당하는 약관 차이 계산",
+      "heroPhotoKey": "costco_membership_card_kr",
+      "titles": [
+        "본인부담상한제 환급금, 내 소득분위별 상한선(87만~808만 원)과 실제 받는 금액 계산",
+        "건강보험에서 병원비 돌려받았는데 실손보험사가 그만큼 깎고 지급하는 이유(약관 차이)",
+        "요양병원 120일 초과 입원 시 상한액이 따로 오르는 예외 기준과 사전급여 vs 사후환급",
+        "비급여(도수·로봇수술·특실 차액)는 본인부담상한제에서 전액 제외되는 계산 함정",
+        "The건강보험 앱·보조금24에서 3년 소멸시효 지나기 전에 미신청 환급금 계좌 등록하기"
+      ],
+      "commaTags": "본인부담상한제소득분위, 본인부담상한제실손보험, 건보료환급금계산, 비급여상한제제외, 3세대실손상한제차감",
+      "metaDesc": "건강보험 본인부담상한제의 소득 1~10분위별 상한 금액과 실손보험 약관(1세대 vs 2~5세대)에 따른 환급금 차감 여부, 3년 소멸시효 신청법을 정리했습니다.",
+      "adTriggers": [
+        "본인부담상한제 환급",
+        "실손보험 부지급 분쟁",
+        "고액 병원비 지원",
+        "The건강보험 조회"
+      ],
+      "activeMonths": "all",
+      "peakMonths": [
+        8,
+        9
+      ],
+      "expiryMonthDay": null,
+      "evergreen": true,
+      "suggestSeeds": [
+        "본인부담상한제 실손보험",
+        "본인부담상한제 소득분위"
+      ],
+      "source": "curated_catalog",
+      "seoScore": 64,
+      "scoreBreakdown": {
+        "trendScore": 8,
+        "seasonScore": 15,
+        "intentScore": 18,
+        "cpcScore": 13,
         "seoOpportunityScore": 10
       },
       "seasonLabel": "📌 상시 롱테일",
@@ -1689,12 +1683,12 @@
       {
         "keyword": "프리랜서종합소득세5월단순경비율기준경비율세금차이",
         "readableKeyword": "프리랜서 5월 종합소득세 단순경비율 vs 기준경비율 세금 차이",
-        "reason": "시즌 마감일(5/31) 경과 213일"
+        "reason": "시즌 마감일(5/31) 경과 214일"
       },
       {
         "keyword": "여름철에어컨전기요금누진세450kWh구간돌파시요금폭탄계산",
         "readableKeyword": "여름철 에어컨 전기요금 누진세 450kWh 돌파 시 요금 계산",
-        "reason": "시즌 마감일(8/31) 경과 121일"
+        "reason": "시즌 마감일(8/31) 경과 122일"
       }
     ],
     "ambiguousOrUnsafe": [
@@ -1724,22 +1718,12 @@
         "source": "suggest"
       },
       {
-        "keyword": "연말정산 부모님 소득 확인",
-        "reason": "검색 의도(조건·비교·계산·환급·신청) 불명확",
-        "source": "suggest"
-      },
-      {
         "keyword": "연말정산 월세 집주인 변경",
         "reason": "검색 의도(조건·비교·계산·환급·신청) 불명확",
         "source": "suggest"
       },
       {
         "keyword": "미국주식 양도세 250만원",
-        "reason": "검색 의도(조건·비교·계산·환급·신청) 불명확",
-        "source": "suggest"
-      },
-      {
-        "keyword": "소득있는 부모님 연말정산",
         "reason": "검색 의도(조건·비교·계산·환급·신청) 불명확",
         "source": "suggest"
       },
@@ -1760,11 +1744,6 @@
       },
       {
         "keyword": "중도퇴사자 연말정산 5월",
-        "reason": "검색 의도(조건·비교·계산·환급·신청) 불명확",
-        "source": "suggest"
-      },
-      {
-        "keyword": "연말정산 부모님 소득",
         "reason": "검색 의도(조건·비교·계산·환급·신청) 불명확",
         "source": "suggest"
       },
@@ -1797,40 +1776,63 @@
         "keyword": "임의계속가입 기간",
         "reason": "검색 의도(조건·비교·계산·환급·신청) 불명확",
         "source": "suggest"
+      },
+      {
+        "keyword": "임의계속가입자 뜻",
+        "reason": "비정보성·단발잡음 키워드",
+        "source": "suggest"
+      },
+      {
+        "keyword": "임의계속가입제도",
+        "reason": "검색 의도(조건·비교·계산·환급·신청) 불명확",
+        "source": "suggest"
+      },
+      {
+        "keyword": "임의계속가입자",
+        "reason": "검색 의도(조건·비교·계산·환급·신청) 불명확",
+        "source": "suggest"
       }
     ],
     "duplicateCandidates": [],
     "irrelevantTrends": [
       {
-        "term": "홈플러스",
+        "term": "의료",
         "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
       },
       {
-        "term": "교수신문",
+        "term": "new year's eve",
         "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
       },
       {
-        "term": "엑소",
+        "term": "새해 전야",
         "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
       },
       {
-        "term": "성과급",
+        "term": "사찰",
         "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
       },
       {
-        "term": "무기",
+        "term": "올리브영",
         "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
       },
       {
-        "term": "두나무",
+        "term": "공소청",
         "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
       },
       {
-        "term": "제주대 총학생회 장",
+        "term": "시그널",
         "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
       },
       {
-        "term": "블레이크 스넬",
+        "term": "한양증권",
+        "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
+      },
+      {
+        "term": "고독사",
+        "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
+      },
+      {
+        "term": "lck",
         "reason": "금융·세무·보험·절약 비관련 실시간 트렌드"
       }
     ]
