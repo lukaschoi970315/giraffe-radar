@@ -1,10 +1,22 @@
 {
   "ok": true,
-  "totalCount": 154,
+  "totalCount": 156,
   "posts": [
     {
+      "logNo": "224539616706",
+      "date": "5시간 전",
+      "title": "2027년 1주택자 양도세 대격변 — 10년 실거주 기본공제 2,500만 원 신설 vs 2028년 장특공제 축소",
+      "url": "https://blog.naver.com/giraffemoneyroad/224539616706"
+    },
+    {
+      "logNo": "224539496536",
+      "date": "7시간 전",
+      "title": "2027년 1월 대중교통 40% 소득공제 폐지 — 신용카드 쓰면 공제액 48만→18만 원 급감",
+      "url": "https://blog.naver.com/giraffemoneyroad/224539496536"
+    },
+    {
       "logNo": "224539453290",
-      "date": "2시간 전",
+      "date": "10시간 전",
       "title": "2027 설 연휴 KTX·SRT 통합 기차표 예매 일정(1.7~1.13) — 구 SR회원 전환 안 하면 로그인 막힙니다",
       "url": "https://blog.naver.com/giraffemoneyroad/224539453290"
     },
@@ -709,18 +721,6 @@
       "date": "2026. 11. 5.",
       "title": "겨울국내여행지추천, 평창·강릉 하루 코스는 어디서 끊어야 할까?",
       "url": "https://blog.naver.com/giraffemoneyroad/224466276194"
-    },
-    {
-      "logNo": "224465647399",
-      "date": "2026. 11. 5.",
-      "title": "스몰웨딩비용, 같은 조건으로 비교하려면 무엇부터 봐야 할까?",
-      "url": "https://blog.naver.com/giraffemoneyroad/224465647399"
-    },
-    {
-      "logNo": "224465240780",
-      "date": "2026. 11. 4.",
-      "title": "LG공기청정기청소, 직접 할 부분과 맡길 부분을 나눠보면 쉬워요",
-      "url": "https://blog.naver.com/giraffemoneyroad/224465240780"
     }
   ]
 }
